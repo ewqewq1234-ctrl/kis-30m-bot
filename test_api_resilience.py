@@ -204,19 +204,19 @@ class APIResilienceTests(unittest.TestCase):
             bot.main()
             return balance.call_count, pending.call_count
 
-    def test_no_orders_outside_baa_window_one_balance_lookup(self):
+    def test_baa_evaluation_at_1138_gets_fresh_balance(self):
         balance_count, pending_count = self._run_main('11:38')
-        self.assertEqual(balance_count, 1)
+        self.assertEqual(balance_count, 2)
         self.assertEqual(pending_count, 3)
 
-    def test_baa_trading_window_has_fresh_balance(self):
+    def test_baa_evaluation_at_1110_gets_fresh_balance(self):
         balance_count, pending_count = self._run_main('11:10')
         self.assertEqual(balance_count, 2)
         self.assertEqual(pending_count, 3)
 
-    def test_retired_swing_is_not_called_or_refreshes_balance(self):
+    def test_retired_swing_is_not_called_and_baa_gets_fresh_balance(self):
         balance_count, _ = self._run_main('10:30', swing_order=True)
-        self.assertEqual(balance_count, 1)
+        self.assertEqual(balance_count, 2)
 
     def test_baa_order_attempt_forces_post_order_balance_refresh(self):
         balance_count, _ = self._run_main('11:10', baa_order=True)
