@@ -509,12 +509,17 @@ class OneShareTests(unittest.TestCase):
         with patch.dict(os.environ, env), patch.object(bot, "RUN_REPORT_ONLY", False):
             self.assertIn("일치", bot.scheduled_trade_skip_reason(now))
 
-    def test_baa_is_not_evaluated_for_delayed_1415_execution(self):
-        now = bot.KST.localize(datetime(2026, 10, 21, 14, 15))
+    def test_baa_uses_close_data_for_delayed_offhours_execution_without_orders(self):
+        now = bot.KST.localize(datetime(2026, 10, 21, 17, 56))
         with patch.object(bot, "now_kst", return_value=now), \
-             patch.object(bot, "select_baa_target") as target:
+             patch.object(bot, "select_baa_target",
+                          return_value=("423160", "KOFR", True, [], [100.] * 252)) as target, \
+             patch.object(bot, "get_current_price") as quote, \
+             patch.object(bot, "execute_order") as order:
             bot.run_baa("offline", {}, 100_000, 100_000)
-        target.assert_not_called()
+        target.assert_called_once()
+        quote.assert_not_called()
+        order.assert_not_called()
 
     def test_report_only_schedule_bypasses_trading_delay_guard(self):
         now = bot.KST.localize(datetime(2026, 10, 21, 17, 56))
@@ -528,11 +533,14 @@ class OneShareTests(unittest.TestCase):
     def test_hourly_weekday_schedule_and_runtime_gate(self):
         workflow = Path(".github/workflows/trade.yml").read_text(encoding="utf-8")
         entries = re.findall(r"- cron: '([^']+)'", workflow)
-        self.assertEqual(entries, ["0 21 * * 0-4","12 22 * * 0-4","12 23 * * 0-4","12 0 * * 1-5","12 1 * * 1-5","12 2 * * 1-5","12 3 * * 1-5","12 4 * * 1-5","12 5 * * 1-5","42 5 * * 1-5","12 6 * * 1-5","12 7 * * 1-5","12 8 * * 1-5"])
+        self.assertEqual(entries, ["7 0 * * *", "19 2 * * *", "43 4 * * *",
+                                   "11 6 * * *", "37 8 * * *", "53 10 * * *",
+                                   "23 12 * * *", "47 14 * * *", "17 16 * * *",
+                                   "41 18 * * *", "29 20 * * *", "59 22 * * *"])
         self.assertNotIn("timezone:", workflow)
         self.assertIn("id: runtime", workflow)
-        self.assertIn("6 <= now.hour < 17", workflow)
-        self.assertIn("HOURLY_OPERATION: 'N'", workflow)
+        self.assertIn("active = now.weekday() < 5", workflow)
+        self.assertIn("HOURLY_OPERATION: 'Y'", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
         self.assertNotIn("logical_cron", workflow)
 

@@ -3,20 +3,19 @@ name: KIS Bot Persistent State
 on:
   workflow_dispatch:
   schedule:
-    # Explicit UTC slots = KST Monday-Friday 06:00 through 17:12.
-    - cron: '0 21 * * 0-4'  # KST 06:00 pre-market health/readiness check
-    - cron: '12 22 * * 0-4'  # KST 07:12
-    - cron: '12 23 * * 0-4'  # KST 08:12
-    - cron: '12 0 * * 1-5'  # KST 09:12
-    - cron: '12 1 * * 1-5'  # KST 10:12
-    - cron: '12 2 * * 1-5'  # KST 11:12
-    - cron: '12 3 * * 1-5'  # KST 12:12
-    - cron: '12 4 * * 1-5'  # KST 13:12
-    - cron: '12 5 * * 1-5'  # KST 14:12
-    - cron: '42 5 * * 1-5'  # KST 14:42 final dividend entry check before 15:00
-    - cron: '12 6 * * 1-5'  # KST 15:12
-    - cron: '12 7 * * 1-5'  # KST 16:12 backup close report
-    - cron: '12 8 * * 1-5'  # KST 17:12
+    # Twelve staggered daily UTC slots; the Python runtime enforces market/order hours.
+    - cron: '7 0 * * *'   # KST 09:07
+    - cron: '19 2 * * *'  # KST 11:19
+    - cron: '43 4 * * *'  # KST 13:43
+    - cron: '11 6 * * *'  # KST 15:11
+    - cron: '37 8 * * *'  # KST 17:37
+    - cron: '53 10 * * *' # KST 19:53
+    - cron: '23 12 * * *' # KST 21:23
+    - cron: '47 14 * * *' # KST 23:47
+    - cron: '17 16 * * *' # KST 01:17
+    - cron: '41 18 * * *' # KST 03:41
+    - cron: '29 20 * * *' # KST 05:29
+    - cron: '59 22 * * *' # KST 07:59
 
 permissions:
   actions: read
@@ -50,7 +49,7 @@ jobs:
       BOT_STATE_DIR: ${{ github.workspace }}/persistent_state
 
     steps:
-      - name: Exit immediately outside weekday pre-market/market/report hours
+      - name: Skip weekends; allow delayed weekday runs at any hour
         id: runtime
         shell: bash
         env:
@@ -62,7 +61,7 @@ jobs:
           from datetime import datetime
           from zoneinfo import ZoneInfo
           now = datetime.now(ZoneInfo("Asia/Seoul"))
-          active = now.weekday() < 5 and 6 <= now.hour < 17
+          active = now.weekday() < 5
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write(f"active={str(active).lower()}\n")
           print(f"Actual KST time: {now.isoformat()}; active={active}")
