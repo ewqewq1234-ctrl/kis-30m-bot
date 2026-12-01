@@ -1739,7 +1739,7 @@ def handle_daily_closing_report(token: str, holdings: dict, total_asset: int):
            f"• 선정 타깃: <b>{html.escape(target_label)}</b>\n"
            f"• 카나리아 점검: {html.escape(canary_summary)}\n"
            f"• 총 평가 자산: {total_asset:,.0f}원\n"
-           f"• 배분: 공격형 BAA {BAA_TARGET_RATIO:.0%} / 배당·가치 {DIVIDEND_VALUE_TARGET_RATIO:.0%} (화요일 신규매수 / 실행마다 매도 점검)\n"
+           f"• 배분: 공격형 BAA {BAA_TARGET_RATIO:.0%} / 배당·가치 {DIVIDEND_VALUE_TARGET_RATIO:.0%} (월요일 스크리닝·화~금 매수 / 실행마다 매도 점검)\n"
            f"• 현재 실행 시각: {now:%H:%M:%S} KST; 보고 전용 실행\n━━━━━━━━━━━━━━━━━━━━")
     send_telegram(msg, is_alert=recovered)
     if not FORCE_BAA:
@@ -1748,16 +1748,18 @@ def handle_daily_closing_report(token: str, holdings: dict, total_asset: int):
     print(">> ✅ 장 마감 결산 리포트 전송 시도 완료.")
 
 
-def run_baa(token: str, holdings: dict, deposit: int, total_asset: int, force_run: bool = False):
+def run_baa(token: str, holdings: dict, deposit: int, total_asset: int,
+            force_run: bool = False, allow_orders: bool | None = None):
     now = now_kst()
+    if allow_orders is None:
+        allow_orders = order_window()
     time_str = now.strftime("%H:%M")
     print(f"\n=== 🛡️ [공격형 BAA 전략 정밀 진단: {time_str}] ===")
-    if (not ("11:00" <= time_str <= "11:25") and not force_run
-            and os.getenv("HOURLY_OPERATION") != "Y"):
-        print(">> [BAA 대기] 정규 실행 시간(11:00~11:25)이 아닙니다.")
-        return
     state = load_json(BAA_STATE_FILE, {"last_executed_date": None, "reinvest_pool": 0,
                                        "target_code": None, "owned_qty": 0})
+    if not force_run and state.get("last_attempted_date") == now.strftime("%Y-%m-%d"):
+        print(">> [BAA 대기] 오늘의 리밸런싱 주문 시도가 이미 기록되어 있습니다.")
+        return
     last_date = state.get("last_executed_date")
     if last_date and not force_run:
         days_passed = (now.date() - datetime.strptime(last_date, "%Y-%m-%d").date()).days
@@ -1800,15 +1802,20 @@ def run_baa(token: str, holdings: dict, deposit: int, total_asset: int, force_ru
             is_alert=True,
         )
         return
+    sma20 = sum(target_closes[-20:]) / 20
+    sma60 = sum(target_closes[-60:]) / 60
+    is_bull = sma20 >= sma60
+    if not allow_orders:
+        print(f">> [BAA 종가 평가] 타깃 {name} ({code}), "
+              f"20/60 추세 {'정배열' if is_bull else '역배열'}; "
+              "정규장 외 또는 휴장일이므로 주문 없이 다음 실행에서 재평가합니다.")
+        return
     state["last_skip_date"] = None
     state["last_skip_at"] = None
     state["last_skip_mode"] = None
     state["last_skip_reason"] = None
     print(f">> [2단계] {'수비' if is_defense else '공격'} 타깃 선정: {name} ({code})")
     curr_target_price = get_current_price(token, code)
-    sma20 = sum(target_closes[-20:]) / 20
-    sma60 = sum(target_closes[-60:]) / 60
-    is_bull = sma20 >= sma60
     # Total-asset allocation comes from portfolio.json; reinvestment is already in NAV.
     total_budget = total_asset * BAA_TARGET_RATIO
     target_stage_budget = total_budget if is_bull else total_budget * 0.50
@@ -1848,6 +1855,8 @@ def run_baa(token: str, holdings: dict, deposit: int, total_asset: int, force_ru
     if DRY_RUN or force_run:
         print(">> 🧪 [BAA 모의진단] 매수·매도 주문 없음. 리밸런싱 실행일 미갱신.")
         return
+    state["last_attempted_date"] = now.strftime("%Y-%m-%d")
+    save_json(BAA_STATE_FILE, state)
     # Liquidate the *tracked* old BAA position first. Block if not fully filled.
     if old_code and old_code != code and tracked_qty:
         execute_order(token, old_code, tracked_qty, "01", action_name=f"BAA 매도({old_code})", strategy="BAA")
@@ -1951,32 +1960,30 @@ def log_invocation_context(now):
 def hourly_runtime_mode(now):
     if now.weekday() >= 5:
         return "OFF"
-    hm = now.strftime("%H:%M")
-    if "15:00" <= hm < "17:00":
-        return "TRADE_REPORT" if hm <= MARKET_END else "REPORT"
-    return "TRADE" if MARKET_START <= hm <= MARKET_END else "OFF"
+    return "TRADE" if MARKET_START <= now.strftime("%H:%M") <= MARKET_END else "EVALUATE"
 
 
 def send_hourly_session_report():
-    """Report saved state only; do not imply post-close broker verification."""
+    """Send at most one saved-state report per KST day, at any run time."""
     now = now_kst()
-    if now.weekday() >= 5 or not (15 <= now.hour < 17):
+    if now.weekday() >= 5:
         return False
-    phase = "provisional" if now.strftime("%H:%M") <= MARKET_END else "closing"
-    key = f"{now:%Y-%m-%d}:{phase}"
+    key = now.strftime("%Y-%m-%d")
     state = load_json(SCHEDULE_STATE_FILE, {})
-    if state.get("last_hourly_report") == key:
+    if str(state.get("last_hourly_report", "")).startswith(key):
         return False
     baa = load_json(BAA_STATE_FILE, {})
-    title = "장중 잠정 보고" if phase == "provisional" else "장 마감 보고"
-    message = (f"📋 <b>{title}</b> / {now:%Y-%m-%d %H:%M} KST\n"
-               f"BAA {BAA_TARGET_RATIO:.0%} / 배당·가치 {DIVIDEND_VALUE_TARGET_RATIO:.0%} (화요일 신규매수)\n"
+    message = (f"📋 <b>운용 현황</b> / {now:%Y-%m-%d %H:%M} KST\n"
+               f"BAA {BAA_TARGET_RATIO:.0%} / 배당·가치 {DIVIDEND_VALUE_TARGET_RATIO:.0%} (월요일 스크리닝·화~금 매수)\n"
                f"BAA 저장 종목: {html.escape(str(baa.get('target_code') or '없음'))} / "
                f"보유 {number(baa.get('owned_qty'))}주\n"
                "※ 저장 원장 기준. 현재 실계좌·종가·체결을 새로 검증한 보고가 아닙니다.")
+    state["last_hourly_report"] = key
+    state["last_hourly_report_status"] = "ATTEMPTED"
+    save_json(SCHEDULE_STATE_FILE, state)
     if send_telegram(message) is False:
         return False
-    state["last_hourly_report"] = key
+    state["last_hourly_report_status"] = "SENT"
     save_json(SCHEDULE_STATE_FILE, state)
     return True
 
@@ -1988,9 +1995,6 @@ def main():
         mode = hourly_runtime_mode(now)
         if mode == "OFF":
             print(">> 장외/주말 즉시 종료 (브로커·알림 호출 없음)")
-            return
-        if mode == "REPORT":
-            send_hourly_session_report()
             return
     print("==================================================")
     print(f"🤖 [한투 퀀트 트레이딩 봇 시작: {now:%Y-%m-%d %H:%M:%S}]")
@@ -2007,9 +2011,6 @@ def main():
         except BlockingIOError:
             fail("이미 실행 중인 봇이 있습니다. 중복 실행 중단")
         token = get_access_token()
-        if not is_market_open_today(token):
-            print(f">> 🏖️ 오늘({now:%Y-%m-%d})은 한국거래소 휴장일입니다.")
-            return
         if RUN_REPORT_ONLY and not RUN_MIDDAY_REPORT:
             fail("보고 전용 실행에 RUN_MIDDAY_REPORT=Y가 없습니다.")
         if not RUN_REPORT_ONLY and not hourly:
@@ -2022,36 +2023,47 @@ def main():
                 )
                 return
         # Reconcile before any trading decisions; never silently swallow a safety exception.
-        assert_no_pending(token, allow_pending_dividend_buys=True)
         holdings, deposit, tot_eval = get_account_balance(token)
+        if PORTFOLIO["dividend_value_orders_enabled"]:
+            print(">> 배당 스냅샷 준비 상태: " +
+                  dividend_trading.snapshot_readiness(sys.modules[__name__], now.date()))
+        market_open = is_market_open_today(token)
         if RUN_REPORT_ONLY:
+            if not market_open:
+                print(f">> MARKET_CLOSED: 오늘({now:%Y-%m-%d})은 한국거래소 휴장일입니다.")
+            assert_no_pending(token, allow_pending_dividend_buys=True)
             handle_daily_closing_report(token, holdings, tot_eval)
             print("\n>> 🏁 보고 전용 실행이 완료되었습니다 (매매 전략 미실행).")
             return
+        can_order = market_open and order_window()
+        if not market_open:
+            print(f">> MARKET_CLOSED: 오늘({now:%Y-%m-%d})은 한국거래소 휴장일입니다. 종가 기준 평가만 진행합니다.")
+        elif not can_order:
+            print(">> MARKET_CLOSED: 정규장 외 실행입니다. 종가 기준 BAA 평가만 진행합니다.")
+        if can_order:
+            assert_no_pending(token, allow_pending_dividend_buys=True)
         risk = load_json(RISK_STATE_FILE, {})
         today = now_kst().strftime("%Y-%m-%d")
-        if risk.get("date") != today:
+        if can_order and risk.get("date") != today:
             save_json(RISK_STATE_FILE, {"date": today, "opening_nav": tot_eval})
         total_asset = tot_eval
         print(f">> 계좌 예수금: {deposit:,}원 | 총 평가자산: {total_asset:,}원 | 보유종목수: {len(holdings)}개")
-        adopt_verified_legacy_baa(token, holdings)
-        assert_retired_swing_flat(holdings)
-        if PORTFOLIO["dividend_value_orders_enabled"]:
-            holdings, deposit, tot_eval = dividend_trading.exits(
-                sys.modules[__name__], token, holdings, deposit, tot_eval)
-        # Always reconcile before BAA; no automatic reorders on uncertain fills.
-        assert_no_pending(token, allow_pending_dividend_buys=True)
-        # Refresh before BAA when the bot placed an order, or when BAA may trade.
-        # In other windows, reuse the initial snapshot to avoid needless API calls.
-        baa_time = now_kst().strftime("%H:%M")
-        if FORCE_BAA or "11:00" <= baa_time <= "11:25":
+        if can_order:
+            adopt_verified_legacy_baa(token, holdings)
+            assert_retired_swing_flat(holdings)
+            if PORTFOLIO["dividend_value_orders_enabled"]:
+                holdings, deposit, tot_eval = dividend_trading.exits(
+                    sys.modules[__name__], token, holdings, deposit, tot_eval)
+            assert_no_pending(token, allow_pending_dividend_buys=True)
             holdings, deposit, tot_eval = get_account_balance(token)
         before_baa_orders = ACCOUNT_ORDER_ATTEMPTS
-        run_baa(token, holdings, deposit, tot_eval, force_run=FORCE_BAA)
-        assert_no_pending(token, allow_pending_dividend_buys=True)
+        run_baa(token, holdings, deposit, tot_eval, force_run=FORCE_BAA,
+                allow_orders=can_order)
+        if can_order:
+            assert_no_pending(token, allow_pending_dividend_buys=True)
         if ACCOUNT_ORDER_ATTEMPTS != before_baa_orders:
             holdings, deposit, tot_eval = get_account_balance(token)
-        if PORTFOLIO["dividend_value_orders_enabled"]:
+        if can_order and PORTFOLIO["dividend_value_orders_enabled"]:
             dividend_trading.entries(sys.modules[__name__], token, holdings, deposit, tot_eval)
         if hourly:
             send_hourly_session_report()

@@ -1,4 +1,4 @@
-"""No-network regression tests for dividend/value Tuesday Telegram reporting."""
+"""No-network regression tests for dividend/value Monday Telegram reporting."""
 from datetime import datetime
 import json
 import os
@@ -10,23 +10,24 @@ from dividend_value import weekly_telegram as w
 
 class WeeklyTelegramTests(unittest.TestCase):
     def setUp(self):
-        self.now = datetime(2026, 11, 10, 16, 40, tzinfo=w.KST)
+        self.now = datetime(2026, 11, 9, 16, 40, tzinfo=w.KST)
         self.buy = {"id": "buy-1", "strategy": "DIVIDEND", "code": "000001",
-                    "side": "BUY", "created_at": "2026-11-10 14:43:00",
+                    "side": "BUY",                     "created_at": "2026-11-09 14:43:00",
                     "status": "FILLED", "confirmed_fill_qty": 5,
                     "confirmed_fill_amt": 50000}
         self.sale = {"id": "sale-1", "strategy": "DIVIDEND", "code": "000001",
-                     "side": "SELL", "created_at": "2026-11-10 15:00:00",
+                     "side": "SELL",                      "created_at": "2026-11-09 15:00:00",
                      "status": "FILLED", "confirmed_fill_qty": 2,
                      "confirmed_fill_amt": 22000, "sell_cost_basis": 10000}
         self.history = {"orders": [self.buy, self.sale]}
         self.state = {"positions": {"000001": {"qty": 3, "avg_price": 10000}}}
-        self.metadata = {"executed_kst": "2026-11-10T12:02:00+09:00",
-                         "as_of": "2026-11-09", "universe_total": 4408,
+        self.metadata = {"executed_kst": "2026-11-09T12:02:00+09:00",
+                         "as_of": "2026-11-06", "universe_total": 4408,
                          "counts": {"PASS": 23, "REVIEW": 41, "FAIL": 2448,
                                     "EXCLUDED": 1896},
                          "query_failed": 12, "unprocessed": 0, "partial": True}
-        self.rows = [{"code": "000001", "name": "테스트주", "status": "PASS"}]
+        self.rows = [{"code": "000001", "name": "테스트주", "status": "PASS",
+                      "query_complete": True, "query_failed": False}]
 
     def test_confirmed_fills_only_and_profits(self):
         result = w.summarize_journal(self.history, self.state["positions"], self.now.date())
@@ -46,7 +47,7 @@ class WeeklyTelegramTests(unittest.TestCase):
     def test_incomplete_quote_does_not_fake_returns(self):
         msgs = w.build_messages(self.metadata, self.rows, self.history, self.state, {}, now=self.now)
         self.assertIn("산정불가", msgs[0])
-        self.assertIn("시세 미확인", msgs[-1])
+        self.assertIn("시세 미확인", "\n".join(msgs))
 
     def test_unconfirmed_order_not_counted_as_fill(self):
         self.history["orders"].append({
@@ -85,11 +86,20 @@ class WeeklyTelegramTests(unittest.TestCase):
                 w.send_messages(["hello"], session=session)
         self.assertNotIn("SECRET-API-KEY", str(caught.exception))
 
-    def test_non_tuesday_report_blocked(self):
-        with self.assertRaises(w.ReportError):
-            w.build_messages(self.metadata, self.rows, self.history,
-                             self.state, {}, now=datetime(2026, 11, 11, 16, 40,
-                                                          tzinfo=w.KST))
+    def test_delayed_report_accepts_later_delivery_with_recent_scan(self):
+        msgs = w.build_messages(self.metadata, self.rows, self.history,
+                                self.state, {}, now=datetime(2026, 11, 11, 6, 10,
+                                                             tzinfo=w.KST))
+        self.assertIn("2026-11-11 06:10 KST", msgs[0])
+        self.assertIn("스크리닝 2026-11-09", msgs[0])
+        self.assertTrue(any("PASS 후보" in message for message in msgs))
+
+    def test_scan_older_than_fourteen_days_is_not_presented_as_current(self):
+        metadata = dict(self.metadata, executed_kst="2026-10-26T12:00:00+09:00")
+        msgs = w.build_messages(metadata, self.rows, self.history, self.state, {},
+                                now=datetime(2026, 11, 11, 6, 10, tzinfo=w.KST))
+        self.assertIn("최근 14일 내 유효한 스크리닝 원본 미확인", msgs[0])
+        self.assertFalse(any("PASS 후보" in message for message in msgs))
 
     def test_duplicate_and_inconsistent_fills_rejected(self):
         self.history["orders"].append(dict(self.buy))

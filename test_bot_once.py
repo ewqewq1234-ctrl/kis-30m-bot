@@ -411,11 +411,28 @@ class FullCoverageTests(unittest.TestCase):
             bot.run_baa('fake', {'423160': {'qty': 6}}, 300159, 964929)
         choose.assert_not_called(); order.assert_not_called()
 
-    def test_baa_window_guard_skips_outside(self):
+    def test_baa_evaluates_closes_but_does_not_quote_or_order_outside_market(self):
         self.owned()
-        with self.fixed_time(11, 26), patch.object(bot, 'select_baa_target') as choose:
+        with self.fixed_time(17, 26), \
+             patch.object(bot, 'select_baa_target',
+                          return_value=('423160', 'KOFR', True, [], [100.] * 252)) as choose, \
+             patch.object(bot, 'get_current_price') as quote, \
+             patch.object(bot, 'execute_order') as order:
+            bot.run_baa('fake', {'423160': {'qty': 6}}, 300159, 964929)
+        choose.assert_called_once()
+        quote.assert_not_called()
+        order.assert_not_called()
+
+    def test_baa_attempt_marker_prevents_same_day_duplicate_rebalance(self):
+        self.owned()
+        state = bot.load_json(bot.BAA_STATE_FILE, {})
+        state["last_attempted_date"] = "2026-10-14"
+        bot.save_json(bot.BAA_STATE_FILE, state)
+        with self.fixed_time(), patch.object(bot, 'select_baa_target') as choose, \
+             patch.object(bot, 'execute_order') as order:
             bot.run_baa('fake', {'423160': {'qty': 6}}, 300159, 964929)
         choose.assert_not_called()
+        order.assert_not_called()
 
     def test_baa_mock_sale_failure_leaves_execution_date_unset(self):
         self.owned()

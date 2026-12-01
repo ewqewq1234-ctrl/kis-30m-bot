@@ -1,4 +1,4 @@
-"""Tuesday dividend/value Telegram report. Read-only KIS quotes + confirmed bot journal.
+"""Delayed dividend/value Telegram report. Read-only KIS quotes + confirmed bot journal.
 
 Does not import bot_once or call any account, balance, order or trade endpoint.
 The report concerns confirmed fills in the bot-state journal, NOT an independent
@@ -173,8 +173,6 @@ def build_messages(metadata, screening_rows, history, position_state, quotes, *,
     if not isinstance(screening_rows, list):
         screening_rows = []
     report_date = now.date()
-    if report_date.weekday() != 1:
-        raise ReportError("화요일이 아닌 날에는 주간 보고서를 작성하지 않습니다.")
     positions = position_state.get("positions", {})
     if not isinstance(positions, dict):
         raise ReportError("보유상태 파일 형식이 유효하지 않습니다.")
@@ -187,12 +185,19 @@ def build_messages(metadata, screening_rows, history, position_state, quotes, *,
                metadata.get("query_failed", 0) != 0 or
                metadata.get("blocker") is not None or
                not metadata)
-    valid_scan = (str(metadata.get("executed_kst", ""))[:10] == report_date.isoformat())
+    try:
+        scan_date = date.fromisoformat(str(metadata.get("executed_kst", ""))[:10])
+        scan_age = (report_date - scan_date).days
+        valid_scan = 0 <= scan_age <= 14
+    except ValueError:
+        scan_date = None
+        valid_scan = False
     if not valid_scan:
-        scan_info = "⚠️ 오늘 스크리닝 원본 미확인 (이전 결과 사용 금지)"
+        scan_info = "⚠️ 최근 14일 내 유효한 스크리닝 원본 미확인"
     else:
         tag = "⚠️ 부분 검증" if partial else "✅ 검증 완료"
-        scan_info = (f"{tag} · 기준 거래일 {html.escape(str(metadata.get('as_of') or '미확인'))}\n"
+        scan_info = (f"{tag} · 스크리닝 {scan_date.isoformat()} · "
+                     f"기준 거래일 {html.escape(str(metadata.get('as_of') or '미확인'))}\n"
                      f"전체 {metadata.get('universe_total', '?'):,} / "
                      f"PASS {counts.get('PASS', '?')} · REVIEW {counts.get('REVIEW', '?')} · "
                      f"FAIL {counts.get('FAIL', '?')} · 제외 {counts.get('EXCLUDED', '?')}\n"
@@ -213,10 +218,10 @@ def build_messages(metadata, screening_rows, history, position_state, quotes, *,
                  if not unavailable else
                  f"산정불가 (시세 미확인 {len(unavailable)}/{len(inventory)}종목; 확인분 평가금액 {krw(total_value)}, 확인분 손익 {money(total_value-priced_cost)})")
     header = (
-        f"📊 <b>배당·가치주 화요일 정산 리포트</b>\n"
+        f"📊 <b>배당·가치주 운용 정산 리포트</b>\n"
         f"🕓 {report_date.isoformat()} {now:%H:%M} KST\n\n"
-        f"<b>① 화요일 스크리닝</b>\n{scan_info}\n\n"
-        f"<b>② 이번 주 확인 체결 (월~화 집계 시점)</b>\n"
+        f"<b>① 최근 스크리닝</b>\n{scan_info}\n\n"
+        f"<b>② 이번 주 확인 체결 (보고 시점)</b>\n"
         f"매수 {len(buy)}건 · {sum(t['qty'] for t in buy)}주 · {krw(sum(t['amount'] for t in buy))}\n"
         f"매도 {len(sell)}건 · {sum(t['qty'] for t in sell)}주 · {krw(sum(t['amount'] for t in sell))}\n"
         f"이번 주 실현손익 {money(realized_week)} ({pct(realized_week,sale_basis_week)})\n"
@@ -333,7 +338,7 @@ def main(argv=None):
     quotes = fetch_quotes(sorted(holdings))
     msgs = build_messages(meta, rows, history, state, quotes, now=now)
     args.file.write_text(json.dumps(msgs, ensure_ascii=False), encoding="utf-8")
-    print(f"Tuesday report prepared: messages={len(msgs)} holdings={len(holdings)} prices={len(quotes)} orders_sent=0")
+    print(f"Dividend report prepared: messages={len(msgs)} holdings={len(holdings)} prices={len(quotes)} orders_sent=0")
 
 
 if __name__ == "__main__":
