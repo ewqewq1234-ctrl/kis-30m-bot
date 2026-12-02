@@ -52,8 +52,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/dividend-value-screen.yml/runs?event=schedule&per_page=25" > /tmp/dividend-screen-runs.json
-          run_id="$(python3 - <<'PY'
+          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/dividend-value-screen.yml/runs?per_page=25" > /tmp/dividend-screen-runs.json
+          mapfile -t run_ids < <(python3 - <<'PY'
           from datetime import datetime, timedelta
           from zoneinfo import ZoneInfo
           import json
@@ -64,22 +64,56 @@ jobs:
               created = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
               age = now - created.astimezone(ZoneInfo("Asia/Seoul"))
               if (timedelta(0) <= age <= timedelta(hours=72)
-                      and r.get("event") == "schedule"
                       and r.get("status") == "completed"
                       and r.get("conclusion") == "success"):
                   matched.append(r)
-          print(max(matched, key=lambda r:r["created_at"])["id"] if matched else "")
+          for run in sorted(matched, key=lambda r:r["created_at"], reverse=True):
+              print(run["id"])
           PY
-          )"
-          if [[ -z "$run_id" ]]; then
-            echo "No successful scheduled scan completed in the last 72 hours."
+          )
+          screen_run=""
+          for run_id in "${run_ids[@]}"; do
+            if [[ ! "$run_id" =~ ^[0-9]+$ ]]; then
+              echo "Ignoring invalid screening run ID."
+              continue
+            fi
+            candidate_dir="$(mktemp -d)"
+            if ! gh run download "$run_id" --name "dividend-value-$run_id" --dir "$candidate_dir"; then
+              rm -rf "$candidate_dir"
+              continue
+            fi
+            if ! test -s "$candidate_dir/run_metadata.json" \
+                || ! test -s "$candidate_dir/screening_details.json"; then
+              rm -rf "$candidate_dir"
+              continue
+            fi
+            if ! python3 - "$candidate_dir/run_metadata.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          meta = json.loads(Path(sys.argv[1]).read_text())
+          complete = (
+              meta.get("partial") is False
+              and meta.get("unprocessed") == 0
+              and meta.get("query_failed") == 0
+              and not meta.get("blocker")
+          )
+          raise SystemExit(0 if complete else 1)
+          PY
+            then
+              rm -rf "$candidate_dir"
+              continue
+            fi
+            mkdir -p results/dividend-value
+            cp -a "$candidate_dir/." results/dividend-value/
+            rm -rf "$candidate_dir"
+            screen_run="$run_id"
+            break
+          done
+          if [[ -z "$screen_run" ]]; then
+            echo "No complete successful scan artifact completed in the last 72 hours."
             exit 1
           fi
-          mkdir -p results/dividend-value
-          gh run download "$run_id" --name "dividend-value-$run_id" --dir results/dividend-value
-          test -s results/dividend-value/run_metadata.json
-          test -s results/dividend-value/screening_details.json
-          printf 'screen_run=%s\n' "$run_id" >> "$GITHUB_OUTPUT"
+          printf 'screen_run=%s\n' "$screen_run" >> "$GITHUB_OUTPUT"
           python3 - <<'PY'
           import json, os
           from pathlib import Path

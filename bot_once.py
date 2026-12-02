@@ -66,6 +66,7 @@ ORDER_POLL_SECONDS = 15
 MAX_DAILY_LOSS_RATIO = float(os.getenv("MAX_DAILY_LOSS_RATIO", "0.02"))
 MARKET_START = "09:00"
 MARKET_END = "15:20"  # conservative KRX ordinary-order cut-off; check broker-specific schedule
+MARKET_CLOSE = "15:30"
 
 SCHEDULE_CRON_TO_KST = {
     f"5 {hour} * * 1-5": f"{hour:02d}:05" for hour in range(9, 16)
@@ -1470,9 +1471,12 @@ def execute_order(token: str, code: str, qty: int, order_type="02", ord_dvsn="01
 def get_daily_closes(token: str, code: str, target_count: int = 252, *,
                      adjusted: bool = False) -> list:
     # 100 records maximum per request. 120-calendar-day windows avoid truncated history.
-    as_of = now_kst().date()
+    now = now_kst()
+    as_of = now.date()
+    exclude_incomplete_today = now.weekday() < 5 and now.strftime("%H:%M") < MARKET_CLOSE
     end = as_of
     by_date = {}
+    seen_dates = set()
     for _ in range(7):
         start = end - timedelta(days=119)
         result, _ = api_request("GET", "/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice",
@@ -1499,14 +1503,17 @@ def get_daily_closes(token: str, code: str, target_count: int = 252, *,
                 fail(f"{code} 일봉 날짜 형식 오류")
             if session_date < start or session_date > end or session_date > as_of:
                 fail(f"{code} 일봉 날짜 범위 오류: {day}")
+            if day in seen_dates:
+                fail(f"{code} 일봉 날짜 중복: {day}")
+            seen_dates.add(day)
+            if exclude_incomplete_today and session_date == as_of:
+                continue
             try:
                 close = float(str(row.get("stck_clpr", "")).replace(",", ""))
             except (ValueError, TypeError):
                 fail(f"{code} 일봉 종가 형식 오류: {day}")
             if not math.isfinite(close) or close <= 0:
                 fail(f"{code} 일봉 종가 비정상: {day}")
-            if day in by_date:
-                fail(f"{code} 일봉 날짜 중복: {day}")
             by_date[day] = close
         if len(by_date) >= target_count:
             break

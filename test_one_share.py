@@ -345,6 +345,23 @@ class OneShareTests(unittest.TestCase):
         for prior, following in zip(requests, requests[1:]):
             self.assertEqual(following[1].date() + timedelta(days=1), prior[0].date())
 
+    def test_kis_daily_history_ignores_today_intraday_bar_before_market_close(self):
+        today = datetime(2026, 10, 19)
+        previous_day = today - timedelta(days=1)
+
+        def page_response(method, path, token, **kwargs):
+            return {"output2": [
+                {"stck_bsop_date": today.strftime("%Y%m%d"), "stck_clpr": "999"},
+                {"stck_bsop_date": previous_day.strftime("%Y%m%d"), "stck_clpr": "100"},
+            ]}, {}
+
+        with patch.object(
+            bot, "now_kst", return_value=bot.KST.localize(datetime(2026, 10, 19, 11, 12))
+        ), patch.object(bot, "api_request", side_effect=page_response), \
+             patch.object(bot.time, "sleep"):
+            closes = bot.get_daily_closes("fake", "251350", target_count=1)
+        self.assertEqual(closes, [100.0])
+
     def test_kis_daily_history_can_verify_adjusted_closes_on_request(self):
         def page_response(method, path, token, **kwargs):
             self.assertEqual(method, "GET")
@@ -358,7 +375,7 @@ class OneShareTests(unittest.TestCase):
             }]}, {}
 
         with patch.object(
-            bot, "now_kst", return_value=bot.KST.localize(datetime(2026, 10, 19))
+            bot, "now_kst", return_value=bot.KST.localize(datetime(2026, 10, 19, 16, 0))
         ), patch.object(bot, "api_request", side_effect=page_response), \
              patch.object(bot.time, "sleep"):
             closes = bot.get_daily_closes("fake", "360750", target_count=1, adjusted=True)
@@ -533,8 +550,8 @@ class OneShareTests(unittest.TestCase):
     def test_hourly_weekday_schedule_and_runtime_gate(self):
         workflow = Path(".github/workflows/trade.yml").read_text(encoding="utf-8")
         entries = re.findall(r"- cron: '([^']+)'", workflow)
-        self.assertEqual(entries, ["7 0 * * *", "19 2 * * *", "43 4 * * *",
-                                   "11 6 * * *", "37 8 * * *", "53 10 * * *",
+        self.assertEqual(entries, ["17 0 * * *", "19 2 * * *", "43 4 * * *",
+                                   "53 5 * * *", "37 8 * * *", "53 10 * * *",
                                    "23 12 * * *", "47 14 * * *", "17 16 * * *",
                                    "41 18 * * *", "29 20 * * *", "59 22 * * *"])
         self.assertNotIn("timezone:", workflow)
@@ -550,6 +567,17 @@ class OneShareTests(unittest.TestCase):
         self.assertIn("- cron: '0 21 * * 0'", workflow)
         self.assertIn("promote_existing", workflow)
         self.assertIn("Promote existing verified PASS snapshot", workflow)
+        self.assertIn("restore-keys: dividend-value-v2-", workflow)
+        self.assertIn("key: dividend-value-v2-${{ github.run_id }}-${{ github.run_attempt }}", workflow)
+        self.assertIn("CHAIN_COUNT: ${{ inputs.chain_count || '0' }}", workflow)
+        self.assertIn('[[ ! "$CHAIN_COUNT" =~ ^[0-6]$ ]]', workflow)
+        self.assertNotIn("chain=${{ inputs.chain_count", workflow)
+        report = Path(".github/workflows/dividend-tuesday-telegram.yml").read_text(encoding="utf-8")
+        self.assertIn("/runs?per_page=25", report)
+        self.assertNotIn("event=schedule&per_page", report)
+        self.assertNotIn('r.get("event") == "schedule"', report)
+        self.assertIn('meta.get("partial") is False', report)
+        self.assertIn('meta.get("query_failed") == 0', report)
 
     def test_live_order_is_blocked_after_market_close(self):
         with patch.object(

@@ -199,9 +199,14 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          CHAIN_COUNT: ${{ inputs.chain_count || '0' }}
         run: |
           set -euo pipefail
-          chain=${{ inputs.chain_count || '0' }}
+          if [[ ! "$CHAIN_COUNT" =~ ^[0-6]$ ]]; then
+            echo "Invalid chain_count: expected an integer from 0 to 6" >&2
+            exit 1
+          fi
+          chain="$CHAIN_COUNT"
           meta=results/dividend-value/run_metadata.json
           if [ -f "$meta" ] && python -c "import json; raise SystemExit(0 if json.load(open('$meta')).get('partial') else 1)" && [ "$chain" -lt 6 ]; then
             next=$((chain + 1))
@@ -212,7 +217,7 @@ jobs:
         if: always()
         with:
           path: .screen-cache
-          key: dividend-value-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: dividend-value-v2-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('results/dividend-value/**') != ''
         with:

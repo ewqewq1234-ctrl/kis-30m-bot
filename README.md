@@ -68,10 +68,10 @@
 
 | UTC cron | KST time | Behavior |
 | --- | --- | --- |
-| `7 0 * * *` | 09:07 | Weekday evaluation; order window open |
+| `17 0 * * *` | 09:17 | Weekday evaluation; dividend entry window open |
 | `19 2 * * *` | 11:19 | Weekday evaluation; order window open |
 | `43 4 * * *` | 13:43 | Weekday evaluation; order window open |
-| `11 6 * * *` | 15:11 | Weekday evaluation; order window open until 15:20 |
+| `53 5 * * *` | 14:53 | Weekday evaluation; dividend entry window open until 15:00 |
 | `37 8 * * *` | 17:37 | Off-hours evaluation; no orders |
 | `53 10 * * *` | 19:53 | Off-hours evaluation; no orders |
 | `23 12 * * *` | 21:23 | Off-hours evaluation; no orders |
@@ -91,6 +91,8 @@ guarantee punctual execution or real-time stop monitoring.
 The scanner reads official KIS/OpenDART data without orders. The trading bot
 places Tuesday-through-Friday entries from a valid published screen and checks
 trailing exits during each open-market invocation.
+A complete Monday or Tuesday scan within the 14-day freshness bound remains
+eligible through the Tue-Fri entry cycle, including delayed Tuesday publication.
 The automated screen uses reported cash dividends and KIS valuation fields
 without separate ordinary/special, split, share-class, metric-period, audit or
 accounting-scope verification. Missing required numeric fields remain REVIEW.
@@ -111,10 +113,11 @@ workflow failure. Manual dispatch defaults to an 800-symbol resumable batch
 (set `max_symbols=0` for a full scan). Editing or pushing code does not start a
 screening run; scans start only by manual dispatch or the weekly schedule. The
 Telegram report may be delivered whenever a delayed workflow run starts; it
-uses the latest successful scheduled screen artifact from the previous 72
-hours and rejects scan metadata older than 14 days. Its independent ledger
-claims both scan date and KST delivery date before sending, preventing duplicate
-reports after retries or ambiguous Telegram outcomes.
+uses the latest complete successful screen artifact from the previous 72 hours,
+including workflow-dispatch continuation runs, and rejects scan metadata older
+than 14 days. Its independent ledger claims both scan date and KST delivery date
+before sending, preventing duplicate reports after retries or ambiguous Telegram
+outcomes.
 
 ## Aggressive BAA universe review (2026-10-19 KST)
 
