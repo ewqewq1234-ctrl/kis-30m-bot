@@ -111,6 +111,27 @@ class TradingTests(unittest.TestCase):
         self.bot.execute_order.assert_called_once()
         self.assertIn('buy_batch_snapshot_id',self.files['/fake/dividend_state.json'])
 
+    def test_delayed_tuesday_snapshot_is_accepted_thursday_and_friday(self):
+        self.snapshot(as_of='2026-11-30',scan_date='2026-12-01')
+        self.bot.previous_exchange_session=lambda *a:date(2026,11,30)
+        with patch.dict('os.environ',GITHUB_SHA='sha'):
+            for day in (3, 4):
+                self.bot.now_kst=lambda day=day:datetime(2026,12,day,10,12)
+                t.entries(self.bot,'token',{},100000,100000)
+                state=self.files['/fake/dividend_state.json']
+                self.assertEqual(state['buy_batch_scan_date'],'2026-12-01')
+                permit=state['buy_permits']['000002']
+                t.guard_order(self.bot,'000002',permit['qty'],'02',permit['metadata'])
+        self.assertEqual(self.bot.execute_order.call_count,2)
+
+    def test_over_age_tuesday_snapshot_cannot_start_current_cycle(self):
+        self.bot.now_kst=lambda:datetime(2026,12,3,10,12)
+        self.bot.previous_exchange_session=lambda *a:date(2026,11,16)
+        self.snapshot(as_of='2026-11-16',scan_date='2026-11-17')
+        with patch.dict('os.environ',GITHUB_SHA='sha'):
+            t.entries(self.bot,'token',{},100000,100000)
+        self.bot.execute_order.assert_not_called()
+
     def test_stale_partial_or_foreign_code_snapshot_blocks_buy(self):
         for update in ({'as_of':'2026-10-30'},{'partial':True},{'source_sha':''}):
             self.snapshot(**update)
