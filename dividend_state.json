@@ -133,7 +133,7 @@
       "entry_id": "20261104-DIVIDEND-136540-BUY-DIV entry",
       "high": 14000.0,
       "armed": true,
-      "exit_intent": null
+      "exit_intent": "TRAILING_5_PERCENT"
     },
     "227840": {
       "corp_code": "01108099",
