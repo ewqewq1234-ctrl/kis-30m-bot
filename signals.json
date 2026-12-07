@@ -1,9 +1,21 @@
 {
-  "as_of": "2026-12-01",
-  "source_sha": "8f21e293a3fae4654a5f07440a20f88b98017f5c",
-  "scan_date": "2026-12-01",
+  "scan_date": "2026-12-07",
+  "as_of": "2026-12-04",
+  "source_sha": "0f7344b31ad404ee00a0a8c7a729844ae561bcae",
+  "source_run_id": "47725169882",
   "partial": false,
+  "universe_verified": true,
+  "universe_total": 4408,
+  "processed_total": 4408,
+  "unprocessed": 0,
+  "query_failed": 0,
   "validation_incomplete": true,
+  "counts": {
+    "PASS": 21,
+    "FAIL": 2109,
+    "REVIEW": 31,
+    "EXCLUDED": 2247
+  },
   "candidates": [
     {
       "code": "000270",
@@ -32,28 +44,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220321000650",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230309000734",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240312000909",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001390",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001224"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00106641",
       "industry": "30121",
-      "close": 98200.0,
-      "avg_turnover_20d": 100310459956.25,
+      "close": 97900.0,
+      "avg_turnover_20d": 97461225581.05,
       "kis_indicative_valuation": {
-        "per": "5.14",
-        "pbr": "0.62",
+        "per": "5.22",
+        "pbr": "0.63",
         "eps": "19111.00",
         "bps": "157456.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.14,
-        "pbr": 0.62,
+        "per": 5.22,
+        "pbr": 0.63,
         "eps": 19111.0,
         "bps": 157456.0
       },
@@ -1124,11 +1136,11 @@
         "roe_3y_average": 0.1748371657884935,
         "debt_ratio": 0.5994394675111578,
         "base_dividend": 6500.0,
-        "base_yield": 0.06619144602851323,
+        "base_yield": 0.06639427987742594,
         "history_method": "five_years",
         "payout_ratio": 0.28418392924643376,
-        "per": 5.14,
-        "pbr": 0.62,
+        "per": 5.22,
+        "pbr": 0.63,
         "buy_ceiling": 157456.0,
         "tax_quantity": {
           "max_total_qty": 1,
@@ -1136,7 +1148,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 98200.0
+        "tax_limited_investment": 97900.0
       },
       "query_complete": true
     },
@@ -1167,27 +1179,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317001328",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230314001191",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001873",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001235",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001530"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00149354",
       "industry": "212",
-      "close": 34600.0,
-      "avg_turnover_20d": 119131356.25,
+      "close": 34900.0,
+      "avg_turnover_20d": 103403093.75,
       "kis_indicative_valuation": {
-        "per": "4.29",
+        "per": "4.36",
         "pbr": "0.26",
         "eps": "8070.00",
         "bps": "133813.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.29,
+        "per": 4.36,
         "pbr": 0.26,
         "eps": 8070.0,
         "bps": 133813.0
@@ -2259,10 +2271,10 @@
         "roe_3y_average": 0.07018240853141398,
         "debt_ratio": 0.9344951043654985,
         "base_dividend": 1400.0,
-        "base_yield": 0.04046242774566474,
+        "base_yield": 0.04011461318051576,
         "history_method": "five_years",
         "payout_ratio": 0.16519438488954427,
-        "per": 4.29,
+        "per": 4.36,
         "pbr": 0.26,
         "buy_ceiling": 35000.0,
         "tax_quantity": {
@@ -2271,7 +2283,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 173000.0
+        "tax_limited_investment": 174500.0
       },
       "query_complete": true
     },
@@ -2302,27 +2314,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220315000910",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230320000375",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321001103",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250317000096",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000588"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00128980",
       "industry": "421",
-      "close": 3000.0,
-      "avg_turnover_20d": 153307196.9,
+      "close": 2995.0,
+      "avg_turnover_20d": 133322122.8,
       "kis_indicative_valuation": {
-        "per": "3.96",
+        "per": "3.93",
         "pbr": "0.28",
         "eps": "757.00",
         "bps": "10609.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 3.96,
+        "per": 3.93,
         "pbr": 0.28,
         "eps": 757.0,
         "bps": 10609.0
@@ -3394,10 +3406,10 @@
         "roe_3y_average": 0.05727355096682984,
         "debt_ratio": 0.4331470773452846,
         "base_dividend": 190.0,
-        "base_yield": 0.06333333333333334,
+        "base_yield": 0.06343906510851419,
         "history_method": "five_years",
         "payout_ratio": 0.3106128508467416,
-        "per": 3.96,
+        "per": 3.93,
         "pbr": 0.28,
         "buy_ceiling": 4750.0,
         "tax_quantity": {
@@ -3406,7 +3418,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 105000.0
+        "tax_limited_investment": 104825.0
       },
       "query_complete": true
     },
@@ -3437,28 +3449,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220315000630",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230316001157",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240319000625",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250320001058",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000934"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00122481",
       "industry": "23312",
-      "close": 3295.0,
-      "avg_turnover_20d": 177900441.9,
+      "close": 3305.0,
+      "avg_turnover_20d": 192752167.1,
       "kis_indicative_valuation": {
-        "per": "3.80",
-        "pbr": "0.39",
+        "per": "3.79",
+        "pbr": "0.38",
         "eps": "866.00",
         "bps": "8538.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 3.8,
-        "pbr": 0.39,
+        "per": 3.79,
+        "pbr": 0.38,
         "eps": 866.0,
         "bps": 8538.0
       },
@@ -4529,11 +4541,11 @@
         "roe_3y_average": 0.12223633094071214,
         "debt_ratio": 0.5344740889574873,
         "base_dividend": 150.0,
-        "base_yield": 0.04552352048558422,
+        "base_yield": 0.0453857791225416,
         "history_method": "five_years",
         "payout_ratio": 0.15760691563970913,
-        "per": 3.8,
-        "pbr": 0.39,
+        "per": 3.79,
+        "pbr": 0.38,
         "buy_ceiling": 3750.0,
         "tax_quantity": {
           "max_total_qty": 47,
@@ -4541,7 +4553,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 154865.0
+        "tax_limited_investment": 155335.0
       },
       "query_complete": true
     },
@@ -4572,28 +4584,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317000620",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230323001143",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321001207",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000898",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001550"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00153339",
       "industry": "20129",
-      "close": 4500.0,
-      "avg_turnover_20d": 176921443.0,
+      "close": 4480.0,
+      "avg_turnover_20d": 176091988.45,
       "kis_indicative_valuation": {
-        "per": "7.84",
-        "pbr": "0.43",
+        "per": "7.72",
+        "pbr": "0.42",
         "eps": "574.00",
         "bps": "10506.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 7.84,
-        "pbr": 0.43,
+        "per": 7.72,
+        "pbr": 0.42,
         "eps": 574.0,
         "bps": 10506.0
       },
@@ -5664,11 +5676,11 @@
         "roe_3y_average": 0.05862387142827536,
         "debt_ratio": 0.6744383896615261,
         "base_dividend": 250.0,
-        "base_yield": 0.05555555555555555,
+        "base_yield": 0.05580357142857143,
         "history_method": "five_years",
         "payout_ratio": 0.4209966864954095,
-        "per": 7.84,
-        "pbr": 0.43,
+        "per": 7.72,
+        "pbr": 0.42,
         "buy_ceiling": 5740.0,
         "tax_quantity": {
           "max_total_qty": 28,
@@ -5676,7 +5688,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 126000.0
+        "tax_limited_investment": 125440.0
       },
       "query_complete": true
     },
@@ -5707,27 +5719,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317000976",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230316000950",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314001246",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001177",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001374"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00191472",
       "industry": "20119",
-      "close": 52700.0,
-      "avg_turnover_20d": 285490567.5,
+      "close": 52900.0,
+      "avg_turnover_20d": 211142022.5,
       "kis_indicative_valuation": {
-        "per": "5.00",
+        "per": "4.98",
         "pbr": "0.33",
         "eps": "10548.00",
         "bps": "158242.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.0,
+        "per": 4.98,
         "pbr": 0.33,
         "eps": 10548.0,
         "bps": 158242.0
@@ -6799,10 +6811,10 @@
         "roe_3y_average": 0.09267507962490895,
         "debt_ratio": 0.352821058339156,
         "base_dividend": 3250.0,
-        "base_yield": 0.061669829222011384,
+        "base_yield": 0.06143667296786389,
         "history_method": "five_years",
         "payout_ratio": 0.2538087630871854,
-        "per": 5.0,
+        "per": 4.98,
         "pbr": 0.33,
         "buy_ceiling": 81250.0,
         "tax_quantity": {
@@ -6811,7 +6823,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 52700.0
+        "tax_limited_investment": 52900.0
       },
       "query_complete": true
     },
@@ -6842,28 +6854,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317000875",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230323000756",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240325000553",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250320000091",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000938"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00157070",
       "industry": "2812",
-      "close": 44900.0,
-      "avg_turnover_20d": 987727945.0,
+      "close": 45600.0,
+      "avg_turnover_20d": 923793861.25,
       "kis_indicative_valuation": {
-        "per": "4.32",
-        "pbr": "0.39",
+        "per": "4.52",
+        "pbr": "0.41",
         "eps": "10383.00",
         "bps": "114828.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.32,
-        "pbr": 0.39,
+        "per": 4.52,
+        "pbr": 0.41,
         "eps": 10383.0,
         "bps": 114828.0
       },
@@ -7934,11 +7946,11 @@
         "roe_3y_average": 0.10576224797804516,
         "debt_ratio": 0.39470469458342683,
         "base_dividend": 2200.0,
-        "base_yield": 0.04899777282850779,
+        "base_yield": 0.04824561403508772,
         "history_method": "five_years",
         "payout_ratio": 0.1939557489745146,
-        "per": 4.32,
-        "pbr": 0.39,
+        "per": 4.52,
+        "pbr": 0.41,
         "buy_ceiling": 55000.0,
         "tax_quantity": {
           "max_total_qty": 2,
@@ -7946,7 +7958,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 89800.0
+        "tax_limited_investment": 91200.0
       },
       "query_complete": true
     },
@@ -7977,27 +7989,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220321001408",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230322000776",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000896",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250320001127",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000707"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00372882",
       "industry": "63991",
-      "close": 2365.0,
-      "avg_turnover_20d": 1589446946.9,
+      "close": 2315.0,
+      "avg_turnover_20d": 816779271.75,
       "kis_indicative_valuation": {
-        "per": "4.32",
+        "per": "4.25",
         "pbr": "0.42",
         "eps": "548.00",
         "bps": "5605.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.32,
+        "per": 4.25,
         "pbr": 0.42,
         "eps": 548.0,
         "bps": 5605.0
@@ -9069,10 +9081,10 @@
         "roe_3y_average": 0.07379009190477358,
         "debt_ratio": 0.8224781340340314,
         "base_dividend": 100.0,
-        "base_yield": 0.042283298097251586,
+        "base_yield": 0.04319654427645788,
         "history_method": "five_years",
         "payout_ratio": 0.2628291757155402,
-        "per": 4.32,
+        "per": 4.25,
         "pbr": 0.42,
         "buy_ceiling": 2500.0,
         "tax_quantity": {
@@ -9081,7 +9093,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 167915.0
+        "tax_limited_investment": 164365.0
       },
       "query_complete": true
     },
@@ -9112,27 +9124,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220218001046",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230220001611",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240221001626",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250220001279",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002256"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00398792",
       "industry": "303",
-      "close": 25350.0,
-      "avg_turnover_20d": 2582198577.5,
+      "close": 25200.0,
+      "avg_turnover_20d": 2331257255.0,
       "kis_indicative_valuation": {
-        "per": "9.66",
+        "per": "9.74",
         "pbr": "0.60",
         "eps": "2623.00",
         "bps": "42534.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 9.66,
+        "per": 9.74,
         "pbr": 0.6,
         "eps": 2623.0,
         "bps": 42534.0
@@ -10204,10 +10216,10 @@
         "roe_3y_average": 0.09112411596055132,
         "debt_ratio": 0.312987703712169,
         "base_dividend": 1700.0,
-        "base_yield": 0.0670611439842209,
+        "base_yield": 0.06746031746031746,
         "history_method": "five_years",
         "payout_ratio": 0.3142359093038092,
-        "per": 9.66,
+        "per": 9.74,
         "pbr": 0.6,
         "buy_ceiling": 26230.0,
         "tax_quantity": {
@@ -10216,7 +10228,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 101400.0
+        "tax_limited_investment": 100800.0
       },
       "query_complete": true
     },
@@ -10247,28 +10259,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317001002",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230316001190",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314001436",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001222",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260402002347"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00426086",
       "industry": "2049",
-      "close": 11050.0,
-      "avg_turnover_20d": 2067798415.0,
+      "close": 10520.0,
+      "avg_turnover_20d": 2171549198.5,
       "kis_indicative_valuation": {
-        "per": "7.54",
-        "pbr": "0.47",
+        "per": "7.13",
+        "pbr": "0.44",
         "eps": "1466.00",
         "bps": "23511.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 7.54,
-        "pbr": 0.47,
+        "per": 7.13,
+        "pbr": 0.44,
         "eps": 1466.0,
         "bps": 23511.0
       },
@@ -11339,11 +11351,11 @@
         "roe_3y_average": 0.10970909642461289,
         "debt_ratio": 0.5941566647566154,
         "base_dividend": 1000.0,
-        "base_yield": 0.09049773755656108,
+        "base_yield": 0.09505703422053231,
         "history_method": "five_years",
         "payout_ratio": 0.4226841675252331,
-        "per": 7.54,
-        "pbr": 0.47,
+        "per": 7.13,
+        "pbr": 0.44,
         "buy_ceiling": 14660.0,
         "tax_quantity": {
           "max_total_qty": 7,
@@ -11351,7 +11363,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 77350.0
+        "tax_limited_investment": 73640.0
       },
       "query_complete": true
     },
@@ -11382,27 +11394,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317000703",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230316000929",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321000995",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001422",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000811"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00583442",
       "industry": "20411",
-      "close": 7760.0,
-      "avg_turnover_20d": 167714134.0,
+      "close": 7750.0,
+      "avg_turnover_20d": 162094053.25,
       "kis_indicative_valuation": {
-        "per": "9.65",
+        "per": "9.64",
         "pbr": "0.38",
         "eps": "804.00",
         "bps": "20328.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 9.65,
+        "per": 9.64,
         "pbr": 0.38,
         "eps": 804.0,
         "bps": 20328.0
@@ -12474,10 +12486,10 @@
         "roe_3y_average": 0.06890638592575389,
         "debt_ratio": 0.8135993951769486,
         "base_dividend": 350.0,
-        "base_yield": 0.045103092783505154,
+        "base_yield": 0.04516129032258064,
         "history_method": "five_years",
         "payout_ratio": 0.27681403178969327,
-        "per": 9.65,
+        "per": 9.64,
         "pbr": 0.38,
         "buy_ceiling": 8040.0,
         "tax_quantity": {
@@ -12486,7 +12498,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 131920.0
+        "tax_limited_investment": 131750.0
       },
       "query_complete": true
     },
@@ -12517,28 +12529,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317001234",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230316001437",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314001268",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250313001218",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320001194"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00587466",
       "industry": "201",
-      "close": 82900.0,
-      "avg_turnover_20d": 271364205.0,
+      "close": 82800.0,
+      "avg_turnover_20d": 224043797.5,
       "kis_indicative_valuation": {
-        "per": "4.42",
-        "pbr": "0.30",
+        "per": "4.33",
+        "pbr": "0.29",
         "eps": "18774.00",
         "bps": "279950.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.42,
-        "pbr": 0.3,
+        "per": 4.33,
+        "pbr": 0.29,
         "eps": 18774.0,
         "bps": 279950.0
       },
@@ -13609,11 +13621,11 @@
         "roe_3y_average": 0.08355253427757255,
         "debt_ratio": 0.3534531449481345,
         "base_dividend": 4250.0,
-        "base_yield": 0.05126658624849216,
+        "base_yield": 0.051328502415458936,
         "history_method": "five_years",
         "payout_ratio": 0.21237319741268573,
-        "per": 4.42,
-        "pbr": 0.3,
+        "per": 4.33,
+        "pbr": 0.29,
         "buy_ceiling": 106250.0,
         "tax_quantity": {
           "max_total_qty": 1,
@@ -13621,7 +13633,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 82900.0
+        "tax_limited_investment": 82800.0
       },
       "query_complete": true
     },
@@ -13652,28 +13664,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220315000841",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230314000700",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240318000671",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001032",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001219"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00564562",
       "industry": "26519",
-      "close": 16340.0,
-      "avg_turnover_20d": 1001710238.25,
+      "close": 15910.0,
+      "avg_turnover_20d": 946141118.75,
       "kis_indicative_valuation": {
-        "per": "5.68",
-        "pbr": "0.69",
+        "per": "5.59",
+        "pbr": "0.68",
         "eps": "2877.00",
         "bps": "23796.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.68,
-        "pbr": 0.69,
+        "per": 5.59,
+        "pbr": 0.68,
         "eps": 2877.0,
         "bps": 23796.0
       },
@@ -14744,11 +14756,11 @@
         "roe_3y_average": 0.13572034094384436,
         "debt_ratio": 0.5646407927946216,
         "base_dividend": 800.0,
-        "base_yield": 0.04895960832313342,
+        "base_yield": 0.0502828409805154,
         "history_method": "five_years",
         "payout_ratio": 0.2814165714353337,
-        "per": 5.68,
-        "pbr": 0.69,
+        "per": 5.59,
+        "pbr": 0.68,
         "buy_ceiling": 20000.0,
         "tax_quantity": {
           "max_total_qty": 7,
@@ -14756,7 +14768,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 114380.0
+        "tax_limited_investment": 111370.0
       },
       "query_complete": true
     },
@@ -14787,18 +14799,18 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220527000618",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230330001763",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321001503",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250515001393",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001381"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00679314",
       "industry": "20202",
-      "close": 3335.0,
-      "avg_turnover_20d": 344991594.15,
+      "close": 3390.0,
+      "avg_turnover_20d": 337838813.4,
       "kis_indicative_valuation": {
         "per": "5.08",
         "pbr": "0.36",
@@ -15879,7 +15891,7 @@
         "roe_3y_average": 0.08919499344490484,
         "debt_ratio": 0.7505667993367433,
         "base_dividend": 150.0,
-        "base_yield": 0.044977511244377814,
+        "base_yield": 0.04424778761061947,
         "history_method": "five_years",
         "payout_ratio": 0.17511994269877723,
         "per": 5.08,
@@ -15891,7 +15903,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 156745.0
+        "tax_limited_investment": 159330.0
       },
       "query_complete": true
     },
@@ -15922,28 +15934,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220330001375",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230403003576",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001937",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250331004301",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001337"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "01267684",
       "industry": "762",
-      "close": 21800.0,
-      "avg_turnover_20d": 323857958.75,
+      "close": 22050.0,
+      "avg_turnover_20d": 302469617.5,
       "kis_indicative_valuation": {
-        "per": "4.09",
-        "pbr": "0.45",
+        "per": "4.19",
+        "pbr": "0.46",
         "eps": "5327.00",
         "bps": "48373.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.09,
-        "pbr": 0.45,
+        "per": 4.19,
+        "pbr": 0.46,
         "eps": 5327.0,
         "bps": 48373.0
       },
@@ -17014,11 +17026,11 @@
         "roe_3y_average": 0.1351720524565813,
         "debt_ratio": 0.2027008302937496,
         "base_dividend": 1000.0,
-        "base_yield": 0.045871559633027525,
+        "base_yield": 0.045351473922902494,
         "history_method": "five_years",
         "payout_ratio": 0.19007172024035157,
-        "per": 4.09,
-        "pbr": 0.45,
+        "per": 4.19,
+        "pbr": 0.46,
         "buy_ceiling": 25000.0,
         "tax_quantity": {
           "max_total_qty": 5,
@@ -17026,7 +17038,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 109000.0
+        "tax_limited_investment": 110250.0
       },
       "query_complete": true
     },
@@ -17057,27 +17069,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221014000319",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230403003420",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329002967",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250320000851",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000354"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00422284",
       "industry": "581",
       "close": 12840.0,
-      "avg_turnover_20d": 223495561.5,
+      "avg_turnover_20d": 167445187.5,
       "kis_indicative_valuation": {
-        "per": "5.61",
+        "per": "5.59",
         "pbr": "0.44",
         "eps": "2290.00",
         "bps": "29432.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.61,
+        "per": 5.59,
         "pbr": 0.44,
         "eps": 2290.0,
         "bps": 29432.0
@@ -18152,7 +18164,7 @@
         "base_yield": 0.06619937694704049,
         "history_method": "five_years",
         "payout_ratio": 0.5205911503504751,
-        "per": 5.61,
+        "per": 5.59,
         "pbr": 0.44,
         "buy_ceiling": 21250.0,
         "tax_quantity": {
@@ -18192,27 +18204,27 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220316000778",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230314000699",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240312000889",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250311000929",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260702000296"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "00490151",
       "industry": "2629",
-      "close": 3725.0,
-      "avg_turnover_20d": 642869600.3,
+      "close": 3690.0,
+      "avg_turnover_20d": 551870762.8,
       "kis_indicative_valuation": {
-        "per": "6.29",
+        "per": "6.22",
         "pbr": "0.36",
         "eps": "592.00",
         "bps": "10321.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 6.29,
+        "per": 6.22,
         "pbr": 0.36,
         "eps": 592.0,
         "bps": 10321.0
@@ -19284,10 +19296,10 @@
         "roe_3y_average": 0.07887865584830289,
         "debt_ratio": 0.3974487002383894,
         "base_dividend": 300.0,
-        "base_yield": 0.08053691275167785,
+        "base_yield": 0.08130081300813008,
         "history_method": "five_years",
         "payout_ratio": 0.37699651681280155,
-        "per": 6.29,
+        "per": 6.22,
         "pbr": 0.36,
         "buy_ceiling": 5920.0,
         "tax_quantity": {
@@ -19296,1142 +19308,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 85675.0
-      },
-      "query_complete": true
-    },
-    {
-      "code": "136540",
-      "isin": "KR7136540002",
-      "name": "윈스테크넷",
-      "market": "KOSDAQ",
-      "share_class": "common",
-      "risk_verified": true,
-      "risk_flagged": false,
-      "listing_date": "2011-05-02",
-      "listing_date_verified": true,
-      "exclusion": null,
-      "master_group": "ST",
-      "master_flags": {
-        "etp": "",
-        "spac": "N",
-        "halt": "N",
-        "liquidation": "N",
-        "managed": "N",
-        "preferred": "0",
-        "month": "12",
-        "bank": "N",
-        "securities": "N",
-        "insurance": "N"
-      },
-      "review_reasons": [],
-      "sources": [
-        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
-        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220316000903",
-        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230317001041",
-        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314001177",
-        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000670",
-        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000862"
-      ],
-      "as_of": "2026-12-01",
-      "corp_code": "00868705",
-      "industry": "62021",
-      "close": 13710.0,
-      "avg_turnover_20d": 1976399230.75,
-      "kis_indicative_valuation": {
-        "per": "9.15",
-        "pbr": "0.80",
-        "eps": "1499.00",
-        "bps": "17215.00",
-        "stac_month": "12"
-      },
-      "valuation": {
-        "per": 9.15,
-        "pbr": 0.8,
-        "eps": 1499.0,
-        "bps": 17215.0
-      },
-      "expected_fiscal_year": 2025,
-      "disclosure_fingerprint": "1ee6223ea04bbea7db850bb7bbf459cd19eef5e6c20bd3b652d6ec2fc1f75594",
-      "annual": [
-        {
-          "year": 2021,
-          "scope": "CFS_PARENT",
-          "unit": "KRW",
-          "report_code": "11011",
-          "rcept_nos": [
-            "20220316000903"
-          ],
-          "equity": 158619305491.0,
-          "equity_open": 127099168150.0,
-          "equity_total": 162743262581.0,
-          "liabilities": 26121961086.0,
-          "capital": 6905831000.0,
-          "income": 18409021763.0,
-          "ocf": 23139653318.0,
-          "cash_dps": 500.0,
-          "total_taxable_annual_dps": 500.0,
-          "cash_dividends": 6246000000.0
-        },
-        {
-          "year": 2022,
-          "scope": "CFS_PARENT",
-          "unit": "KRW",
-          "report_code": "11011",
-          "rcept_nos": [
-            "20230317001041"
-          ],
-          "equity": 172286231421.0,
-          "equity_open": 158619305491.0,
-          "equity_total": 176459793395.0,
-          "liabilities": 29150711546.0,
-          "capital": 6932081000.0,
-          "income": 19258260121.0,
-          "ocf": 21371859901.0,
-          "cash_dps": 500.0,
-          "total_taxable_annual_dps": 500.0,
-          "cash_dividends": 6272000000.0
-        },
-        {
-          "year": 2023,
-          "scope": "CFS_PARENT",
-          "unit": "KRW",
-          "report_code": "11011",
-          "rcept_nos": [
-            "20240314001177"
-          ],
-          "equity": 187325131816.0,
-          "equity_open": 172286231421.0,
-          "equity_total": 191280702788.0,
-          "liabilities": 29545140121.0,
-          "capital": 6932081000.0,
-          "income": 21086732129.0,
-          "ocf": 29460456419.0,
-          "cash_dps": 500.0,
-          "total_taxable_annual_dps": 500.0,
-          "cash_dividends": 6272000000.0
-        },
-        {
-          "year": 2024,
-          "scope": "CFS_PARENT",
-          "unit": "KRW",
-          "report_code": "11011",
-          "rcept_nos": [
-            "20250319000670"
-          ],
-          "equity": 176657780129.0,
-          "equity_open": 187325131816.0,
-          "equity_total": 180725651588.0,
-          "liabilities": 23137037636.0,
-          "capital": 6932081000.0,
-          "income": 19759321858.0,
-          "ocf": 19523409381.0,
-          "cash_dps": 800.0,
-          "total_taxable_annual_dps": 800.0,
-          "cash_dividends": 8798000000.0
-        },
-        {
-          "year": 2025,
-          "scope": "CFS_PARENT",
-          "unit": "KRW",
-          "report_code": "11011",
-          "rcept_nos": [
-            "20260312000862"
-          ],
-          "equity": 184835831165.0,
-          "equity_open": 176657780129.0,
-          "equity_total": 185190120916.0,
-          "liabilities": 24782173028.0,
-          "capital": 6932081000.0,
-          "income": 18404794500.0,
-          "ocf": 16118088520.0,
-          "cash_dps": 800.0,
-          "total_taxable_annual_dps": 800.0,
-          "cash_dividends": 8596000000.0
-        }
-      ],
-      "raw_dividend_reports": [
-        {
-          "year": 2021,
-          "data": [
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당액면가액(원)",
-              "stock_knd": "-",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "18,409",
-              "frmtrm": "18,234",
-              "lwfr": "14,628",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(별도)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "18,044",
-              "frmtrm": "18,424",
-              "lwfr": "13,312",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)주당순이익(원)",
-              "stock_knd": "-",
-              "thstrm": "1,671",
-              "frmtrm": "1,663",
-              "lwfr": "1,323",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "6,246",
-              "frmtrm": "4,394",
-              "lwfr": "3,856",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)현금배당성향(%)",
-              "stock_knd": "-",
-              "thstrm": "33.90",
-              "frmtrm": "24.10",
-              "lwfr": "26.40",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "3.00",
-              "frmtrm": "2.20",
-              "lwfr": "2.70",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "보통주",
-              "thstrm": "500",
-              "frmtrm": "400",
-              "lwfr": "350",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            },
-            {
-              "rcept_no": "20220316000903",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2021-12-31"
-            }
-          ]
-        },
-        {
-          "year": 2022,
-          "data": [
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당액면가액(원)",
-              "stock_knd": "-",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "19,239",
-              "frmtrm": "18,409",
-              "lwfr": "18,234",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(별도)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "19,147",
-              "frmtrm": "18,044",
-              "lwfr": "18,424",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)주당순이익(원)",
-              "stock_knd": "-",
-              "thstrm": "1,537",
-              "frmtrm": "1,671",
-              "lwfr": "1,663",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "6,272",
-              "frmtrm": "6,246",
-              "lwfr": "4,394",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)현금배당성향(%)",
-              "stock_knd": "-",
-              "thstrm": "32.60",
-              "frmtrm": "33.90",
-              "lwfr": "24.10",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "3.90",
-              "frmtrm": "3.00",
-              "lwfr": "2.20",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "보통주",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "400",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            },
-            {
-              "rcept_no": "20230317001041",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2022-12-31"
-            }
-          ]
-        },
-        {
-          "year": 2023,
-          "data": [
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당액면가액(원)",
-              "stock_knd": "-",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "21,087",
-              "frmtrm": "19,239",
-              "lwfr": "18,409",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(별도)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "20,945",
-              "frmtrm": "19,147",
-              "lwfr": "18,044",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)주당순이익(원)",
-              "stock_knd": "-",
-              "thstrm": "1,681",
-              "frmtrm": "1,537",
-              "lwfr": "1,671",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "6,272",
-              "frmtrm": "6,272",
-              "lwfr": "6,246",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)현금배당성향(%)",
-              "stock_knd": "-",
-              "thstrm": "29.70",
-              "frmtrm": "32.60",
-              "lwfr": "33.90",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "4.00",
-              "frmtrm": "3.90",
-              "lwfr": "3.00",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "보통주",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            },
-            {
-              "rcept_no": "20240314001177",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2023-12-31"
-            }
-          ]
-        },
-        {
-          "year": 2024,
-          "data": [
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당액면가액(원)",
-              "stock_knd": "-",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "19,759",
-              "frmtrm": "21,087",
-              "lwfr": "19,259",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(별도)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "19,557",
-              "frmtrm": "20,945",
-              "lwfr": "19,147",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)주당순이익(원)",
-              "stock_knd": "-",
-              "thstrm": "1,613",
-              "frmtrm": "1,681",
-              "lwfr": "1,537",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "8,798",
-              "frmtrm": "6,272",
-              "lwfr": "6,272",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)현금배당성향(%)",
-              "stock_knd": "-",
-              "thstrm": "44.30",
-              "frmtrm": "29.70",
-              "lwfr": "32.60",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "6.30",
-              "frmtrm": "4.00",
-              "lwfr": "3.90",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "보통주",
-              "thstrm": "800",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            },
-            {
-              "rcept_no": "20250319000670",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2024-12-31"
-            }
-          ]
-        },
-        {
-          "year": 2025,
-          "data": [
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당액면가액(원)",
-              "stock_knd": "-",
-              "thstrm": "500",
-              "frmtrm": "500",
-              "lwfr": "500",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "18,405",
-              "frmtrm": "19,759",
-              "lwfr": "21,087",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(별도)당기순이익(백만원)",
-              "stock_knd": "-",
-              "thstrm": "16,452",
-              "frmtrm": "19,557",
-              "lwfr": "20,945",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)주당순이익(원)",
-              "stock_knd": "-",
-              "thstrm": "1,700",
-              "frmtrm": "1,613",
-              "lwfr": "1,681",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "8,596",
-              "frmtrm": "8,798",
-              "lwfr": "6,272",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당금총액(백만원)",
-              "stock_knd": "-",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "(연결)현금배당성향(%)",
-              "stock_knd": "-",
-              "thstrm": "46.70",
-              "frmtrm": "44.30",
-              "lwfr": "29.70",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "6.60",
-              "frmtrm": "6.30",
-              "lwfr": "4.00",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "현금배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주식배당수익률(%)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "보통주",
-              "thstrm": "800",
-              "frmtrm": "800",
-              "lwfr": "500",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 현금배당금(원)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "보통주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            },
-            {
-              "rcept_no": "20260312000862",
-              "corp_cls": "K",
-              "corp_code": "00868705",
-              "corp_name": "윈스테크넷",
-              "se": "주당 주식배당(주)",
-              "stock_knd": "우선주",
-              "thstrm": "-",
-              "frmtrm": "-",
-              "lwfr": "-",
-              "stlm_dt": "2025-12-31"
-            }
-          ]
-        }
-      ],
-      "latest_balance": {
-        "year": 2026,
-        "scope": "CFS_PARENT",
-        "unit": "KRW",
-        "report_code": "11014",
-        "rcept_nos": [
-          "20261113001351"
-        ],
-        "equity": 183542195015.0,
-        "equity_open": 184835831165.0,
-        "equity_total": 183897762314.0,
-        "liabilities": 17042087838.0,
-        "capital": 6932081000.0,
-        "latest_disclosure_verified": true
-      },
-      "status": "PASS",
-      "reasons": [],
-      "checks": {
-        "valid_close": true,
-        "market_status_verified": true,
-        "market_status_safe": true,
-        "annual_periods": true,
-        "annual_krw_units": true,
-        "positive_income": true,
-        "positive_ocf": true,
-        "roe": true,
-        "positive_equity": true,
-        "debt": true,
-        "capital_not_impaired": true,
-        "dividend_history_or_high_yield": true,
-        "dividend_yield": true,
-        "no_30pct_cut": true,
-        "payout": true,
-        "per": true,
-        "pbr": true,
-        "turnover": true
-      },
-      "metrics": {
-        "roe_3y_average": 0.10922476801027887,
-        "debt_ratio": 0.09267153457202561,
-        "base_dividend": 800.0,
-        "base_yield": 0.058351568198395334,
-        "history_method": "five_years",
-        "payout_ratio": 0.39942044045483105,
-        "per": 9.15,
-        "pbr": 0.8,
-        "buy_ceiling": 14990.0,
-        "tax_quantity": {
-          "max_total_qty": 8,
-          "additional_qty": 8,
-          "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
-        },
-        "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 109680.0
+        "tax_limited_investment": 84870.0
       },
       "query_complete": true
     },
@@ -20462,28 +19339,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317001233",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230323001498",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240321001611",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250320001486",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001346"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "01067516",
       "industry": "58219",
-      "close": 33750.0,
-      "avg_turnover_20d": 328237436.25,
+      "close": 34050.0,
+      "avg_turnover_20d": 304071722.5,
       "kis_indicative_valuation": {
-        "per": "8.26",
-        "pbr": "0.46",
+        "per": "8.38",
+        "pbr": "0.47",
         "eps": "4085.00",
         "bps": "73255.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 8.26,
-        "pbr": 0.46,
+        "per": 8.38,
+        "pbr": 0.47,
         "eps": 4085.0,
         "bps": 73255.0
       },
@@ -21554,11 +20431,11 @@
         "roe_3y_average": 0.12620640609155523,
         "debt_ratio": 0.36417704539810986,
         "base_dividend": 4000.0,
-        "base_yield": 0.11851851851851852,
+        "base_yield": 0.11747430249632893,
         "history_method": "five_years",
         "payout_ratio": 0.48801453330344724,
-        "per": 8.26,
-        "pbr": 0.46,
+        "per": 8.38,
+        "pbr": 0.47,
         "buy_ceiling": 40850.0,
         "tax_quantity": {
           "max_total_qty": 1,
@@ -21566,7 +20443,7 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 33750.0
+        "tax_limited_investment": 34050.0
       },
       "query_complete": true
     },
@@ -21597,28 +20474,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220322000718",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230831001322",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001384",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319000794",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000849"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "01074862",
       "industry": "85503",
-      "close": 40350.0,
-      "avg_turnover_20d": 1304609427.5,
+      "close": 39550.0,
+      "avg_turnover_20d": 1235534087.5,
       "kis_indicative_valuation": {
-        "per": "5.11",
-        "pbr": "0.84",
+        "per": "5.18",
+        "pbr": "0.85",
         "eps": "7903.00",
         "bps": "48011.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.11,
-        "pbr": 0.84,
+        "per": 5.18,
+        "pbr": 0.85,
         "eps": 7903.0,
         "bps": 48011.0
       },
@@ -22689,11 +21566,11 @@
         "roe_3y_average": 0.16355093724848602,
         "debt_ratio": 0.7364140552998619,
         "base_dividend": 2000.0,
-        "base_yield": 0.04956629491945477,
+        "base_yield": 0.05056890012642225,
         "history_method": "five_years",
         "payout_ratio": 0.311387200393536,
-        "per": 5.11,
-        "pbr": 0.84,
+        "per": 5.18,
+        "pbr": 0.85,
         "buy_ceiling": 48011.0,
         "tax_quantity": {
           "max_total_qty": 2,
@@ -22701,7 +21578,1142 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 80700.0
+        "tax_limited_investment": 79100.0
+      },
+      "query_complete": true
+    },
+    {
+      "code": "243070",
+      "isin": "KR7243070000",
+      "name": "휴온스",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2016-06-03",
+      "listing_date_verified": true,
+      "exclusion": null,
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "N",
+        "securities": "N",
+        "insurance": "N"
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220317000913",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230323001363",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320000849",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318000815",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001636"
+      ],
+      "as_of": "2026-12-04",
+      "corp_code": "01159853",
+      "industry": "212",
+      "close": 15170.0,
+      "avg_turnover_20d": 430764488.0,
+      "kis_indicative_valuation": {
+        "per": "4.38",
+        "pbr": "0.49",
+        "eps": "3561.00",
+        "bps": "32090.00",
+        "stac_month": "12"
+      },
+      "valuation": {
+        "per": 4.38,
+        "pbr": 0.49,
+        "eps": 3561.0,
+        "bps": 32090.0
+      },
+      "expected_fiscal_year": 2025,
+      "disclosure_fingerprint": "cdc26263d5c07f647a74ae5e70d2ae3deb2cbb52364761bd44a5082192c8ded5",
+      "annual": [
+        {
+          "year": 2021,
+          "scope": "CFS_PARENT",
+          "unit": "KRW",
+          "report_code": "11011",
+          "rcept_nos": [
+            "20220317000913"
+          ],
+          "equity": 266092728960.0,
+          "equity_open": 238796523252.0,
+          "equity_total": 270635209750.0,
+          "liabilities": 166262425460.0,
+          "capital": 5429835500.0,
+          "income": 30752118639.0,
+          "ocf": 55592925481.0,
+          "cash_dps": 600.0,
+          "total_taxable_annual_dps": 600.0,
+          "cash_dividends": 6455000000.0
+        },
+        {
+          "year": 2022,
+          "scope": "CFS_PARENT",
+          "unit": "KRW",
+          "report_code": "11011",
+          "rcept_nos": [
+            "20230323001363"
+          ],
+          "equity": 282455781386.0,
+          "equity_open": 266092728960.0,
+          "equity_total": 287519610797.0,
+          "liabilities": 185107014549.0,
+          "capital": 5967774500.0,
+          "income": 22444026554.0,
+          "ocf": 32017643103.0,
+          "cash_dps": 600.0,
+          "total_taxable_annual_dps": 600.0,
+          "cash_dividends": 7098000000.0
+        },
+        {
+          "year": 2023,
+          "scope": "CFS_PARENT",
+          "unit": "KRW",
+          "report_code": "11011",
+          "rcept_nos": [
+            "20240320000849"
+          ],
+          "equity": 325404470470.0,
+          "equity_open": 282455781386.0,
+          "equity_total": 330412261178.0,
+          "liabilities": 206873327848.0,
+          "capital": 5989832500.0,
+          "income": 50472994765.0,
+          "ocf": 52143053263.0,
+          "cash_dps": 630.0,
+          "total_taxable_annual_dps": 630.0,
+          "cash_dividends": 7467000000.0
+        },
+        {
+          "year": 2024,
+          "scope": "CFS_PARENT",
+          "unit": "KRW",
+          "report_code": "11011",
+          "rcept_nos": [
+            "20250318000815"
+          ],
+          "equity": 345970845836.0,
+          "equity_open": 325404470470.0,
+          "equity_total": 350594854563.0,
+          "liabilities": 255690371372.0,
+          "capital": 5989832500.0,
+          "income": 29453533833.0,
+          "ocf": 52558668004.0,
+          "cash_dps": 630.0,
+          "total_taxable_annual_dps": 630.0,
+          "cash_dividends": 7451000000.0
+        },
+        {
+          "year": 2025,
+          "scope": "CFS_PARENT",
+          "unit": "KRW",
+          "report_code": "11011",
+          "rcept_nos": [
+            "20260323001636"
+          ],
+          "equity": 373905688755.0,
+          "equity_open": 345970845836.0,
+          "equity_total": 414861334813.0,
+          "liabilities": 265420454725.0,
+          "capital": 5989832500.0,
+          "income": 42660591067.0,
+          "ocf": 45005541724.0,
+          "cash_dps": 920.0,
+          "total_taxable_annual_dps": 920.0,
+          "cash_dividends": 10720000000.0
+        }
+      ],
+      "raw_dividend_reports": [
+        {
+          "year": 2021,
+          "data": [
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당액면가액(원)",
+              "stock_knd": "-",
+              "thstrm": "500",
+              "frmtrm": "500",
+              "lwfr": "500",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "30,581",
+              "frmtrm": "56,586",
+              "lwfr": "37,413",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(별도)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "31,692",
+              "frmtrm": "49,404",
+              "lwfr": "40,647",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)주당순이익(원)",
+              "stock_knd": "-",
+              "thstrm": "2,858",
+              "frmtrm": "5,645",
+              "lwfr": "3,872",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "6,455",
+              "frmtrm": "5,874",
+              "lwfr": "6,279",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "538",
+              "frmtrm": "489",
+              "lwfr": "448",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)현금배당성향(%)",
+              "stock_knd": "-",
+              "thstrm": "21.00",
+              "frmtrm": "11.00",
+              "lwfr": "16.00",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "1.09",
+              "frmtrm": "0.88",
+              "lwfr": "1.18",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "보통주",
+              "thstrm": "600",
+              "frmtrm": "600",
+              "lwfr": "700",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "보통주",
+              "thstrm": "0",
+              "frmtrm": "0",
+              "lwfr": "0",
+              "stlm_dt": "2021-12-31"
+            },
+            {
+              "rcept_no": "20220317000913",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "data": [
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당액면가액(원)",
+              "stock_knd": "-",
+              "thstrm": "500",
+              "frmtrm": "500",
+              "lwfr": "500",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "22,515",
+              "frmtrm": "30,581",
+              "lwfr": "56,586",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(별도)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "22,900",
+              "frmtrm": "31,692",
+              "lwfr": "49,404",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)주당순이익(원)",
+              "stock_knd": "-",
+              "thstrm": "1,891",
+              "frmtrm": "2,858",
+              "lwfr": "5,645",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "7,098",
+              "frmtrm": "6,455",
+              "lwfr": "5,874",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "538",
+              "lwfr": "489",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)현금배당성향(%)",
+              "stock_knd": "-",
+              "thstrm": "31.00",
+              "frmtrm": "21.00",
+              "lwfr": "11.00",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "1.93",
+              "frmtrm": "1.09",
+              "lwfr": "0.88",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "보통주",
+              "thstrm": "600",
+              "frmtrm": "600",
+              "lwfr": "600",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "0",
+              "lwfr": "0",
+              "stlm_dt": "2022-12-31"
+            },
+            {
+              "rcept_no": "20230323001363",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "data": [
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당액면가액(원)",
+              "stock_knd": "-",
+              "thstrm": "500",
+              "frmtrm": "500",
+              "lwfr": "500",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "50,473",
+              "frmtrm": "22,444",
+              "lwfr": "30,752",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(별도)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "50,501",
+              "frmtrm": "22,279",
+              "lwfr": "31,692",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)주당순이익(원)",
+              "stock_knd": "-",
+              "thstrm": "4,261",
+              "frmtrm": "1,897",
+              "lwfr": "2,596",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "7,467",
+              "frmtrm": "7,098",
+              "lwfr": "6,455",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "538",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)현금배당성향(%)",
+              "stock_knd": "-",
+              "thstrm": "15.00",
+              "frmtrm": "32.00",
+              "lwfr": "21.00",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "1.90",
+              "frmtrm": "1.93",
+              "lwfr": "1.09",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "보통주",
+              "thstrm": "630",
+              "frmtrm": "600",
+              "lwfr": "600",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "0",
+              "stlm_dt": "2023-12-31"
+            },
+            {
+              "rcept_no": "20240320000849",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2023-12-31"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "data": [
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당액면가액(원)",
+              "stock_knd": "-",
+              "thstrm": "500",
+              "frmtrm": "500",
+              "lwfr": "500",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "29,454",
+              "frmtrm": "50,473",
+              "lwfr": "22,444",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(별도)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "30,627",
+              "frmtrm": "50,501",
+              "lwfr": "22,279",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)주당순이익(원)",
+              "stock_knd": "-",
+              "thstrm": "2,487",
+              "frmtrm": "4,261",
+              "lwfr": "1,897",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "7,451",
+              "frmtrm": "7,467",
+              "lwfr": "7,098",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)현금배당성향(%)",
+              "stock_knd": "-",
+              "thstrm": "25.00",
+              "frmtrm": "15.00",
+              "lwfr": "32.00",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "2.25",
+              "frmtrm": "1.90",
+              "lwfr": "1.93",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "보통주",
+              "thstrm": "630",
+              "frmtrm": "630",
+              "lwfr": "600",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            },
+            {
+              "rcept_no": "20250318000815",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2024-12-31"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "data": [
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당액면가액(원)",
+              "stock_knd": "-",
+              "thstrm": "500",
+              "frmtrm": "500",
+              "lwfr": "500",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "42,661",
+              "frmtrm": "29,454",
+              "lwfr": "50,473",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(별도)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "39,365",
+              "frmtrm": "30,627",
+              "lwfr": "50,501",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)주당순이익(원)",
+              "stock_knd": "-",
+              "thstrm": "3,651",
+              "frmtrm": "2,487",
+              "lwfr": "4,261",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "10,720",
+              "frmtrm": "7,415",
+              "lwfr": "7,467",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "(연결)현금배당성향(%)",
+              "stock_knd": "-",
+              "thstrm": "25.00",
+              "frmtrm": "25.00",
+              "lwfr": "15.00",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "3.26",
+              "frmtrm": "2.25",
+              "lwfr": "1.90",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "보통주",
+              "thstrm": "920",
+              "frmtrm": "630",
+              "lwfr": "630",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260323001636",
+              "corp_cls": "K",
+              "corp_code": "01159853",
+              "corp_name": "휴온스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "종류주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            }
+          ]
+        }
+      ],
+      "latest_balance": {
+        "year": 2026,
+        "scope": "CFS_PARENT",
+        "unit": "KRW",
+        "report_code": "11014",
+        "rcept_nos": [
+          "20261116002197"
+        ],
+        "equity": 386157808738.0,
+        "equity_open": 373905688755.0,
+        "equity_total": 421850908861.0,
+        "liabilities": 239182899940.0,
+        "capital": 5989832500.0,
+        "latest_disclosure_verified": true
+      },
+      "status": "PASS",
+      "reasons": [],
+      "checks": {
+        "valid_close": true,
+        "market_status_verified": true,
+        "market_status_safe": true,
+        "annual_periods": true,
+        "annual_krw_units": true,
+        "positive_income": true,
+        "positive_ocf": true,
+        "roe": true,
+        "positive_equity": true,
+        "debt": true,
+        "capital_not_impaired": true,
+        "dividend_history_or_high_yield": true,
+        "dividend_yield": true,
+        "no_30pct_cut": true,
+        "payout": true,
+        "per": true,
+        "pbr": true,
+        "turnover": true
+      },
+      "metrics": {
+        "roe_3y_average": 0.12411020478034344,
+        "debt_ratio": 0.5669844367191131,
+        "base_dividend": 630.0,
+        "base_yield": 0.04152933421226104,
+        "history_method": "five_years",
+        "payout_ratio": 0.20914105878384495,
+        "per": 4.38,
+        "pbr": 0.49,
+        "buy_ceiling": 15750.0,
+        "tax_quantity": {
+          "max_total_qty": 7,
+          "additional_qty": 7,
+          "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
+        },
+        "tax_assumption": "estimated annual lump sum",
+        "tax_limited_investment": 106190.0
       },
       "query_complete": true
     },
@@ -22732,28 +22744,28 @@
       "review_reasons": [],
       "sources": [
         "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
-        "KIS inquire-daily-itemchartprice: 2026-12-01",
+        "KIS inquire-daily-itemchartprice: 2026-12-04",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220321000450",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321000685",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240320001957",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250318001071",
         "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002770"
       ],
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-04",
       "corp_code": "01203376",
       "industry": "26410",
-      "close": 9680.0,
-      "avg_turnover_20d": 278582928.75,
+      "close": 10150.0,
+      "avg_turnover_20d": 337117301.0,
       "kis_indicative_valuation": {
-        "per": "5.98",
-        "pbr": "0.73",
+        "per": "6.42",
+        "pbr": "0.78",
         "eps": "1618.00",
         "bps": "13350.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.98,
-        "pbr": 0.73,
+        "per": 6.42,
+        "pbr": 0.78,
         "eps": 1618.0,
         "bps": 13350.0
       },
@@ -23824,11 +23836,11 @@
         "roe_3y_average": 0.1406178053907473,
         "debt_ratio": 0.16186206435715703,
         "base_dividend": 470.0,
-        "base_yield": 0.04855371900826446,
+        "base_yield": 0.04630541871921182,
         "history_method": "five_years",
         "payout_ratio": 0.20574739413646104,
-        "per": 5.98,
-        "pbr": 0.73,
+        "per": 6.42,
+        "pbr": 0.78,
         "buy_ceiling": 11750.0,
         "tax_quantity": {
           "max_total_qty": 15,
@@ -23836,160 +23848,230 @@
           "basis": "estimated: taxable DPS × total shares × 14% < KRW 1,000; no rounding"
         },
         "tax_assumption": "estimated annual lump sum",
-        "tax_limited_investment": 145200.0
+        "tax_limited_investment": 152250.0
       },
       "query_complete": true
     }
   ],
   "review_alerts": {
-    "000670": [
-      "no_30pct_cut"
+    "005880": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "000860": [
-      "no_30pct_cut"
+    "016380": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut"
     ],
-    "001530": [
-      "no_30pct_cut"
+    "017390": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
     ],
-    "002710": [
-      "no_30pct_cut"
+    "018500": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:positive_equity",
+      "UNVERIFIED:debt",
+      "UNVERIFIED:capital_not_impaired",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout",
+      "UNVERIFIED:non_December_fiscal_calendar"
     ],
-    "004020": [
-      "no_30pct_cut"
+    "033920": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:payout"
     ],
-    "004710": [
-      "no_30pct_cut"
+    "089470": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
     ],
-    "005250": [
-      "no_30pct_cut"
+    "126720": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:dividend_history_or_high_yield"
     ],
-    "009900": [
-      "no_30pct_cut"
+    "210540": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
     ],
-    "010660": [
-      "no_30pct_cut"
+    "234080": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
     ],
-    "010780": [
-      "no_30pct_cut"
+    "272550": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
     ],
-    "011170": [
-      "no_30pct_cut"
+    "317450": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "051900": [
-      "no_30pct_cut"
+    "0010V0": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "103140": [
-      "no_30pct_cut"
+    "036640": [
+      "UNVERIFIED:positive_income"
     ],
-    "108320": [
-      "no_30pct_cut"
+    "038460": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "161000": [
-      "no_30pct_cut"
+    "058630": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut"
     ],
-    "194370": [
-      "no_30pct_cut"
+    "061090": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "210980": [
-      "no_30pct_cut"
+    "063440": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "293480": [
-      "no_30pct_cut"
+    "067160": [
+      "UNVERIFIED:roe"
     ],
-    "298050": [
-      "no_30pct_cut"
+    "067900": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut"
     ],
-    "460850": [
-      "no_30pct_cut"
+    "085670": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "460860": [
-      "no_30pct_cut"
+    "095660": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "025950": [
-      "no_30pct_cut"
+    "098070": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "033170": [
-      "capital_not_impaired"
+    "099410": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "038390": [
-      "no_30pct_cut"
+    "100030": [
+      "UNVERIFIED:positive_equity",
+      "UNVERIFIED:debt",
+      "UNVERIFIED:capital_not_impaired",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "039830": [
-      "no_30pct_cut"
+    "114630": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "040350": [
-      "capital_not_impaired"
+    "131030": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "054220": [
-      "capital_not_impaired"
+    "264660": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "058470": [
-      "no_30pct_cut"
+    "337930": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
     ],
-    "067280": [
-      "no_30pct_cut"
+    "457370": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "108230": [
-      "no_30pct_cut"
+    "459550": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
     ],
-    "126700": [
-      "no_30pct_cut"
-    ],
-    "137950": [
-      "no_30pct_cut"
-    ],
-    "200130": [
-      "no_30pct_cut"
-    ],
-    "225530": [
-      "no_30pct_cut"
-    ],
-    "261780": [
-      "capital_not_impaired"
-    ],
-    "265520": [
-      "no_30pct_cut"
-    ],
-    "372170": [
-      "no_30pct_cut"
-    ],
-    "389500": [
-      "capital_not_impaired"
-    ],
-    "462510": [
-      "capital_not_impaired"
+    "472850": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:payout"
     ]
   },
-  "review_count": 29,
-  "review_codes": [
-    "0010V0",
-    "005880",
-    "016380",
-    "017390",
-    "018500",
-    "033920",
-    "036640",
-    "038460",
-    "058630",
-    "061090",
-    "063440",
-    "067160",
-    "067900",
-    "085670",
-    "089470",
-    "095660",
-    "099410",
-    "100030",
-    "126720",
-    "131030",
-    "210540",
-    "234080",
-    "264660",
-    "272550",
-    "317450",
-    "337930",
-    "457370",
-    "459550",
-    "472850"
-  ]
+  "publication_status": "COMPLETE",
+  "published_at": "2026-12-07T12:31:24.418274+09:00"
 }
