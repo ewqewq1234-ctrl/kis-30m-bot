@@ -2,7 +2,7 @@
   "scan_date": "2026-12-07",
   "as_of": "2026-12-04",
   "source_sha": "0f7344b31ad404ee00a0a8c7a729844ae561bcae",
-  "source_run_id": "47725169882",
+  "source_run_id": "47734199854",
   "partial": false,
   "universe_verified": true,
   "universe_total": 4408,
@@ -57,15 +57,15 @@
       "close": 97900.0,
       "avg_turnover_20d": 97461225581.05,
       "kis_indicative_valuation": {
-        "per": "5.22",
-        "pbr": "0.63",
+        "per": "5.26",
+        "pbr": "0.64",
         "eps": "19111.00",
         "bps": "157456.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.22,
-        "pbr": 0.63,
+        "per": 5.26,
+        "pbr": 0.64,
         "eps": 19111.0,
         "bps": 157456.0
       },
@@ -1139,8 +1139,8 @@
         "base_yield": 0.06639427987742594,
         "history_method": "five_years",
         "payout_ratio": 0.28418392924643376,
-        "per": 5.22,
-        "pbr": 0.63,
+        "per": 5.26,
+        "pbr": 0.64,
         "buy_ceiling": 157456.0,
         "tax_quantity": {
           "max_total_qty": 1,
@@ -1192,14 +1192,14 @@
       "close": 34900.0,
       "avg_turnover_20d": 103403093.75,
       "kis_indicative_valuation": {
-        "per": "4.36",
+        "per": "4.37",
         "pbr": "0.26",
         "eps": "8070.00",
         "bps": "133813.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.36,
+        "per": 4.37,
         "pbr": 0.26,
         "eps": 8070.0,
         "bps": 133813.0
@@ -2274,7 +2274,7 @@
         "base_yield": 0.04011461318051576,
         "history_method": "five_years",
         "payout_ratio": 0.16519438488954427,
-        "per": 4.36,
+        "per": 4.37,
         "pbr": 0.26,
         "buy_ceiling": 35000.0,
         "tax_quantity": {
@@ -2327,14 +2327,14 @@
       "close": 2995.0,
       "avg_turnover_20d": 133322122.8,
       "kis_indicative_valuation": {
-        "per": "3.93",
+        "per": "3.98",
         "pbr": "0.28",
         "eps": "757.00",
         "bps": "10609.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 3.93,
+        "per": 3.98,
         "pbr": 0.28,
         "eps": 757.0,
         "bps": 10609.0
@@ -3409,7 +3409,7 @@
         "base_yield": 0.06343906510851419,
         "history_method": "five_years",
         "payout_ratio": 0.3106128508467416,
-        "per": 3.93,
+        "per": 3.98,
         "pbr": 0.28,
         "buy_ceiling": 4750.0,
         "tax_quantity": {
@@ -3462,15 +3462,15 @@
       "close": 3305.0,
       "avg_turnover_20d": 192752167.1,
       "kis_indicative_valuation": {
-        "per": "3.79",
-        "pbr": "0.38",
+        "per": "3.84",
+        "pbr": "0.39",
         "eps": "866.00",
         "bps": "8538.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 3.79,
-        "pbr": 0.38,
+        "per": 3.84,
+        "pbr": 0.39,
         "eps": 866.0,
         "bps": 8538.0
       },
@@ -4544,8 +4544,8 @@
         "base_yield": 0.0453857791225416,
         "history_method": "five_years",
         "payout_ratio": 0.15760691563970913,
-        "per": 3.79,
-        "pbr": 0.38,
+        "per": 3.84,
+        "pbr": 0.39,
         "buy_ceiling": 3750.0,
         "tax_quantity": {
           "max_total_qty": 47,
@@ -4597,15 +4597,15 @@
       "close": 4480.0,
       "avg_turnover_20d": 176091988.45,
       "kis_indicative_valuation": {
-        "per": "7.72",
-        "pbr": "0.42",
+        "per": "7.82",
+        "pbr": "0.43",
         "eps": "574.00",
         "bps": "10506.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 7.72,
-        "pbr": 0.42,
+        "per": 7.82,
+        "pbr": 0.43,
         "eps": 574.0,
         "bps": 10506.0
       },
@@ -5679,8 +5679,8 @@
         "base_yield": 0.05580357142857143,
         "history_method": "five_years",
         "payout_ratio": 0.4209966864954095,
-        "per": 7.72,
-        "pbr": 0.42,
+        "per": 7.82,
+        "pbr": 0.43,
         "buy_ceiling": 5740.0,
         "tax_quantity": {
           "max_total_qty": 28,
@@ -5732,15 +5732,15 @@
       "close": 52900.0,
       "avg_turnover_20d": 211142022.5,
       "kis_indicative_valuation": {
-        "per": "4.98",
-        "pbr": "0.33",
+        "per": "5.05",
+        "pbr": "0.34",
         "eps": "10548.00",
         "bps": "158242.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.98,
-        "pbr": 0.33,
+        "per": 5.05,
+        "pbr": 0.34,
         "eps": 10548.0,
         "bps": 158242.0
       },
@@ -6814,8 +6814,8 @@
         "base_yield": 0.06143667296786389,
         "history_method": "five_years",
         "payout_ratio": 0.2538087630871854,
-        "per": 4.98,
-        "pbr": 0.33,
+        "per": 5.05,
+        "pbr": 0.34,
         "buy_ceiling": 81250.0,
         "tax_quantity": {
           "max_total_qty": 1,
@@ -6867,15 +6867,15 @@
       "close": 45600.0,
       "avg_turnover_20d": 923793861.25,
       "kis_indicative_valuation": {
-        "per": "4.52",
-        "pbr": "0.41",
+        "per": "4.61",
+        "pbr": "0.42",
         "eps": "10383.00",
         "bps": "114828.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.52,
-        "pbr": 0.41,
+        "per": 4.61,
+        "pbr": 0.42,
         "eps": 10383.0,
         "bps": 114828.0
       },
@@ -7949,8 +7949,8 @@
         "base_yield": 0.04824561403508772,
         "history_method": "five_years",
         "payout_ratio": 0.1939557489745146,
-        "per": 4.52,
-        "pbr": 0.41,
+        "per": 4.61,
+        "pbr": 0.42,
         "buy_ceiling": 55000.0,
         "tax_quantity": {
           "max_total_qty": 2,
@@ -9137,15 +9137,15 @@
       "close": 25200.0,
       "avg_turnover_20d": 2331257255.0,
       "kis_indicative_valuation": {
-        "per": "9.74",
-        "pbr": "0.60",
+        "per": "9.99",
+        "pbr": "0.62",
         "eps": "2623.00",
         "bps": "42534.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 9.74,
-        "pbr": 0.6,
+        "per": 9.99,
+        "pbr": 0.62,
         "eps": 2623.0,
         "bps": 42534.0
       },
@@ -10219,8 +10219,8 @@
         "base_yield": 0.06746031746031746,
         "history_method": "five_years",
         "payout_ratio": 0.3142359093038092,
-        "per": 9.74,
-        "pbr": 0.6,
+        "per": 9.99,
+        "pbr": 0.62,
         "buy_ceiling": 26230.0,
         "tax_quantity": {
           "max_total_qty": 4,
@@ -10272,15 +10272,15 @@
       "close": 10520.0,
       "avg_turnover_20d": 2171549198.5,
       "kis_indicative_valuation": {
-        "per": "7.13",
-        "pbr": "0.44",
+        "per": "7.29",
+        "pbr": "0.45",
         "eps": "1466.00",
         "bps": "23511.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 7.13,
-        "pbr": 0.44,
+        "per": 7.29,
+        "pbr": 0.45,
         "eps": 1466.0,
         "bps": 23511.0
       },
@@ -11354,8 +11354,8 @@
         "base_yield": 0.09505703422053231,
         "history_method": "five_years",
         "payout_ratio": 0.4226841675252331,
-        "per": 7.13,
-        "pbr": 0.44,
+        "per": 7.29,
+        "pbr": 0.45,
         "buy_ceiling": 14660.0,
         "tax_quantity": {
           "max_total_qty": 7,
@@ -11407,15 +11407,15 @@
       "close": 7750.0,
       "avg_turnover_20d": 162094053.25,
       "kis_indicative_valuation": {
-        "per": "9.64",
-        "pbr": "0.38",
+        "per": "9.74",
+        "pbr": "0.39",
         "eps": "804.00",
         "bps": "20328.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 9.64,
-        "pbr": 0.38,
+        "per": 9.74,
+        "pbr": 0.39,
         "eps": 804.0,
         "bps": 20328.0
       },
@@ -12489,8 +12489,8 @@
         "base_yield": 0.04516129032258064,
         "history_method": "five_years",
         "payout_ratio": 0.27681403178969327,
-        "per": 9.64,
-        "pbr": 0.38,
+        "per": 9.74,
+        "pbr": 0.39,
         "buy_ceiling": 8040.0,
         "tax_quantity": {
           "max_total_qty": 17,
@@ -12542,15 +12542,15 @@
       "close": 82800.0,
       "avg_turnover_20d": 224043797.5,
       "kis_indicative_valuation": {
-        "per": "4.33",
-        "pbr": "0.29",
+        "per": "4.43",
+        "pbr": "0.30",
         "eps": "18774.00",
         "bps": "279950.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.33,
-        "pbr": 0.29,
+        "per": 4.43,
+        "pbr": 0.3,
         "eps": 18774.0,
         "bps": 279950.0
       },
@@ -13624,8 +13624,8 @@
         "base_yield": 0.051328502415458936,
         "history_method": "five_years",
         "payout_ratio": 0.21237319741268573,
-        "per": 4.33,
-        "pbr": 0.29,
+        "per": 4.43,
+        "pbr": 0.3,
         "buy_ceiling": 106250.0,
         "tax_quantity": {
           "max_total_qty": 1,
@@ -13677,15 +13677,15 @@
       "close": 15910.0,
       "avg_turnover_20d": 946141118.75,
       "kis_indicative_valuation": {
-        "per": "5.59",
-        "pbr": "0.68",
+        "per": "5.56",
+        "pbr": "0.67",
         "eps": "2877.00",
         "bps": "23796.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.59,
-        "pbr": 0.68,
+        "per": 5.56,
+        "pbr": 0.67,
         "eps": 2877.0,
         "bps": 23796.0
       },
@@ -14759,8 +14759,8 @@
         "base_yield": 0.0502828409805154,
         "history_method": "five_years",
         "payout_ratio": 0.2814165714353337,
-        "per": 5.59,
-        "pbr": 0.68,
+        "per": 5.56,
+        "pbr": 0.67,
         "buy_ceiling": 20000.0,
         "tax_quantity": {
           "max_total_qty": 7,
@@ -14812,15 +14812,15 @@
       "close": 3390.0,
       "avg_turnover_20d": 337838813.4,
       "kis_indicative_valuation": {
-        "per": "5.08",
-        "pbr": "0.36",
+        "per": "5.13",
+        "pbr": "0.37",
         "eps": "656.00",
         "bps": "9162.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.08,
-        "pbr": 0.36,
+        "per": 5.13,
+        "pbr": 0.37,
         "eps": 656.0,
         "bps": 9162.0
       },
@@ -15894,8 +15894,8 @@
         "base_yield": 0.04424778761061947,
         "history_method": "five_years",
         "payout_ratio": 0.17511994269877723,
-        "per": 5.08,
-        "pbr": 0.36,
+        "per": 5.13,
+        "pbr": 0.37,
         "buy_ceiling": 3750.0,
         "tax_quantity": {
           "max_total_qty": 47,
@@ -15947,14 +15947,14 @@
       "close": 22050.0,
       "avg_turnover_20d": 302469617.5,
       "kis_indicative_valuation": {
-        "per": "4.19",
+        "per": "4.20",
         "pbr": "0.46",
         "eps": "5327.00",
         "bps": "48373.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.19,
+        "per": 4.2,
         "pbr": 0.46,
         "eps": 5327.0,
         "bps": 48373.0
@@ -17029,7 +17029,7 @@
         "base_yield": 0.045351473922902494,
         "history_method": "five_years",
         "payout_ratio": 0.19007172024035157,
-        "per": 4.19,
+        "per": 4.2,
         "pbr": 0.46,
         "buy_ceiling": 25000.0,
         "tax_quantity": {
@@ -17083,14 +17083,14 @@
       "avg_turnover_20d": 167445187.5,
       "kis_indicative_valuation": {
         "per": "5.59",
-        "pbr": "0.44",
+        "pbr": "0.43",
         "eps": "2290.00",
         "bps": "29432.00",
         "stac_month": "12"
       },
       "valuation": {
         "per": 5.59,
-        "pbr": 0.44,
+        "pbr": 0.43,
         "eps": 2290.0,
         "bps": 29432.0
       },
@@ -18165,7 +18165,7 @@
         "history_method": "five_years",
         "payout_ratio": 0.5205911503504751,
         "per": 5.59,
-        "pbr": 0.44,
+        "pbr": 0.43,
         "buy_ceiling": 21250.0,
         "tax_quantity": {
           "max_total_qty": 5,
@@ -18217,15 +18217,15 @@
       "close": 3690.0,
       "avg_turnover_20d": 551870762.8,
       "kis_indicative_valuation": {
-        "per": "6.22",
-        "pbr": "0.36",
+        "per": "6.18",
+        "pbr": "0.35",
         "eps": "592.00",
         "bps": "10321.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 6.22,
-        "pbr": 0.36,
+        "per": 6.18,
+        "pbr": 0.35,
         "eps": 592.0,
         "bps": 10321.0
       },
@@ -19299,8 +19299,8 @@
         "base_yield": 0.08130081300813008,
         "history_method": "five_years",
         "payout_ratio": 0.37699651681280155,
-        "per": 6.22,
-        "pbr": 0.36,
+        "per": 6.18,
+        "pbr": 0.35,
         "buy_ceiling": 5920.0,
         "tax_quantity": {
           "max_total_qty": 23,
@@ -19352,14 +19352,14 @@
       "close": 34050.0,
       "avg_turnover_20d": 304071722.5,
       "kis_indicative_valuation": {
-        "per": "8.38",
+        "per": "8.40",
         "pbr": "0.47",
         "eps": "4085.00",
         "bps": "73255.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 8.38,
+        "per": 8.4,
         "pbr": 0.47,
         "eps": 4085.0,
         "bps": 73255.0
@@ -20434,7 +20434,7 @@
         "base_yield": 0.11747430249632893,
         "history_method": "five_years",
         "payout_ratio": 0.48801453330344724,
-        "per": 8.38,
+        "per": 8.4,
         "pbr": 0.47,
         "buy_ceiling": 40850.0,
         "tax_quantity": {
@@ -20487,15 +20487,15 @@
       "close": 39550.0,
       "avg_turnover_20d": 1235534087.5,
       "kis_indicative_valuation": {
-        "per": "5.18",
-        "pbr": "0.85",
+        "per": "5.11",
+        "pbr": "0.84",
         "eps": "7903.00",
         "bps": "48011.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 5.18,
-        "pbr": 0.85,
+        "per": 5.11,
+        "pbr": 0.84,
         "eps": 7903.0,
         "bps": 48011.0
       },
@@ -21569,8 +21569,8 @@
         "base_yield": 0.05056890012642225,
         "history_method": "five_years",
         "payout_ratio": 0.311387200393536,
-        "per": 5.18,
-        "pbr": 0.85,
+        "per": 5.11,
+        "pbr": 0.84,
         "buy_ceiling": 48011.0,
         "tax_quantity": {
           "max_total_qty": 2,
@@ -21622,14 +21622,14 @@
       "close": 15170.0,
       "avg_turnover_20d": 430764488.0,
       "kis_indicative_valuation": {
-        "per": "4.38",
+        "per": "4.40",
         "pbr": "0.49",
         "eps": "3561.00",
         "bps": "32090.00",
         "stac_month": "12"
       },
       "valuation": {
-        "per": 4.38,
+        "per": 4.4,
         "pbr": 0.49,
         "eps": 3561.0,
         "bps": 32090.0
@@ -22704,7 +22704,7 @@
         "base_yield": 0.04152933421226104,
         "history_method": "five_years",
         "payout_ratio": 0.20914105878384495,
-        "per": 4.38,
+        "per": 4.4,
         "pbr": 0.49,
         "buy_ceiling": 15750.0,
         "tax_quantity": {
@@ -24073,5 +24073,5 @@
     ]
   },
   "publication_status": "COMPLETE",
-  "published_at": "2026-12-07T12:31:24.418274+09:00"
+  "published_at": "2026-12-07T15:17:50.273090+09:00"
 }
