@@ -60,18 +60,6 @@
       "armed": false,
       "exit_intent": null
     },
-    "058850": {
-      "corp_code": "00372882",
-      "industry": "63",
-      "signal_as_of": "2026-11-02",
-      "source_sha": "c70a46faf31277af9a0e839744acd39d20a457e4",
-      "qty": 10,
-      "avg_price": 2015.0,
-      "entry_id": "20261103-DIVIDEND-058850-BUY-DIV entry",
-      "high": 2705.0,
-      "armed": true,
-      "exit_intent": "TRAILING_5_PERCENT"
-    },
     "072870": {
       "corp_code": "00422284",
       "industry": "58",
@@ -293,7 +281,8 @@
     }
   },
   "last_exits": {
-    "136540": "2026-12-03"
+    "136540": "2026-12-03",
+    "058850": "2026-12-08"
   },
   "buy_week": "2026-50",
   "buy_batch_status": "IN_PROGRESS",
