@@ -32,7 +32,7 @@
       "qty": 7,
       "avg_price": 3000.0,
       "entry_id": "20261103-DIVIDEND-010960-BUY-DIV entry",
-      "high": 3070,
+      "high": 3070.0,
       "armed": false,
       "exit_intent": null
     },
@@ -106,7 +106,7 @@
       "qty": 6,
       "avg_price": 3435.0,
       "entry_id": "20261104-DIVIDEND-102260-BUY-DIV entry",
-      "high": 3555,
+      "high": 3555.0,
       "armed": false,
       "exit_intent": null
     },
@@ -119,7 +119,7 @@
       "qty": 1,
       "avg_price": 12260.0,
       "entry_id": "20261105-DIVIDEND-227840-BUY-DIV entry",
-      "high": 13580,
+      "high": 13580.0,
       "armed": false,
       "exit_intent": null
     },
@@ -132,7 +132,7 @@
       "qty": 2,
       "avg_price": 9850.0,
       "entry_id": "20261105-DIVIDEND-264450-BUY-DIV entry",
-      "high": 11320,
+      "high": 11320.0,
       "armed": false,
       "exit_intent": null
     },
@@ -145,7 +145,7 @@
       "qty": 1,
       "avg_price": 95800.0,
       "entry_id": "20261110-DIVIDEND-000270-BUY-DIV entry",
-      "high": 101100,
+      "high": 101100.0,
       "armed": false,
       "exit_intent": null
     },
@@ -223,7 +223,7 @@
       "qty": 1,
       "avg_price": 41550.0,
       "entry_id": "20261110-DIVIDEND-215200-BUY-DIV entry",
-      "high": 42200,
+      "high": 42200.0,
       "armed": false,
       "exit_intent": null
     },
@@ -249,7 +249,7 @@
       "qty": 1,
       "avg_price": 34800.0,
       "entry_id": "20261124-DIVIDEND-001630-BUY-DIV entry",
-      "high": 39300,
+      "high": 39300.0,
       "armed": false,
       "exit_intent": null
     },
@@ -275,7 +275,7 @@
       "qty": 1,
       "avg_price": 14740.0,
       "entry_id": "20261124-DIVIDEND-243070-BUY-DIV entry",
-      "high": 16210,
+      "high": 16210.0,
       "armed": false,
       "exit_intent": null
     }
