@@ -262,7 +262,7 @@
       "qty": 2,
       "avg_price": 11110.0,
       "entry_id": "20261124-DIVIDEND-069260-BUY-DIV entry",
-      "high": 11150.0,
+      "high": 11200,
       "armed": false,
       "exit_intent": null
     },
