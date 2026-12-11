@@ -285,12 +285,12 @@
     "058850": "2026-12-08"
   },
   "buy_week": "2026-50",
-  "buy_batch_status": "IN_PROGRESS",
+  "buy_batch_status": "COMPLETE",
   "buy_batch_scan_date": "2026-12-07",
   "buy_batch_source_sha": "0f7344b31ad404ee00a0a8c7a729844ae561bcae",
   "buy_permits": {},
   "buy_attempts": {},
   "one_off_partial_consumed": "2026-11-10",
   "buy_batch_snapshot_id": "2026-12-07|0f7344b31ad404ee00a0a8c7a729844ae561bcae|47734199854|2026-12-07T15:17:50.273090+09:00",
-  "buy_batch_completed_at": "2026-11-20T14:46:37.077689+09:00"
+  "buy_batch_completed_at": "2026-12-11T14:58:25.461883+09:00"
 }
