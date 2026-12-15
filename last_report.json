@@ -10,7 +10,7 @@
       "status": "LEGACY"
     },
     "2026-12-14": {
-      "status": "ATTEMPTED",
+      "status": "SENT",
       "delivery_date": "2026-12-15",
       "run_id": "49459468547",
       "screen_run_id": "49244034994"
@@ -21,7 +21,7 @@
     "2026-12-15": "2026-12-14"
   },
   "date": "2026-12-15",
-  "status": "ATTEMPTED",
+  "status": "SENT",
   "run_id": "49459468547",
   "screen_run_id": "49244034994"
 }
