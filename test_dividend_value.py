@@ -1,16 +1,21 @@
 """Synthetic rule tests; these fixtures are NOT market screening results."""
 import copy
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
+from zoneinfo import ZoneInfo
 
 from dividend_value.data import (PublicData, DataError, normalize_dividend,
                                  normalize_financial, parse_master, WIDTHS)
 from dividend_value.rules import evaluate, tax_quantity
 from dividend_value.screen import export, main, screen_stock, months_ago, preflight_exclusion
+from dividend_value.checkpoint import make_checkpoint
 from dividend_value.recover_oneoff import build_once
 
 
@@ -195,10 +200,13 @@ class DataTests(unittest.TestCase):
             args=['--output',d,'--cache',str(Path(d,'cache')),'--max-symbols','1']
             # Freeze the historical market clock: the fixture Oct-30
             # session must not expire simply as the real calendar advances.
+            def frozen_now(tz=None):
+                value=datetime(2026,11,3,17,0,tzinfo=ZoneInfo('Asia/Seoul'))
+                return value.astimezone(tz) if tz else value.replace(tzinfo=None)
             with patch('dividend_value.screen.datetime') as fake_clock, \
                  patch('dividend_value.screen.PublicData',return_value=client), \
                  patch('dividend_value.screen.screen_stock',return_value=fixture()) as screen:
-                fake_clock.now.return_value = datetime(2026, 11, 3, 17, 0)
+                fake_clock.now.side_effect = frozen_now
                 main(args)
                 self.assertEqual(screen.call_count,1)
                 # Second stock fails, then the next resume retries exactly it.
@@ -211,6 +219,107 @@ class DataTests(unittest.TestCase):
                 self.assertEqual([r['code'] for r in rows],['000001','000002'])
                 self.assertFalse(any(r.get('query_failed') for r in rows))
                 self.assertEqual(screen.call_count,3)
+
+    def test_persistent_checkpoint_resumes_remaining_symbols_to_completion(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict('os.environ', {
+                'KIS_APP_KEY':'fake','KIS_APP_SECRET':'fake','DART_API_KEY':'fake'}):
+            root=Path(d)
+            cache=root/'cache'
+            as_of='2026-10-30'
+            universe=[{'code':f'{i:06d}'} for i in range(1,4)]
+            config=Path(__file__).parent/'dividend_value'/'config.json'
+            config_hash=hashlib.sha256(config.read_bytes()).hexdigest()
+            universe_fingerprint=hashlib.sha256(
+                json.dumps(universe,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+            signature=hashlib.sha256(json.dumps(
+                [as_of,config_hash,None,{},universe],sort_keys=True).encode()).hexdigest()
+            first=evaluate(dict(fixture(),code='000001'))
+            first['query_complete']=True
+            first['checkpoint_processed_at']='2026-11-03T08:00:00+00:00'
+            created=datetime(2026,11,3,8,0,tzinfo=timezone.utc).isoformat()
+            meta={'screening_session_id':signature,'as_of':as_of,
+                'universe_fingerprint':universe_fingerprint,'universe_total':3,
+                'scope_target_total':3,'continuation_count':10,
+                'session_created_at':created,'consecutive_no_progress_batches':2}
+            cache.mkdir()
+            (cache/'remote-screening-checkpoint.json').write_text(json.dumps(
+                make_checkpoint(meta,[first],created_at=created)))
+            client=Mock()
+            client.calls=client.cache_hits=client.bytes=0
+            client.daily.return_value=[{'date':as_of,'close':100,'turnover':100}]
+            client.market_master.return_value=universe
+            client.corp_codes.return_value={}
+            args=['--output',str(root/'out'),'--cache',str(cache),'--max-symbols','1']
+            def frozen_now(tz=None):
+                value=datetime(2026,11,3,17,0,tzinfo=ZoneInfo('Asia/Seoul'))
+                return value.astimezone(tz) if tz else value.replace(tzinfo=None)
+            with patch('dividend_value.screen.datetime') as fake_clock, \
+                 patch('dividend_value.screen.PublicData',return_value=client), \
+                 patch('dividend_value.screen.screen_stock',
+                       side_effect=lambda api,stock,*rest: dict(fixture(),code=stock['code'])) as screen:
+                fake_clock.now.side_effect=frozen_now
+                self.assertEqual(main(args),0)
+                partial=json.loads((root/'out'/'run_metadata.json').read_text())
+                self.assertTrue(partial['partial'])
+                self.assertEqual(partial['previously_processed_symbols'],1)
+                self.assertEqual(partial['continuation_count'],0)
+                self.assertEqual(partial['newly_processed_symbols'],1)
+                self.assertEqual(partial['unprocessed'],1)
+                self.assertEqual([call.args[1]['code'] for call in screen.call_args_list],
+                                 ['000002'])
+                self.assertEqual(main(args),0)
+                complete=json.loads((root/'out'/'run_metadata.json').read_text())
+                rows=json.loads((root/'out'/'screening_details.json').read_text())
+                self.assertFalse(complete['partial'])
+                self.assertEqual(complete['processed_symbols'],3)
+                self.assertEqual(complete['unprocessed'],0)
+                self.assertEqual([row['code'] for row in rows],
+                                 ['000001','000002','000003'])
+                self.assertEqual(screen.call_count,2)
+
+    def test_exhausted_symbol_retries_do_not_starve_later_symbols(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict('os.environ', {
+                'KIS_APP_KEY':'fake','KIS_APP_SECRET':'fake','DART_API_KEY':'fake'}):
+            root=Path(d)
+            cache=root/'cache'
+            now=datetime.now(ZoneInfo('Asia/Seoul'))
+            as_of=now.date().isoformat()
+            universe=[{'code':f'{i:06d}'} for i in range(1,4)]
+            config=Path(__file__).parent/'dividend_value'/'config.json'
+            config_hash=hashlib.sha256(config.read_bytes()).hexdigest()
+            universe_fingerprint=hashlib.sha256(
+                json.dumps(universe,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+            signature=hashlib.sha256(json.dumps(
+                [as_of,config_hash,None,{},universe],sort_keys=True).encode()).hexdigest()
+            failed={'code':'000001','status':'REVIEW','query_failed':True,
+                    'retry_attempts':3,'reasons':['UNVERIFIED:fixture']}
+            created=now.astimezone(timezone.utc).isoformat()
+            meta={'screening_session_id':signature,'as_of':as_of,
+                'universe_fingerprint':universe_fingerprint,'universe_total':3,
+                'scope_target_total':3,'continuation_count':1,
+                'session_created_at':created,'partial':True,'unprocessed':3,
+                'query_failed':1}
+            cache.mkdir()
+            (cache/'remote-screening-checkpoint.json').write_text(json.dumps(
+                make_checkpoint(meta,[failed],created_at=created)))
+            client=Mock()
+            client.calls=client.cache_hits=client.bytes=0
+            client.daily.return_value=[{'date':as_of,'close':100,'turnover':100}]
+            client.market_master.return_value=universe
+            client.corp_codes.return_value={}
+            args=['--output',str(root/'out'),'--cache',str(cache),'--max-symbols','1',
+                  '--continuation-count','1','--max-failure-retries','3']
+            with patch('dividend_value.screen.PublicData',return_value=client), \
+                 patch('dividend_value.screen.screen_stock',
+                       side_effect=lambda api,stock,*rest: dict(fixture(),code=stock['code'])) as screen:
+                self.assertEqual(main(args),0)
+            rows=json.loads((root/'out'/'screening_details.json').read_text())
+            meta=json.loads((root/'out'/'run_metadata.json').read_text())
+            self.assertEqual([call.args[1]['code'] for call in screen.call_args_list],
+                             ['000002'])
+            self.assertEqual([row['code'] for row in rows],['000001','000002'])
+            self.assertEqual(meta['failed_symbols'],['000001'])
+            self.assertEqual(meta['unprocessed'],2)
 
     def test_master_extracts_official_listing_date(self):
         for market, listing_index in (('kospi', 49), ('kosdaq', 44)):
@@ -341,6 +450,29 @@ class PublicationTests(unittest.TestCase):
                 meta[field]=value
                 self.assertIsNotNone(publication_block_reason(
                     meta, rows, datetime(2026,11,17,6,0)), field)
+
+    def test_blocked_scan_does_not_publish_a_partial_checkpoint(self):
+        from dividend_value.publish import main as publish_main
+        with tempfile.TemporaryDirectory() as d, patch.dict(
+                'os.environ', {'GITHUB_SHA':'a'*40}):
+            previous=os.getcwd()
+            try:
+                os.chdir(d)
+                root=Path('results/dividend-value')
+                root.mkdir(parents=True)
+                (root/'run_metadata.json').write_text(json.dumps({
+                    'as_of':'2026-11-17',
+                    'partial':True,'blocker':'official API unavailable',
+                    'universe_verified':False,'universe_total':0,
+                    'unprocessed':0,'query_failed':0,
+                    'counts':{'PASS':0,'FAIL':0,'REVIEW':0,'EXCLUDED':0},
+                }))
+                (root/'screening_details.json').write_text('[]')
+                with patch.object(sys, 'argv', ['publish']):
+                    self.assertEqual(publish_main(),0)
+                self.assertFalse(Path('signal-publish/partial-signals.json').exists())
+            finally:
+                os.chdir(previous)
 
     def test_existing_verified_partial_snapshot_can_be_promoted_for_recovery(self):
         from dividend_value.publish import promote_existing_snapshot
