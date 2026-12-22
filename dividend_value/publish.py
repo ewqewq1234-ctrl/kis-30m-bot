@@ -26,6 +26,9 @@ def publication_block_reason(meta, rows, now):
         return 'universe total is missing or invalid'
     if len(rows) != universe_total or sum(counts[k] for k in required_counts) != universe_total:
         return 'scan does not cover the verified universe'
+    codes = [row.get('code') for row in rows if isinstance(row, Mapping)]
+    if len(codes) != universe_total or any(not code for code in codes) or len(set(codes)) != universe_total:
+        return 'scan rows do not uniquely cover the verified universe'
     row_counts = Counter(r.get('status') for r in rows if isinstance(r, Mapping))
     if len(row_counts) == 0 or any(row_counts.get(k, 0) != counts[k] for k in required_counts):
         return 'row statuses do not match verified result counts'
@@ -59,11 +62,19 @@ def build_snapshot(meta, rows, now, source_sha):
         'as_of': meta['as_of'],
         'source_sha': source_sha,
         'source_run_id': os.environ.get('GITHUB_RUN_ID'),
+        'screening_session_id': meta.get('screening_session_id'),
+        'universe_fingerprint': meta.get('universe_fingerprint'),
         'partial': bool(meta['partial']),
         'universe_verified': meta['universe_verified'],
         'universe_total': meta['universe_total'],
         'processed_total': len(rows),
         'unprocessed': meta['unprocessed'],
+        'eligible_total': meta.get('total_eligible_symbols', meta['universe_total']),
+        'screening_scope_eligible_total': meta.get(
+            'screening_scope_eligible_symbols', meta['universe_total']),
+        'processed_symbols': meta.get('processed_symbols', len(rows)),
+        'failed_symbols': meta.get('failed_symbols', []),
+        'remaining_symbols': meta['unprocessed'],
         'query_failed': meta['query_failed'],
         'validation_incomplete': bool(counts['REVIEW']),
         'counts': counts,
@@ -135,8 +146,20 @@ def main():
     snapshot = build_snapshot(meta, rows, now, sha)
     partial_path = Path('signal-publish/partial-signals.json')
     if meta.get('partial') is True:
+        checkpoint_path = root / 'screening-checkpoint.json'
+        if (meta.get('universe_verified') is not True
+                or not meta.get('screening_session_id')
+                or not checkpoint_path.is_file()):
+            print('Partial checkpoint safely skipped: verified resumable state is unavailable.')
+            return 0
         partial_path.parent.mkdir(parents=True, exist_ok=True)
         atomic_json(partial_path, snapshot)
+        checkpoint = json.loads(checkpoint_path.read_text(encoding='utf-8'))
+        if (checkpoint.get('session_id') != meta.get('screening_session_id')
+                or checkpoint.get('as_of') != meta.get('as_of')
+                or checkpoint.get('universe_fingerprint') != meta.get('universe_fingerprint')):
+            raise RuntimeError('Partial checkpoint does not match the screening session metadata')
+        atomic_json(partial_path.parent / 'screening-checkpoint.json', checkpoint)
         print('Verified PASS partial checkpoint preserved separately.')
         return 0
     reason = publication_block_reason(meta, rows, now)

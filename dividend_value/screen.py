@@ -15,11 +15,14 @@ from pathlib import Path
 import time
 from zoneinfo import ZoneInfo
 
+from .checkpoint import (make_checkpoint,
+                         merge_checkpoints, validate_checkpoint)
 from .data import (PublicData, DataError, atomic_json, normalize_dividend,
                    normalize_financial, disclosed, PRICE)
 from .rules import DEFAULT_CONFIG, evaluate, number
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_FAILURE_RETRIES = 3
 
 
 def months_ago(day, months):
@@ -208,9 +211,14 @@ def export(output, rows, meta):
     atomic_json(output / 'screening_details.json', rows)
     counts = Counter(r['status'] for r in rows)
     reasons = Counter(reason for r in rows for reason in r.get('reasons', []))
+    completed_codes = {r['code'] for r in rows if r.get('code') and not r.get('query_failed')}
+    failed_codes = {r['code'] for r in rows if r.get('code') and r.get('query_failed')}
     meta.update({'counts': {s: counts[s] for s in ('PASS','FAIL','REVIEW','EXCLUDED')},
         'queried_complete': sum(r.get('query_complete', False) for r in rows),
-        'unprocessed': meta.get('universe_total', 0) - len(rows),
+        'processed_symbols': len(completed_codes),
+        'failed_symbols': sorted(failed_codes),
+        'completed_symbols': sorted(completed_codes),
+        'unprocessed': max(0, meta.get('universe_total', 0) - len(completed_codes)),
         'query_failed': sum(r.get('query_failed', False) for r in rows),
         'pass_unique_companies': len({r.get('corp_code') for r in rows if r['status'] == 'PASS'}),
         'pass_tax_one_share': sum(r['status'] == 'PASS' and (r['metrics'].get('tax_quantity') or {}).get('additional_qty', 0) >= 1 for r in rows),
@@ -258,12 +266,21 @@ def main(argv=None):
     parser.add_argument('--config', default=str(Path(__file__).with_name('config.json')))
     parser.add_argument('--as-of', help='latest completed exchange session only; historical scans unsupported')
     parser.add_argument('--max-symbols', type=int, default=500, help='500=batch; 0=all')
+    parser.add_argument('--continuation-count', type=int, default=0)
+    parser.add_argument('--max-failure-retries', type=int, default=MAX_FAILURE_RETRIES)
+    parser.add_argument('--max-chain-runtime-minutes', type=int, default=360)
     parser.add_argument('--account-nav', type=float, help='total NAV; dividend strategy receives 40%%')
     parser.add_argument('--holdings', type=Path, help='optional local JSON code: existing quantity (never uploaded)')
     args = parser.parse_args(argv)
-    if args.max_symbols < 0 or args.account_nav is not None and args.account_nav <= 0:
-        parser.error('max-symbols must be >=0; account NAV must be positive')
+    if (args.max_symbols < 0 or args.continuation_count < 0 or args.max_failure_retries < 1
+            or args.max_chain_runtime_minutes < 1
+            or args.account_nav is not None and args.account_nav <= 0):
+        parser.error('symbol limit must be >=0; retry and chain runtime limits must be positive; account NAV must be positive')
     now = datetime.now(ZoneInfo('Asia/Seoul'))
+    checkpoint_now = now
+    if checkpoint_now.tzinfo is None:
+        checkpoint_now = checkpoint_now.replace(tzinfo=ZoneInfo('Asia/Seoul'))
+    checkpoint_now = checkpoint_now.astimezone(ZoneInfo('UTC'))
     cfg = json.loads(Path(args.config).read_text(encoding='utf-8'))
     cfg_hash = hashlib.sha256(Path(args.config).read_bytes()).hexdigest()
     portfolio = json.loads((ROOT / 'portfolio.json').read_text())
@@ -282,9 +299,18 @@ def main(argv=None):
     meta = {'executed_kst': now.isoformat(), 'as_of': None, 'universe_total': 0,
             'universe_verified': False, 'orders_enabled': False,
             'account_nav_provided': args.account_nav is not None,
+            'continuation_count': args.continuation_count,
+            'max_failure_retries': args.max_failure_retries,
+            'max_chain_runtime_minutes': args.max_chain_runtime_minutes,
+            'chain_started_at': datetime.now(ZoneInfo('UTC')).isoformat(),
             'freshness': 'KIS completed daily bars; OpenDART annual reports limited to cutoff; automated fields only',
             'config_sha256': cfg_hash}
-    checkpoint = None
+    checkpoint_path = None
+    session_created_at = None
+    previously_processed = 0
+    previous_codes = set()
+    previous_retries = {}
+    checkpoint_source = 'none'
     try:
         missing = [n for n in ('KIS_APP_KEY','KIS_APP_SECRET','DART_API_KEY') if not os.getenv(n)]
         if missing:
@@ -300,20 +326,104 @@ def main(argv=None):
         universe = api.market_master()
         meta['universe_total'], meta['universe_verified'] = len(universe), True
         meta['scope_target_total'] = sum(not s.get('exclusion') for s in universe)
+        meta['total_eligible_symbols'] = len(universe)
+        meta['screening_scope_eligible_symbols'] = meta['scope_target_total']
         corp_codes = api.corp_codes()
-        signature = hashlib.sha256(json.dumps([as_of,cfg_hash,strategy_nav,holdings,universe],sort_keys=True).encode()).hexdigest()
-        checkpoint = Path(args.cache) / ('checkpoint-' + signature + '.json')
+        universe_fingerprint = hashlib.sha256(json.dumps(
+            universe, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        signature = hashlib.sha256(json.dumps(
+            [as_of, cfg_hash, strategy_nav, holdings, universe],
+            sort_keys=True).encode()).hexdigest()
+        meta.update({'screening_session_id': signature,
+            'universe_fingerprint': universe_fingerprint,
+            'session_created_at': datetime.now(ZoneInfo('UTC')).isoformat(),
+            'checkpoint_schema_version': 1})
+        checkpoint_path = Path(args.cache) / ('checkpoint-' + signature + '.json')
         registry_path = Path(args.cache) / 'exclusion-registry.json'
         registry = load_exclusion_registry(registry_path)
-        if checkpoint.exists():
-            rows = json.loads(checkpoint.read_text(encoding='utf-8'))
-        # Failed requests are retried on resume; successful records are not duplicated.
-        rows = [r for r in rows if not r.get('query_failed')]
-        done = {r['code'] for r in rows}
+        universe_codes = {stock['code'] for stock in universe}
+        candidates = []
+        local_value = None
+        if checkpoint_path.exists():
+            local_value = json.loads(checkpoint_path.read_text(encoding='utf-8'))
+            if isinstance(local_value, list):
+                local_codes = {r['code'] for r in local_value if isinstance(r, dict) and r.get('code')}
+                failed_codes = {r['code'] for r in local_value
+                                if isinstance(r, dict) and r.get('code') and r.get('query_failed')}
+                completed_codes = local_codes - failed_codes
+                complete = len(completed_codes) == len(universe) and not failed_codes
+                local_value = {
+                    'schema_version': 1, 'session_id': signature, 'as_of': as_of,
+                    'universe_fingerprint': universe_fingerprint,
+                    'universe_total': len(universe), 'created_at': datetime.fromtimestamp(
+                        checkpoint_path.stat().st_mtime, ZoneInfo('UTC')).isoformat(),
+                    'updated_at': datetime.fromtimestamp(
+                        checkpoint_path.stat().st_mtime, ZoneInfo('UTC')).isoformat(),
+                    'continuation_count': 0, 'rows': local_value,
+                    'processed_symbols': len(completed_codes),
+                    'remaining_symbols': len(universe) - len(completed_codes),
+                    'completed_symbols': sorted(completed_codes),
+                    'failed_symbols': sorted(failed_codes),
+                    'completion_status': 'COMPLETE' if complete else 'INCOMPLETE',
+                    'metadata': {},
+                }
+            local_value, reason = validate_checkpoint(
+                local_value, session_id=signature, as_of=as_of,
+                universe_fingerprint=universe_fingerprint, universe_codes=universe_codes,
+                now=checkpoint_now)
+            if local_value:
+                candidates.append(('local cache', local_value))
+            else:
+                print(f'Ignoring local checkpoint: {reason}', flush=True)
+        remote_path = Path(args.cache) / 'remote-screening-checkpoint.json'
+        if remote_path.exists():
+            try:
+                remote_raw = json.loads(remote_path.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                remote_raw = None
+            remote_value, reason = validate_checkpoint(
+                remote_raw, session_id=signature, as_of=as_of,
+                universe_fingerprint=universe_fingerprint, universe_codes=universe_codes,
+                now=checkpoint_now)
+            if remote_value:
+                candidates.append(('persistent partial branch', remote_value))
+            else:
+                print(f'Ignoring persistent checkpoint: {reason}', flush=True)
+        if candidates:
+            checkpoint_value = candidates[0][1]
+            for _, value in candidates[1:]:
+                checkpoint_value = merge_checkpoints(checkpoint_value, value)
+            rows = checkpoint_value['rows']
+            checkpoint_source = ' + '.join(source for source, _ in candidates)
+            session_created_at = checkpoint_value.get('created_at')
+            meta['session_created_at'] = session_created_at
+            meta['checkpoint_updated_at'] = checkpoint_value.get('updated_at')
+            meta['consecutive_no_progress_batches'] = checkpoint_value.get(
+                'metadata', {}).get('consecutive_no_progress_batches', 0)
+            if args.continuation_count > 0:
+                meta['chain_started_at'] = checkpoint_value.get(
+                    'metadata', {}).get('chain_started_at') or meta['chain_started_at']
+        meta['continuation_count'] = args.continuation_count
+        if args.continuation_count == 0:
+            meta['consecutive_no_progress_batches'] = 0
+            rows = [dict(row, retry_attempts=0) if row.get('query_failed') else row
+                    for row in rows]
+        previously_processed = len({r['code'] for r in rows
+                                     if r.get('code') and not r.get('query_failed')})
+        previous_codes = {r['code'] for r in rows if r.get('code')}
+        previous_retries = {r['code']: r.get('retry_attempts', 0) for r in rows
+                            if r.get('code') and r.get('query_failed')}
+        done = {r['code'] for r in rows if r.get('code') and not r.get('query_failed')}
+        rows_by_code = {r['code']: i for i, r in enumerate(rows) if r.get('code')}
         attempted = 0
         preflight_skipped = 0
         for stock in universe:
             if stock['code'] in done:
+                continue
+            existing_index = rows_by_code.get(stock['code'])
+            previous_failure = rows[existing_index] if existing_index is not None else None
+            retry_attempts = previous_failure.get('retry_attempts', 0) if previous_failure else 0
+            if previous_failure and retry_attempts >= args.max_failure_retries:
                 continue
             if args.max_symbols and attempted >= args.max_symbols:
                 break
@@ -337,12 +447,23 @@ def main(argv=None):
                 row['query_complete'] = True
             except (DataError, ValueError, KeyError):
                 row = {**stock, 'as_of': as_of, 'status':'REVIEW', 'metrics':{}, 'checks':{},
-                       'reasons':['UNVERIFIED:official_query_or_evidence_failed'], 'query_failed':True}
+                       'reasons':['UNVERIFIED:official_query_or_evidence_failed'],
+                       'query_failed':True, 'retry_attempts':retry_attempts + 1}
+            else:
+                row.pop('retry_attempts', None)
             # Existing holding quantities are intentionally not written to research artifacts.
             if row.get('metrics', {}).get('tax_quantity'):
                 row['metrics']['tax_quantity'].pop('existing_qty', None)
-            rows.append(row)
-            atomic_json(checkpoint, rows)
+            row['checkpoint_processed_at'] = datetime.now(ZoneInfo('UTC')).isoformat()
+            if existing_index is None:
+                rows_by_code[stock['code']] = len(rows)
+                rows.append(row)
+            else:
+                rows[existing_index] = row
+            meta['checkpoint_updated_at'] = row['checkpoint_processed_at']
+            interim = dict(meta, session_created_at=session_created_at or meta['session_created_at'])
+            atomic_json(checkpoint_path, make_checkpoint(interim, rows,
+                created_at=session_created_at or meta['session_created_at']))
             if len(rows) % 500 == 0:
                 atomic_json(registry_path, registry)
             print(f"processed={len(rows)}/{len(universe)} status={row['status']}", flush=True)
@@ -351,14 +472,49 @@ def main(argv=None):
     finally:
         meta.update({'batch_attempted': locals().get('attempted', 0),
             'preflight_excluded_skipped': locals().get('preflight_skipped', 0),
+            'checkpoint_source': checkpoint_source,
+            'previously_processed_symbols': previously_processed,
             'api_calls':api.calls, 'cache_hits':api.cache_hits,
             'download_bytes':api.bytes, 'runtime_seconds':round(time.monotonic()-start,2),
             'cache_bytes':sum(p.stat().st_size for p in Path(args.cache).glob('*.json'))})
-        if checkpoint is not None:
+        if checkpoint_path is not None:
             atomic_json(Path(args.cache) / 'exclusion-registry.json', registry)
+        completed_now = {r['code'] for r in rows
+                         if r.get('code') and not r.get('query_failed')}
+        meta['processed_symbols'] = len(completed_now)
+        meta['failed_symbols'] = sorted({r['code'] for r in rows
+                                         if r.get('code') and r.get('query_failed')})
+        meta['completed_symbols'] = sorted(completed_now)
+        meta['unprocessed'] = max(0, meta.get('universe_total', 0) - len(completed_now))
+        meta['newly_processed_symbols'] = max(0, len(completed_now) - previously_processed)
+        current_codes = {r['code'] for r in rows if r.get('code')}
+        meta['newly_attempted_symbols'] = len(current_codes - previous_codes)
+        meta['retried_symbols'] = sum(
+            bool(row.get('query_failed')
+                 and row.get('retry_attempts', 0) > previous_retries.get(row['code'], 0))
+            for row in rows
+        )
+        previous_no_progress = meta.get('consecutive_no_progress_batches', 0)
+        meta['consecutive_no_progress_batches'] = (
+            0 if (meta['newly_processed_symbols'] or meta['newly_attempted_symbols']
+                  or meta['retried_symbols']) else previous_no_progress + 1)
         export(args.output, rows, meta)
+        if checkpoint_path is not None:
+            checkpoint_value = make_checkpoint(meta, rows,
+                created_at=session_created_at or meta.get('session_created_at'))
+            atomic_json(checkpoint_path, checkpoint_value)
+            atomic_json(Path(args.output) / 'screening-checkpoint.json', checkpoint_value)
         Path(args.output, 'execution.log').write_text(json.dumps(meta, ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(meta, ensure_ascii=False))
+    print(f"Screening session ID: {meta.get('screening_session_id', 'unavailable')}")
+    print(f"Data reference date: {meta.get('as_of', 'unavailable')}")
+    print(f"Continuation batch: {meta.get('continuation_count', 0) + 1}")
+    print(f"Total eligible symbols: {meta.get('total_eligible_symbols', 0)}")
+    print(f"Previously processed symbols: {meta.get('previously_processed_symbols', 0)}")
+    print(f"Newly processed symbols: {meta.get('newly_processed_symbols', 0)}")
+    print(f"Remaining symbols: {meta.get('unprocessed', 'unknown')}")
+    print(f"Checkpoint source: {meta.get('checkpoint_source', 'unavailable')}")
+    print(f"Screening status: {'partial' if meta.get('partial') else 'complete'}")
     return 2 if meta.get('blocker') else 0
 
 
