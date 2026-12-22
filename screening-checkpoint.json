@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "session_id": "baf19aa9aeccaf9296f3cc80872315aebbbbd6ccfef7ad21bf7d441ca399bbb5",
+  "as_of": "2026-12-22",
+  "reference_date": "2026-12-22",
+  "universe_fingerprint": "e958ab523061f124e002dbe3ff72551507ee8562f55d3bc866d1d68290999995",
+  "universe_total": 4428,
+  "eligible_total": 4428,
+  "screening_scope_eligible_total": 2552,
+  "created_at": "2026-12-22T14:37:47.350148+00:00",
+  "updated_at": "2026-12-22T14:37:47.352312+00:00",
+  "continuation_count": 0,
+  "processed_symbols": 1,
+  "remaining_symbols": 4427,
+  "completed_symbols": [
+    "F70100034"
+  ],
+  "failed_symbols": [],
+  "completion_status": "INCOMPLETE",
+  "metadata": {
+    "screening_session_id": "baf19aa9aeccaf9296f3cc80872315aebbbbd6ccfef7ad21bf7d441ca399bbb5",
+    "as_of": "2026-12-22",
+    "universe_fingerprint": "e958ab523061f124e002dbe3ff72551507ee8562f55d3bc866d1d68290999995",
+    "universe_total": 4428,
+    "scope_target_total": 2552,
+    "continuation_count": 0,
+    "consecutive_no_progress_batches": 0,
+    "newly_processed_symbols": 1,
+    "max_failure_retries": 1,
+    "chain_started_at": "2026-12-22T14:33:50.332405+00:00",
+    "max_chain_runtime_minutes": 60
+  },
+  "rows": [
+    {
+      "code": "F70100034",
+      "isin": "KR5701000345",
+      "name": "한투한미넥스트혁신성장1(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": true,
+      "listing_date": "2026-01-30",
+      "listing_date_verified": true,
+      "exclusion": "suspended_liquidation_or_managed",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "Y",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "suspended_liquidation_or_managed"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-22T14:37:47.352312+00:00"
+    }
+  ]
+}
