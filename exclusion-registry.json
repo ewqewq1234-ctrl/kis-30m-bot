@@ -11830,10 +11830,10 @@
       "updated_as_of": "2026-11-17"
     },
     "0099X0": {
-      "fingerprint": "eaf93f290427a94e57fd169b571724d8757949d779f91235afc676b23f53491a",
-      "reason": "SPAC",
-      "kind": "static",
-      "updated_as_of": "2026-11-17"
+      "fingerprint": "56d21251613e1b098d8238b367eb251aa5342dd2fe98ca659c72a8d4107d8d1b",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
     },
     "0101C0": {
       "fingerprint": "0c3674cddc62867598d0defb21576882a086eb463a872c2836069f84e6fb90c2",
@@ -13792,6 +13792,121 @@
       "reason": "suspended_liquidation_or_managed",
       "kind": "risk",
       "updated_as_of": "2026-12-18"
+    },
+    "0277X0": {
+      "fingerprint": "f32a45412c2a3edb434f194921cb68b6f79161c703a862ecb09ed9e08383c8cc",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0278H0": {
+      "fingerprint": "6c0cacc122cb5aaaf89399e30113d75f479e18d576b1d88d01ba5828e9dc9721",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0278L0": {
+      "fingerprint": "9ee29dd0a6be2480ef9e38dc5041188b12d307f9b6907608c2faeafc875199d3",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0281D0": {
+      "fingerprint": "274111b86d1192b6c8408edb94157117ed9616ec99cf2cfd65e19e7d9d8b9739",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0281M0": {
+      "fingerprint": "71e2e53568c0a274f7e2303d61d2458731d223a6de9c7d2ce8c525694516e495",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0282E0": {
+      "fingerprint": "9a6257dabff40b522ec208eb3ec514e32d6d8ac2b4e1154988a5a2ce566527ec",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0282Y0": {
+      "fingerprint": "33dead75ce4c8967912a4dab3d1ab927804ace2b155e59750634b8c5fd3dd37d",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0284X0": {
+      "fingerprint": "e48d327cf92652f7924c16eeeca88c3ee95bead9297192cec1943b0e34ecf2c7",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0285K0": {
+      "fingerprint": "8c0519bf86e84b877818825ec6fcc0464917fcf366d088e23155e18baefd9f6a",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0286E0": {
+      "fingerprint": "3d321ceab2012cc0eeec3a76c5b51a0f29b99bc7c05fc6d398d0ab105be1fefb",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0288A0": {
+      "fingerprint": "6eadf5a28fd237ce82df18b0b047a1ad426f1d33a6da7d1cb9c5c4bbbd54342b",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0289C0": {
+      "fingerprint": "98c0feaff9814d2292d168e8dbb4485e35a6ce7c13ad8ee833060fcabb571be8",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "308170": {
+      "fingerprint": "152d70ed1149b8897ed8e90b85f2a004391699e2a7fa79937888cad979ae0086",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
+    },
+    "Q530157": {
+      "fingerprint": "478bb1abf24d36b958430a35fd368d15025da0e16246101004c838c75bf39ac6",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "Q530158": {
+      "fingerprint": "9fd07365e979e8b7d416d4533869c2d4df4a695d2bbbcf341fa83f477c9ab22c",
+      "reason": "ETF/ETN",
+      "kind": "static",
+      "updated_as_of": "2026-12-22"
+    },
+    "0012G0": {
+      "fingerprint": "e35f8e9c2b3a854a539ec64310061eea0a23eddb664a3754ee2b883835dc7c6c",
+      "reason": "listed_less_than_7_calendar_months",
+      "kind": "temporary",
+      "recheck_after": "2027-07-18",
+      "updated_as_of": "2026-12-22"
+    },
+    "013810": {
+      "fingerprint": "e2ea1bd9c2ac9e8edbec6f8ede63c397edc1f6ac4b59e21cc356784a0ef83505",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
+    },
+    "052300": {
+      "fingerprint": "d095b04b48d038f3616511a477e4138a2639d3c2efeaf520ca88761205bbe97c",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
+    },
+    "054220": {
+      "fingerprint": "07d0c067c9032081eb60f0b7de9a89681087e45fc20619db6876bf836bbd664d",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
     }
   }
 }
