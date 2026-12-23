@@ -360,5 +360,36 @@ class GitPublisherTests(unittest.TestCase):
         self.assertIn('MAX_SYMBOLS: ${{ inputs.max_symbols || \'500\' }}', workflow)
 
 
+    def test_partial_publication_after_complete_checkpoint_handles_absent_partial_file(self):
+        branch = 'dividend-partial-signals'
+        partial_files = self.write_partial(self.checkpoint())
+        self.publisher.publish(branch, 'partial', partial_files)
+
+        complete = self.checkpoint(codes=('000001', '000002', '000003'))
+        complete.update({'completion_status': 'COMPLETE', 'processed_symbols': 3,
+                         'remaining_symbols': 0})
+        complete_source = self.source / 'complete-checkpoint.json'
+        complete_source.write_text(json.dumps(complete))
+        self.publisher.publish(
+            branch, 'complete-checkpoint',
+            {'screening-checkpoint.json': complete_source})
+
+        checkpoint_source = self.source / 'screening-checkpoint.json'
+        checkpoint_source.write_text(json.dumps(complete))
+        result = self.publisher.publish(
+            branch, 'partial',
+            {'screening-checkpoint.json': checkpoint_source})
+
+        self.assertEqual(result, 'unchanged or newer remote checkpoint preserved')
+        self.assertEqual(
+            self.remote_json(branch, 'screening-checkpoint.json')['completion_status'],
+            'COMPLETE')
+        partial = subprocess.run(
+            ['git', '--git-dir', str(self.remote), 'show',
+             f'{branch}:partial-signals.json'],
+            text=True, capture_output=True, check=False)
+        self.assertNotEqual(partial.returncode, 0)
+
+
 if __name__ == '__main__':
     unittest.main()
