@@ -5,14 +5,14 @@
   "as_of": "2026-12-22",
   "universe_verified": true,
   "universe_total": 4425,
-  "processed_total": 302,
-  "unprocessed": 4123,
+  "processed_total": 327,
+  "unprocessed": 4098,
   "query_failed": 0,
   "counts": {
     "PASS": 1,
-    "FAIL": 110,
+    "FAIL": 126,
     "REVIEW": 0,
-    "EXCLUDED": 191
+    "EXCLUDED": 200
   },
   "candidates": [
     {
