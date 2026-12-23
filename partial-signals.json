@@ -2,29 +2,29 @@
   "scan_date": "2026-12-23",
   "as_of": "2026-12-22",
   "source_sha": "ee1e59d01b1f1416b0e6c0aecb6256188d9565bc",
-  "source_run_id": "51204369721",
+  "source_run_id": "51205201305",
   "screening_session_id": "4d528de062b1710a3ccca1b2d0a03d4179ef02e06721b65a384a558c2431b7ca",
   "universe_fingerprint": "dc64fcce1b81844a000ba7f4818aff82a041d98e4d8c0a5ae907c0af48995e27",
   "partial": true,
   "universe_verified": true,
   "universe_total": 4425,
-  "processed_total": 1,
-  "unprocessed": 4424,
+  "processed_total": 2,
+  "unprocessed": 4423,
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
-  "processed_symbols": 1,
+  "processed_symbols": 2,
   "failed_symbols": [],
-  "remaining_symbols": 4424,
+  "remaining_symbols": 4423,
   "query_failed": 0,
   "validation_incomplete": false,
   "counts": {
     "PASS": 0,
     "FAIL": 0,
     "REVIEW": 0,
-    "EXCLUDED": 1
+    "EXCLUDED": 2
   },
   "candidates": [],
   "review_alerts": {},
   "publication_status": "PARTIAL_CHECKPOINT",
-  "published_at": "2026-12-23T09:09:51.315504+09:00"
+  "published_at": "2026-12-23T09:15:08.178267+09:00"
 }
