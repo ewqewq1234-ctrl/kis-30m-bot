@@ -13920,6 +13920,12 @@
       "reason": "suspended_liquidation_or_managed",
       "kind": "risk",
       "updated_as_of": "2026-12-22"
+    },
+    "026910": {
+      "fingerprint": "c3f920328e7fa2107dbe47f26ad14cb8388682ad1f035229983f8bfb347c7713",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
     }
   }
 }
