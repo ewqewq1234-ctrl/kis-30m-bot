@@ -382,6 +382,33 @@ class TradingTests(unittest.TestCase):
             with patch.dict('os.environ',GITHUB_SHA='sha'): t.entries(self.bot,'token',{},cash,100000)
         self.bot.execute_order.assert_not_called()
 
+    def test_configured_weights_change_live_order_sizing(self):
+        cases = [
+            ('initial_weight_of_strategy_nav', 0.01, 4),
+            ('initial_weight_of_strategy_nav', 0.001, 0),
+            ('max_company_weight', 0.005, 2),
+            ('max_sector_weight', 0.005, 2),
+            ('max_order_to_daily_turnover', 0.000001, 1),
+            ('min_cash_weight', 1.0, 0),
+        ]
+        original = t.DEFAULT_CONFIG
+        try:
+            for key, value, expected in cases:
+                self.files={};self.orders=[]
+                self.bot.execute_order.reset_mock()
+                self.snapshot()
+                config=copy.deepcopy(original)
+                config['future_execution'][key]=value
+                t.DEFAULT_CONFIG=config
+                with patch.dict('os.environ',GITHUB_SHA='sha'):
+                    t.entries(self.bot,'token',{},100000,100000)
+                if expected:
+                    self.assertEqual(self.bot.execute_order.call_args.args[2], expected)
+                else:
+                    self.bot.execute_order.assert_not_called()
+        finally:
+            t.DEFAULT_CONFIG=original
+
     def test_sector_at_twenty_percent_blocks_entry(self):
         self.position();self.orders[0].update(requested_qty=80,confirmed_fill_qty=80,confirmed_fill_amt=8000)
         self.snapshot();self.files['/fake/dividend_signals.json']['candidates'][0]['industry']='10'

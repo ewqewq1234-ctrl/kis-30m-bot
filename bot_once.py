@@ -513,7 +513,7 @@ def get_current_quote(token: str, code: str):
     return price, ask if ask > 0 and ask_qty > 0 else None
 
 
-def get_account_balance(token: str):
+def get_account_balance(token: str, *, include_details=False):
     params = {"CANO": KIS_CANO, "ACNT_PRDT_CD": KIS_ACNT_PRDT_CD, "AFHR_FLPR_YN": "N",
               "OFL_YN": "", "INQR_DVSN": "02", "UNPR_DVSN": "01", "FUND_STTL_ICLD_YN": "N",
               "FNCG_AMT_AUTO_RDPT_YN": "N", "PRCS_DVSN": "01", "CTX_AREA_FK100": "", "CTX_AREA_NK100": ""}
@@ -538,7 +538,11 @@ def get_account_balance(token: str):
                 holdings[code] = {"name": item.get("prdt_name", code), "qty": qty,
                                   "avg_price": float(item.get("pchs_avg_pric") or 0)}
         values = result.get("output2") or []
+        if not isinstance(values, list):
+            fail("잔고 요약 목록 형식 오류")
         if values and summary is None:
+            if not isinstance(values[0], dict):
+                fail("잔고 요약 행 형식 오류")
             summary = values[0]
         fk, nk = result.get("ctx_area_fk100", ""), result.get("ctx_area_nk100", "")
         if heads.get("tr_cont") not in ("M", "F"):
@@ -551,10 +555,24 @@ def get_account_balance(token: str):
         fail("잔고 페이지 제한 초과")
     if summary is None:
         fail("잔고 요약 데이터 누락")
-    deposit = number(summary.get("dnca_tot_amt"))
-    tot_eval = number(summary.get("tot_evlu_amt"))
-    if deposit < 0 or tot_eval <= 0:
-        fail(f"잔고 수치 비정상: 예수금={deposit} 평가액={tot_eval}")
+    def account_amount(field):
+        raw = summary.get(field)
+        if isinstance(raw, bool) or raw is None or not str(raw).strip():
+            fail("잔고 요약 필수 수치 누락/형식 오류")
+        try:
+            parsed = float(str(raw).replace(",", "").strip())
+        except (TypeError, ValueError):
+            fail("잔고 요약 필수 수치 누락/형식 오류")
+        if not math.isfinite(parsed) or parsed < 0 or not parsed.is_integer():
+            fail("잔고 요약 필수 수치 범위 오류")
+        return int(parsed)
+
+    deposit = account_amount("dnca_tot_amt")
+    tot_eval = account_amount("tot_evlu_amt")
+    if deposit < 0 or tot_eval < 0:
+        fail("잔고 수치 비정상; 계좌 잔액/NAV 검증 실패")
+    if include_details:
+        return holdings, deposit, tot_eval, dict(summary)
     return holdings, deposit, tot_eval
 
 
@@ -594,7 +612,7 @@ def get_buyable_qty(token: str, code: str, price: int, ord_dvsn="01") -> int:
     output = result.get("output") or {}
     if not isinstance(output, dict) or "nrcvb_buy_qty" not in output:
         fail(f"{code} 미수없는 매수가능수량 확인 실패")
-    return max(0, number(output["nrcvb_buy_qty"]))
+    return share_quantity(output["nrcvb_buy_qty"])
 
 
 def read_journal():
@@ -1379,6 +1397,7 @@ def execute_order(token: str, code: str, qty: int, order_type="02", ord_dvsn="01
         fail("정규장 시간 외 또는 휴장일에 주문 차단")
     side = "BUY" if order_type == "02" else "SELL"
     assert_no_pending(token, allow_pending_dividend_buys=True, target_code=code)
+    broker_buyable_qty = None
     if side == "BUY":
         check_daily_loss(token)
         current = get_current_price(token, code)
@@ -1388,14 +1407,16 @@ def execute_order(token: str, code: str, qty: int, order_type="02", ord_dvsn="01
                       "가치 상한 지정가 주문을 유지합니다")
             else:
                 fail("현재가가 보호 지정가를 초과하여 매수 주문을 차단합니다")
-        allowed = get_buyable_qty(token, code, number(price) if ord_dvsn == "00" else current,
-                                  ord_dvsn=ord_dvsn)
-        if qty > allowed:
+        broker_buyable_qty = get_buyable_qty(
+            token, code, number(price) if ord_dvsn == "00" else current,
+            ord_dvsn=ord_dvsn,
+        )
+        if qty > broker_buyable_qty:
             if strategy == "DIVIDEND":
-                print(f">> DIVIDEND {code}: 매수가능 {allowed}주 < 요청 {qty}주; "
+                print(f">> DIVIDEND {code}: 매수가능 {broker_buyable_qty}주 < 요청 {qty}주; "
                       "오늘은 건너뛰고 다음 거래일에 다시 계산합니다")
                 return False, 0
-            fail(f"매수가능 {allowed}주 < 요청 {qty}주: 수량 자동변경 없이 주문 차단")
+            fail(f"매수가능 {broker_buyable_qty}주 < 요청 {qty}주: 수량 자동변경 없이 주문 차단")
     else:
         holdings, _, _ = get_account_balance(token)
         if holdings.get(code, {}).get("qty", 0) < qty:
@@ -1411,7 +1432,13 @@ def execute_order(token: str, code: str, qty: int, order_type="02", ord_dvsn="01
     order = {"id": key, "strategy": strategy, "code": code, "side": side,
              "requested_qty": qty, "status": "INTENT", "created_at": now_kst().strftime("%Y-%m-%d %H:%M:%S"),
              "odno": None, "applied_fill_qty": 0, "applied_fill_amount": 0,
-             "sell_cost_basis": float(cost_basis)}
+             "sell_cost_basis": float(cost_basis),
+             "limit_price": number(price) if ord_dvsn == "00" else 0,
+             "broker_buyable_qty": broker_buyable_qty,
+             "broker_buyable_amount": (
+                 broker_buyable_qty * (number(price) if ord_dvsn == "00" else current)
+                 if broker_buyable_qty is not None else None
+             )}
     if strategy_metadata:
         order["strategy_metadata"] = strategy_metadata
     journal.setdefault("orders", []).append(order)
@@ -2047,7 +2074,7 @@ def main():
         if can_order and risk.get("date") != today:
             save_json(RISK_STATE_FILE, {"date": today, "opening_nav": tot_eval})
         total_asset = tot_eval
-        print(f">> 계좌 예수금: {deposit:,}원 | 총 평가자산: {total_asset:,}원 | 보유종목수: {len(holdings)}개")
+        print(f">> 계좌 스냅샷 확인 완료 | 보유종목수: {len(holdings)}개")
         if can_order:
             adopt_verified_legacy_baa(token, holdings)
             assert_retired_swing_flat(holdings)

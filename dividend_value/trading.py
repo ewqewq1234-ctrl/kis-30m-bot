@@ -6,6 +6,7 @@ from datetime import date, timedelta
 import math
 
 from .rules import DEFAULT_CONFIG
+from .allocation import calculate_purchase_budget, execution_limits
 
 STRATEGY = 'DIVIDEND'
 ONE_DAY_ENTRY_DATE = date(2026, 11, 2)
@@ -290,7 +291,8 @@ def cooldown_complete(bot, token, last_exit, today):
     return count >= 20
 
 
-def entries(bot, token, holdings, deposit, nav):
+def entries(bot, token, holdings, deposit, nav, *, eligible_codes=None,
+            execution_records=None):
     now = bot.now_kst()
     today = now.date()
     if not ('09:10:00' <= now.strftime('%H:%M:%S') <= '15:00:00'):
@@ -379,6 +381,17 @@ def entries(bot, token, holdings, deposit, nav):
         bot.fail('DIVIDEND malformed candidate row')
     if not any(isinstance(row, dict) and row.get('status') == 'PASS' for row in rows):
         return
+    if eligible_codes is not None:
+        if not isinstance(eligible_codes, (list, tuple, set, frozenset)) or any(
+                not isinstance(code, str) or len(code) != 6 or not code.isdigit()
+                for code in eligible_codes):
+            bot.fail('DIVIDEND research allowlist malformed')
+        if len(set(eligible_codes)) != len(eligible_codes):
+            bot.fail('DIVIDEND research allowlist contains duplicate codes')
+        if not any(row.get('status') == 'PASS' and row.get('code') in eligible_codes
+                   for row in rows):
+            print('>> DIVIDEND: no current PASS candidate is INVESTABLE in the verified ranking')
+            return
     # Only a single invocation can consume this incomplete, strictly scoped snapshot.
     if partial_oneoff and not bot.DRY_RUN:
         state['one_off_partial_consumed'] = today.isoformat()
@@ -402,9 +415,19 @@ def entries(bot, token, holdings, deposit, nav):
                     for day in state.get('buy_attempts', {}).values())):
         return
     rules = DEFAULT_CONFIG['future_execution']
-    pending_codes = {str(o.get('code')) for o in bot.journal_orders()
-                     if o.get('strategy') == STRATEGY and o.get('side') == 'BUY'
-                     and o.get('status') in {'ACCEPTED', 'PARTIAL'}}
+    limits = execution_limits(DEFAULT_CONFIG)
+    pending_buy_orders = [
+        o for o in bot.journal_orders()
+        if o.get('strategy') == STRATEGY and o.get('side') == 'BUY'
+        and o.get('status') in {'INTENT', 'UNCERTAIN', 'ACCEPTED', 'PARTIAL', 'UNKNOWN'}
+    ]
+    if any(o.get('status') in {'INTENT', 'UNCERTAIN', 'UNKNOWN'}
+           for o in pending_buy_orders):
+        bot.fail('DIVIDEND 주문 상태 불명; 브로커 대조 전 신규 주문 중지')
+    pending_codes = {
+        str(o.get('code')) for o in pending_buy_orders
+        if o.get('status') in {'ACCEPTED', 'PARTIAL'}
+    }
     attempted_today = {
         str(code) for code, attempt_day in state.get('buy_attempts', {}).items()
         if attempt_day == today.isoformat()
@@ -414,8 +437,69 @@ def entries(bot, token, holdings, deposit, nav):
         if o.get('strategy') == STRATEGY and o.get('side') == 'BUY'
         and str(o.get('created_at', ''))[:10] == today.isoformat()
     )
-    for candidate in sorted(rows, key=lambda r:r['code']):
+    pending_order_value = 0.0
+    pending_sector_value = {}
+    for order in pending_buy_orders:
+        remaining = bot.share_quantity(order.get('requested_qty', 0)) - bot.share_quantity(
+            order.get('confirmed_fill_qty', 0))
+        order_price = order.get('limit_price')
+        metadata = order.get('strategy_metadata') or {}
+        sector = str(metadata.get('industry') or '')[:2]
+        if remaining < 0 or not order_price or not sector:
+            bot.fail('DIVIDEND 미체결 주문의 수량/가격/업종 자료 누락')
+        amount = remaining * float(order_price)
+        pending_order_value += amount
+        pending_sector_value[sector] = pending_sector_value.get(sector, 0) + amount
+
+    position_prices = {c:bot.get_current_price(token,c) for c in state['positions']}
+    dividend_holdings_value = sum(
+        p['qty'] * position_prices[code] for code, p in state['positions'].items()
+    )
+    other_holdings_value = 0.0
+    baa_state = bot.load_json(bot.BAA_STATE_FILE, {})
+    baa_code = baa_state.get('target_code')
+    baa_qty = bot.share_quantity(baa_state.get('owned_qty', 0))
+    for code, holding in holdings.items():
+        qty = bot.share_quantity(holding.get('qty', 0))
+        if code in state['positions']:
+            if qty != state['positions'][code]['qty']:
+                bot.fail('DIVIDEND 계좌/전략 보유 수량 불일치')
+        elif code == baa_code and qty == baa_qty and qty > 0:
+            other_holdings_value += qty * bot.get_current_price(token, code)
+        else:
+            bot.fail(f'DIVIDEND 계좌 보유 종목 소유전략 미확인: {code}')
+    other_pending_orders = [
+        o for o in bot.journal_orders()
+        if o.get('strategy') != STRATEGY and o.get('side') == 'BUY'
+        and o.get('status') in {'INTENT', 'UNCERTAIN', 'ACCEPTED', 'PARTIAL', 'UNKNOWN'}
+    ]
+    other_pending_value = 0.0
+    for order in other_pending_orders:
+        remaining = bot.share_quantity(order.get('requested_qty', 0)) - bot.share_quantity(
+            order.get('confirmed_fill_qty', 0))
+        order_price = order.get('limit_price')
+        if remaining < 0 or not order_price:
+            bot.fail('타 전략 미체결 주문의 수량/가격 자료 누락')
+        other_pending_value += remaining * float(order_price)
+    budget_state = calculate_purchase_budget(
+        nav, deposit, bot.DIVIDEND_VALUE_TARGET_RATIO,
+        dividend_holdings=dividend_holdings_value,
+        other_strategy_holdings=other_holdings_value,
+        dividend_open_orders=pending_order_value,
+        other_open_orders=other_pending_value,
+        config=DEFAULT_CONFIG,
+    )
+    remaining_budget = budget_state['purchase_budget']
+    if remaining_budget <= 0:
+        print('>> DIVIDEND: no purchase; strategy capacity/cash reserve is exhausted')
+        return
+
+    ranking_order = {code: index for index, code in enumerate(eligible_codes or [])}
+    for candidate in sorted(
+            rows, key=lambda row: (ranking_order.get(row['code'], len(ranking_order)), row['code'])):
         if candidate.get('status') != 'PASS':
+            continue
+        if eligible_codes is not None and candidate['code'] not in eligible_codes:
             continue
         if permitted_partial:
             # The full-universe scan may have failed for other symbols. Never
@@ -448,10 +532,12 @@ def entries(bot, token, holdings, deposit, nav):
         positions = state['positions']
         if len(positions) >= rules['max_positions'] or any(p['corp_code'] == corp for p in positions.values()):
             continue
-        prices = {c:bot.get_current_price(token,c) for c in positions}
-        value = sum(p['qty']*prices[c] for c,p in positions.items())
-        sector_value = sum(p['qty']*prices[c] for c,p in positions.items() if p['industry'] == sector)
-        sleeve = nav * bot.DIVIDEND_VALUE_TARGET_RATIO
+        prices = position_prices
+        value = dividend_holdings_value
+        sector_value = sum(p['qty']*prices[c] for c,p in positions.items()
+                           if p['industry'] == sector)
+        sector_value += pending_sector_value.get(sector, 0)
+        sleeve = budget_state['dividend_strategy_nav']
         metrics = candidate.get('metrics', {})
         if hasattr(bot, 'get_current_quote'):
             price, best_ask = bot.get_current_quote(token, code)
@@ -469,27 +555,32 @@ def entries(bot, token, holdings, deposit, nav):
         # Submit a valuation-capped limit even if the live price moves above it.
         # The order may wait for a pullback; it is reconciled before the next day.
         limit = bot.limit_buy_tick(min(best_ask or price, ceiling))
-        # Normal sizing keeps the 3% initial and 4% company targets.
-        # For a small account, allow one share when those soft targets alone
-        # would round the order to zero. The hard 40% sleeve, 20% sector,
-        # available-cash, liquidity, valuation and tax limits still apply.
+        # All configured position, sector, reserve, cash, liquidity and tax
+        # limits are hard caps; do not exceed them to force a one-share order.
         hard_capacity = min(
-            max(0, sleeve*.20-sector_value),
-            max(0, sleeve-value),
-            max(0, deposit*.96),
-            turnover*.01,
+            max(0, sleeve*limits['max_sector_weight']-sector_value),
+            max(0, sleeve-value-pending_order_value
+                - budget_state['minimum_cash_reserve']),
+            remaining_budget,
+            turnover*limits['max_order_to_daily_turnover'],
         )
-        budget = min(sleeve*.03, sleeve*.04, hard_capacity)
+        budget = min(
+            sleeve*limits['initial_weight_of_strategy_nav'],
+            sleeve*limits['max_company_weight'],
+            hard_capacity,
+        )
         qty = min(max(0, int(budget//limit)), int(tax_qty)) if limit > 0 else 0
-        if (qty <= 0 and limit > 0 and int(tax_qty) >= 1
-                and limit <= hard_capacity):
-            qty = 1
-            print(f'>> DIVIDEND {code}: 소액계좌 최소 1주 예외 적용 '
-                  f'(지정가 {limit:,.0f}원, 잔여 한도 {hard_capacity:,.0f}원)')
         if one_day_test:
             qty = min(qty, 1)
         if qty <= 0:
             print(f'>> DIVIDEND {code}: 주문 가능 수량 0주 (현금·업종·전략 한도 또는 배당세 제한), 화~금 재평가')
+            if execution_records is not None:
+                execution_records.append({
+                    'code': code, 'side': 'BUY', 'order_type': 'LIMIT',
+                    'limit_price_krw': limit, 'quantity': 0, 'planned_amount_krw': 0,
+                    'status': 'NOT_SUBMITTED',
+                    'reason': 'No whole-share quantity within configured limits.',
+                })
             continue
         metadata = {'corp_code':corp,'industry':sector,'signal_as_of':prev,
                     'source_sha':snapshot['source_sha'],'signal_scan_date':scan_date,
@@ -512,12 +603,48 @@ def entries(bot, token, holdings, deposit, nav):
             state = rebuild(bot)
             state.setdefault('buy_attempts', {})[code] = today.isoformat()
             bot.save_json(path(bot), state)
+            if execution_records is not None:
+                order_id = (
+                    bot.order_key(code, 'BUY', STRATEGY, 'DIV entry')
+                    if hasattr(bot, 'order_key') else None
+                )
+                journal_matches = [
+                    order for order in bot.journal_orders()
+                    if order_id and order.get('id') == order_id
+                ]
+                order = journal_matches[0] if len(journal_matches) == 1 else {}
+                execution_records.append({
+                    'code': code, 'side': 'BUY', 'order_type': 'LIMIT',
+                    'limit_price_krw': limit, 'quantity': qty,
+                    'planned_amount_krw': qty * limit,
+                    'status': order.get('status', 'NOT_SUBMITTED'),
+                    'order_number': order.get('odno') or '',
+                    'filled_quantity': order.get('confirmed_fill_qty', 0),
+                    'broker_buyable_qty': order.get('broker_buyable_qty', ''),
+                    'broker_buyable_amount_krw': order.get('broker_buyable_amount', ''),
+                    'average_fill_price_krw': (
+                        float(order.get('confirmed_fill_amt') or 0)
+                        / max(1, bot.share_quantity(order.get('confirmed_fill_qty', 0)))
+                        if bot.share_quantity(order.get('confirmed_fill_qty', 0)) else ''
+                    ),
+                    'reason': '' if order else 'No matching broker order journal record.',
+                })
             pending_codes = {str(o.get('code')) for o in bot.journal_orders()
                              if o.get('strategy') == STRATEGY and o.get('side') == 'BUY'
                              and o.get('status') in {'ACCEPTED', 'PARTIAL'}}
             holdings, deposit, nav = bot.get_account_balance(token)
         else:
             print(f'>> [DIVIDEND DRY_RUN] eligible {code} qty={qty}; no order')
+            if execution_records is not None:
+                execution_records.append({
+                    'code': code, 'side': 'BUY', 'order_type': 'LIMIT',
+                    'limit_price_krw': limit, 'quantity': qty,
+                    'planned_amount_krw': qty * limit, 'status': 'DRY_RUN',
+                    'reason': 'No order POST in dry-run mode.',
+                })
+        remaining_budget = max(0, remaining_budget - qty * limit)
+        pending_order_value += qty * limit
+        pending_sector_value[sector] = pending_sector_value.get(sector, 0) + qty * limit
         if one_day_test:
             break
     # Friday's final scheduled entry check closes the weekly decision cycle.
