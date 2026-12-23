@@ -13926,6 +13926,12 @@
       "reason": "suspended_liquidation_or_managed",
       "kind": "risk",
       "updated_as_of": "2026-12-22"
+    },
+    "252500": {
+      "fingerprint": "6c59758270482b9f170001919fc3111b8c9bfbb68b0c15227eb7ae07e5a2e74c",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
     }
   }
 }
