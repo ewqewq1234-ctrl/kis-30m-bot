@@ -1,27 +1,18 @@
 {
-  "scan_date": "2026-12-23",
-  "as_of": "2026-12-22",
-  "source_sha": "ee1e59d01b1f1416b0e6c0aecb6256188d9565bc",
-  "source_run_id": "51224184324",
-  "screening_session_id": "4d528de062b1710a3ccca1b2d0a03d4179ef02e06721b65a384a558c2431b7ca",
-  "universe_fingerprint": "dc64fcce1b81844a000ba7f4818aff82a041d98e4d8c0a5ae907c0af48995e27",
   "partial": true,
+  "publication_status": "PARTIAL_CHECKPOINT",
+  "screening_session_id": "4d528de062b1710a3ccca1b2d0a03d4179ef02e06721b65a384a558c2431b7ca",
+  "as_of": "2026-12-22",
   "universe_verified": true,
   "universe_total": 4425,
-  "processed_total": 4002,
-  "unprocessed": 423,
-  "eligible_total": 4425,
-  "screening_scope_eligible_total": 2553,
-  "processed_symbols": 4002,
-  "failed_symbols": [],
-  "remaining_symbols": 423,
+  "processed_total": 4027,
+  "unprocessed": 398,
   "query_failed": 0,
-  "validation_incomplete": true,
   "counts": {
     "PASS": 18,
-    "FAIL": 1774,
-    "REVIEW": 27,
-    "EXCLUDED": 2183
+    "FAIL": 1797,
+    "REVIEW": 28,
+    "EXCLUDED": 2184
   },
   "candidates": [
     {
@@ -20472,177 +20463,5 @@
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:00:58.480780+00:00"
     }
-  ],
-  "review_alerts": {
-    "0010V0": [
-      "UNVERIFIED:annual_periods",
-      "UNVERIFIED:annual_krw_units",
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:positive_ocf",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "005880": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "016380": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut"
-    ],
-    "017390": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:payout"
-    ],
-    "033920": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:payout"
-    ],
-    "036640": [
-      "UNVERIFIED:positive_income"
-    ],
-    "038460": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "058630": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut"
-    ],
-    "061090": [
-      "UNVERIFIED:annual_periods",
-      "UNVERIFIED:annual_krw_units",
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:positive_ocf",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "067160": [
-      "UNVERIFIED:roe"
-    ],
-    "067900": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut"
-    ],
-    "085670": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "089470": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:payout"
-    ],
-    "095660": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "099410": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "100030": [
-      "UNVERIFIED:positive_equity",
-      "UNVERIFIED:debt",
-      "UNVERIFIED:capital_not_impaired",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "114630": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "126720": [
-      "UNVERIFIED:annual_periods",
-      "UNVERIFIED:annual_krw_units",
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:dividend_history_or_high_yield"
-    ],
-    "210540": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:payout"
-    ],
-    "234080": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:payout"
-    ],
-    "272550": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:payout"
-    ],
-    "317450": [
-      "UNVERIFIED:annual_periods",
-      "UNVERIFIED:annual_krw_units",
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:positive_ocf",
-      "UNVERIFIED:roe",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "122450": [
-      "UNVERIFIED:capital_not_impaired",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "131030": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "213420": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "237820": [
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ],
-    "264660": [
-      "UNVERIFIED:positive_income",
-      "UNVERIFIED:dividend_history_or_high_yield",
-      "UNVERIFIED:dividend_yield",
-      "UNVERIFIED:no_30pct_cut",
-      "UNVERIFIED:payout"
-    ]
-  },
-  "publication_status": "PARTIAL_CHECKPOINT",
-  "published_at": "2026-12-23T11:40:34.699861+09:00"
+  ]
 }
