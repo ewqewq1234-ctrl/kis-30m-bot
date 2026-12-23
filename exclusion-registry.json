@@ -13176,16 +13176,16 @@
       "updated_as_of": "2026-12-14"
     },
     "478440": {
-      "fingerprint": "7b6e0c8e15642d3cdfa501d36c1c18bbd7d5f106139edd8e07cec7850fe44391",
-      "reason": "SPAC",
-      "kind": "static",
-      "updated_as_of": "2026-11-17"
+      "fingerprint": "57fba203eb630823f8d462d350882051c1e2b8f4210aa2bdb1e8d68c218d5c9e",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
     },
     "479880": {
-      "fingerprint": "2d6ffbfa855e61a210040e6d908035bd76535d6ab85cb70f014c5ae42f8a128a",
-      "reason": "SPAC",
-      "kind": "static",
-      "updated_as_of": "2026-11-17"
+      "fingerprint": "dd3c2a9cb2bcc73bd070b9ed1d722dd106a5157d0cbaf8105d9ce3624ef07d6f",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-22"
     },
     "481890": {
       "fingerprint": "23d3377b3b0ff4481bc50a2c4fd4cdd9cfa6f8fc5cd009be55595aedebf178e7",
@@ -13944,6 +13944,13 @@
       "fingerprint": "90474f301a43d9464bc4fe97158b01fdb0285edbfd831b163b0021a6f7a94761",
       "reason": "suspended_liquidation_or_managed",
       "kind": "risk",
+      "updated_as_of": "2026-12-22"
+    },
+    "480200": {
+      "fingerprint": "6b20e75eda50de59a81b1bde611bfded5036a69c4abbb03551d9902eabf0e83b",
+      "reason": "listed_less_than_7_calendar_months",
+      "kind": "temporary",
+      "recheck_after": "2027-07-21",
       "updated_as_of": "2026-12-22"
     }
   }
