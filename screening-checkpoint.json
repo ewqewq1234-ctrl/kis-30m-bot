@@ -8,10 +8,10 @@
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
   "created_at": "2026-12-23T00:09:50.630709+00:00",
-  "updated_at": "2026-12-23T01:16:08.563744+00:00",
+  "updated_at": "2026-12-23T01:16:40.360631+00:00",
   "continuation_count": 4,
-  "processed_symbols": 2302,
-  "remaining_symbols": 2123,
+  "processed_symbols": 2327,
+  "remaining_symbols": 2098,
   "completed_symbols": [
     "000020",
     "000040",
@@ -2314,7 +2314,32 @@
     "Q520112",
     "Q530092",
     "Q530094",
-    "Q530104"
+    "Q530104",
+    "Q530106",
+    "Q530107",
+    "Q530112",
+    "Q530113",
+    "Q530114",
+    "Q530117",
+    "Q530118",
+    "Q530119",
+    "Q530120",
+    "Q530121",
+    "Q530122",
+    "Q530123",
+    "Q530124",
+    "Q530125",
+    "Q530126",
+    "Q530127",
+    "Q530128",
+    "Q530129",
+    "Q530130",
+    "Q530131",
+    "Q530132",
+    "Q530133",
+    "Q530134",
+    "Q530135",
+    "Q530136"
   ],
   "failed_symbols": [],
   "completion_status": "INCOMPLETE",
@@ -2326,7 +2351,7 @@
     "scope_target_total": 2553,
     "continuation_count": 4,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 2302,
+    "newly_processed_symbols": 2327,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
@@ -348036,6 +348061,956 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:16:08.561684+00:00"
+    },
+    {
+      "code": "Q530106",
+      "isin": "KRG530001061",
+      "name": "삼성 레버리지 코스닥150 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-10-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:14.729623+00:00"
+    },
+    {
+      "code": "Q530107",
+      "isin": "KRG530001079",
+      "name": "삼성 인버스 2X 코스닥150 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-10-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:15.771576+00:00"
+    },
+    {
+      "code": "Q530112",
+      "isin": "KRG530001129",
+      "name": "삼성 S&P500 TR ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-06-28",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:16.820682+00:00"
+    },
+    {
+      "code": "Q530113",
+      "isin": "KRG530001137",
+      "name": "삼성 레버리지 S&P500 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-06-28",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:17.869936+00:00"
+    },
+    {
+      "code": "Q530114",
+      "isin": "KRG530001145",
+      "name": "삼성 인버스 2X S&P500 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-06-28",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:18.922993+00:00"
+    },
+    {
+      "code": "Q530117",
+      "isin": "KRG530001178",
+      "name": "삼성 코스피 200 TR ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-12-19",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:19.974706+00:00"
+    },
+    {
+      "code": "Q530118",
+      "isin": "KRG530001186",
+      "name": "삼성 코스닥 150 TR ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-12-19",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:21.026557+00:00"
+    },
+    {
+      "code": "Q530119",
+      "isin": "KRG530001194",
+      "name": "삼성 레버리지 항셍테크 TR ETN(H) B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-03-26",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:22.085676+00:00"
+    },
+    {
+      "code": "Q530120",
+      "isin": "KRG530001202",
+      "name": "삼성 나스닥 100 TR ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-06-03",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:23.145128+00:00"
+    },
+    {
+      "code": "Q530121",
+      "isin": "KRG530001210",
+      "name": "삼성 항셍테크 TR ETN(H) B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-06-25",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:24.202079+00:00"
+    },
+    {
+      "code": "Q530122",
+      "isin": "KRG530001228",
+      "name": "삼성 인버스 2X 항셍테크 TR ETN(H) B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-06-25",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:25.275353+00:00"
+    },
+    {
+      "code": "Q530123",
+      "isin": "KRG530001236",
+      "name": "삼성 일본니케이225선물 ETN(H)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:26.345638+00:00"
+    },
+    {
+      "code": "Q530124",
+      "isin": "KRG530001244",
+      "name": "삼성 레버리지 일본니케이225선물 ETN(H)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:27.422497+00:00"
+    },
+    {
+      "code": "Q530125",
+      "isin": "KRG530001251",
+      "name": "삼성 인버스 2X 일본니케이225선물 ETN(H)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:28.496875+00:00"
+    },
+    {
+      "code": "Q530126",
+      "isin": "KRG530001269",
+      "name": "삼성 코리아 밸류업 TR ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-11-04",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:29.574305+00:00"
+    },
+    {
+      "code": "Q530127",
+      "isin": "KRG530001277",
+      "name": "삼성 미국다우존스 TR ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-24",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:30.648862+00:00"
+    },
+    {
+      "code": "Q530128",
+      "isin": "KRG530001285",
+      "name": "삼성 레버리지 미국다우존스 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-24",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:31.725056+00:00"
+    },
+    {
+      "code": "Q530129",
+      "isin": "KRG530001293",
+      "name": "삼성 인버스 2X 미국다우존스 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-24",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:32.804640+00:00"
+    },
+    {
+      "code": "Q530130",
+      "isin": "KRG530001301",
+      "name": "삼성 S&P500 VIX S/T 선물 ETN B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-02-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:33.882285+00:00"
+    },
+    {
+      "code": "Q530131",
+      "isin": "KRG530001319",
+      "name": "삼성 인버스0.5X S&P500 VIX S/T선물 ETN B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-02-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:34.961425+00:00"
+    },
+    {
+      "code": "Q530132",
+      "isin": "KRG530001327",
+      "name": "삼성 블룸버그 WTI원유 선물 ETN B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-04-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:36.040654+00:00"
+    },
+    {
+      "code": "Q530133",
+      "isin": "KRG530001335",
+      "name": "삼성 블룸버그 레버리지 WTI원유선물 ETN B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-04-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:37.122475+00:00"
+    },
+    {
+      "code": "Q530134",
+      "isin": "KRG530001343",
+      "name": "삼성 블룸버그 인버스2X WTI원유선물 ETN B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-04-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:38.205077+00:00"
+    },
+    {
+      "code": "Q530135",
+      "isin": "KRG530001350",
+      "name": "삼성 인버스 China A50 선물 ETN(H) B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-05-09",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:39.283905+00:00"
+    },
+    {
+      "code": "Q530136",
+      "isin": "KRG530001368",
+      "name": "삼성 인버스 2X 천연가스 선물 ETN D",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-05-09",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:16:40.358621+00:00"
     }
   ]
 }
