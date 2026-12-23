@@ -115,6 +115,16 @@ class GitPublisherTests(unittest.TestCase):
                                                'screening-checkpoint.json', restored))
         self.assertEqual(json.loads(restored.read_text())['processed_symbols'], 2)
 
+    def test_incomplete_checkpoint_publishes_partial_signals(self):
+        files = self.write_partial(self.checkpoint(codes=('000001', '000002')))
+        self.assertEqual(self.publisher.publish(
+            'dividend-partial-signals', 'partial', files), 'published')
+        checkpoint = self.remote_json(
+            'dividend-partial-signals', 'screening-checkpoint.json')
+        partial = self.remote_json('dividend-partial-signals', 'partial-signals.json')
+        self.assertEqual(checkpoint['completion_status'], 'INCOMPLETE')
+        self.assertEqual(partial['processed_total'], 2)
+
     def test_unchanged_content_does_not_create_an_extra_commit(self):
         files = self.write_partial(self.checkpoint())
         self.publisher.publish('dividend-partial-signals', 'partial', files)
@@ -252,6 +262,56 @@ class GitPublisherTests(unittest.TestCase):
             ['git', '--git-dir', str(self.remote), 'show', f'{branch}:partial-signals.json'],
             text=True, capture_output=True, check=False)
         self.assertNotEqual(partial.returncode, 0)
+
+    def test_completed_checkpoint_without_partial_file_preserves_registry(self):
+        complete = self.checkpoint(codes=('000001', '000002', '000003'))
+        complete.update({'completion_status': 'COMPLETE', 'processed_symbols': 3,
+                         'remaining_symbols': 0})
+        checkpoint_source = self.source / 'complete-checkpoint.json'
+        checkpoint_source.write_text(json.dumps(complete))
+
+        risk_items = {
+            f'{100000 + index:06d}': {
+                'fingerprint': f'risk-{index}',
+                'reason': 'suspended_liquidation_or_managed',
+                'kind': 'risk',
+                'updated_as_of': '2026-12-14',
+            }
+            for index in range(46)
+        }
+        registry = {'version': 1, 'items': risk_items}
+        registry_source = self.source / 'exclusion-registry.json'
+        registry_source.write_text(json.dumps(registry))
+        registry_branch = 'dividend-screen-state'
+        self.assertEqual(self.publisher.publish(
+            registry_branch, 'registry',
+            {'exclusion-registry.json': registry_source}), 'published')
+        registry_sha = self.remote_sha(registry_branch)
+
+        branch = 'dividend-partial-signals'
+        self.assertEqual(self.publisher.publish(
+            branch, 'complete-checkpoint',
+            {'screening-checkpoint.json': checkpoint_source}), 'published')
+        checkpoint_sha = self.remote_sha(branch)
+        partial_inputs = self.write_partial(
+            complete, self.source / 'complete-publication-input')
+        self.assertEqual(self.publisher.publish(
+            branch, 'partial', partial_inputs),
+            'unchanged or newer remote checkpoint preserved')
+        saved = self.remote_json(branch, 'screening-checkpoint.json')
+        self.assertEqual(saved, complete)
+        self.assertEqual(saved['completion_status'], 'COMPLETE')
+        self.assertEqual(saved['processed_symbols'], 3)
+        self.assertEqual({row['code'] for row in saved['rows']},
+                         {'000001', '000002', '000003'})
+        self.assertEqual(self.remote_sha(branch), checkpoint_sha)
+        partial = subprocess.run(
+            ['git', '--git-dir', str(self.remote), 'show', f'{branch}:partial-signals.json'],
+            text=True, capture_output=True, check=False)
+        self.assertNotEqual(partial.returncode, 0)
+        self.assertEqual(self.remote_json(
+            registry_branch, 'exclusion-registry.json'), registry)
+        self.assertEqual(self.remote_sha(registry_branch), registry_sha)
 
     def test_verified_recovery_promotion_remains_publishable(self):
         snapshot = {

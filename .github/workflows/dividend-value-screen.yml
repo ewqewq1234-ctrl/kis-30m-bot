@@ -15,6 +15,10 @@ on:
         required: false
   workflow_dispatch:
     inputs:
+      publication_only:
+        description: 'Verify completed checkpoint publication without screening'
+        type: boolean
+        default: false
       promote_existing:
         description: 'Promote the latest existing verified PASS snapshot without screening'
         type: boolean
@@ -57,6 +61,7 @@ concurrency:
 
 jobs:
   screen:
+    if: inputs.publication_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     steps:
@@ -401,3 +406,182 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
               stream.write("\n".join(summary) + "\n")
           PY
+
+  publication_only:
+    if: inputs.publication_only == true
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
+      - name: Run publisher and checkpoint regressions
+        run: python ci/run_offline_tests.py test_dividend_checkpoint test_dividend_value
+      - name: Restore completed checkpoint and exclusion registry
+        id: restore_state
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dividend-publication-verification"
+          python -m dividend_value.checkpoint restore \
+            --branch dividend-partial-signals \
+            --file screening-checkpoint.json \
+            --destination "$RUNNER_TEMP/dividend-publication-verification/screening-checkpoint.json"
+          python -m dividend_value.checkpoint restore \
+            --branch dividend-screen-state \
+            --file exclusion-registry.json \
+            --destination "$RUNNER_TEMP/dividend-publication-verification/exclusion-registry.json"
+          test -s "$RUNNER_TEMP/dividend-publication-verification/screening-checkpoint.json"
+          test -s "$RUNNER_TEMP/dividend-publication-verification/exclusion-registry.json"
+      - name: Validate preserved production records
+        id: validate_production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          checkpoint="$RUNNER_TEMP/dividend-publication-verification/screening-checkpoint.json"
+          registry="$RUNNER_TEMP/dividend-publication-verification/exclusion-registry.json"
+          checkpoint_sha_before=$(gh api "repos/${GITHUB_REPOSITORY}/contents/screening-checkpoint.json?ref=dividend-partial-signals" --jq .sha)
+          registry_sha_before=$(gh api "repos/${GITHUB_REPOSITORY}/contents/exclusion-registry.json?ref=dividend-screen-state" --jq .sha)
+          printf 'checkpoint_sha_before=%s\n' "$checkpoint_sha_before" >> "$GITHUB_OUTPUT"
+          printf 'registry_sha_before=%s\n' "$registry_sha_before" >> "$GITHUB_OUTPUT"
+          python - "$checkpoint" "$registry" <<'PY'
+          import json
+          import sys
+          from collections import Counter
+
+          checkpoint = json.load(open(sys.argv[1], encoding="utf-8"))
+          registry = json.load(open(sys.argv[2], encoding="utf-8"))
+          assert checkpoint["schema_version"] == 1
+          assert checkpoint["session_id"] == "4d528de062b1710a3ccca1b2d0a03d4179ef02e06721b65a384a558c2431b7ca"
+          assert checkpoint["universe_fingerprint"] == "dc64fcce1b81844a000ba7f4818aff82a041d98e4d8c0a5ae907c0af48995e27"
+          assert checkpoint["completion_status"] == "COMPLETE"
+          assert checkpoint["universe_total"] == checkpoint["processed_symbols"] == 4425
+          assert checkpoint["remaining_symbols"] == 0
+          rows = checkpoint["rows"]
+          codes = [row["code"] for row in rows]
+          assert len(rows) == len(set(codes)) == 4425
+          assert Counter(row["status"] for row in rows) == {
+              "PASS": 18, "EXCLUDED": 2271, "FAIL": 2105, "REVIEW": 31,
+          }
+          assert registry["version"] == 1
+          items = registry["items"]
+          assert len(items) == 2317
+          current_status = {row["code"]: row["status"] for row in rows}
+          additional = {
+              code: item for code, item in items.items()
+              if current_status.get(code) != "EXCLUDED"
+          }
+          assert len(additional) == 46
+          assert sum(code not in current_status for code in additional) == 40
+          assert sum(current_status.get(code) == "FAIL" for code in additional) == 6
+          print("checkpoint=COMPLETE processed=4425 remaining=0 duplicates=0")
+          print("registry_entries=2317 additional_risk_entries=46")
+          PY
+      - name: Verify missing partial file is safe on an isolated branch
+        env:
+          ORDERS_ENABLED: 'false'
+          ACCOUNT_NAV_PROVIDED: 'false'
+          SCREENING_INVOKED: 'false'
+          CONTINUATION_DISPATCHED: 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/dividend-publication-verification/screening-checkpoint.json" "$RUNNER_TEMP/dividend-publication-verification" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+
+          checkpoint_path = Path(sys.argv[1])
+          root = Path(sys.argv[2]) / "isolated-publisher-test"
+          root.mkdir()
+          bare = root / "remote.git"
+          workspace = root / "workspace"
+
+          def run(args, cwd=None):
+              result = subprocess.run(
+                  args, cwd=cwd, text=True, encoding="utf-8",
+                  capture_output=True, check=False)
+              if result.returncode:
+                  raise RuntimeError(
+                      f"{args!r} failed ({result.returncode}): "
+                      f"{result.stderr.strip()}")
+              return result.stdout.strip()
+
+          checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+          assert checkpoint["completion_status"] == "COMPLETE"
+          assert checkpoint["processed_symbols"] == 4425
+          assert os.environ["ORDERS_ENABLED"] == "false"
+          assert os.environ["ACCOUNT_NAV_PROVIDED"] == "false"
+          assert os.environ["SCREENING_INVOKED"] == "false"
+          assert os.environ["CONTINUATION_DISPATCHED"] == "false"
+
+          run(["git", "init", "--bare", str(bare)])
+          run(["git", "init", "-b", "main", str(workspace)])
+          run(["git", "config", "user.name", "publication-verification"], cwd=workspace)
+          run(["git", "config", "user.email",
+               "publication-verification@example.invalid"], cwd=workspace)
+          (workspace / "README").write_text(
+              "isolated publication verification\n", encoding="utf-8")
+          run(["git", "add", "--", "README"], cwd=workspace)
+          run(["git", "commit", "-m", "seed isolated verification remote"], cwd=workspace)
+          run(["git", "remote", "add", "origin", str(bare)], cwd=workspace)
+          run(["git", "push", "-u", "origin", "main"], cwd=workspace)
+          run(["git", "checkout", "-b", "verification-only"], cwd=workspace)
+          shutil.copyfile(checkpoint_path, workspace / "screening-checkpoint.json")
+          run(["git", "add", "--", "screening-checkpoint.json"], cwd=workspace)
+          run(["git", "commit", "-m", "seed completed checkpoint"], cwd=workspace)
+          run(["git", "push", "-u", "origin", "verification-only"], cwd=workspace)
+
+          before_head = run([
+              "git", "--git-dir", str(bare), "rev-parse",
+              "refs/heads/verification-only"])
+          partial_file = workspace / "partial-signals.json"
+          assert not partial_file.exists()
+
+          run([
+              sys.executable, "-m", "dividend_value.checkpoint", "publish",
+              "--workspace", str(workspace), "--branch", "verification-only",
+              "--strategy", "partial",
+              "--file", f"screening-checkpoint.json={checkpoint_path}",
+          ], cwd=Path.cwd())
+
+          after_head = run([
+              "git", "--git-dir", str(bare), "rev-parse",
+              "refs/heads/verification-only"])
+          published = json.loads(run([
+              "git", "--git-dir", str(bare), "show",
+              "refs/heads/verification-only:screening-checkpoint.json"]))
+          partial_check = subprocess.run([
+              "git", "--git-dir", str(bare), "cat-file", "-e",
+              "refs/heads/verification-only:partial-signals.json",
+          ], capture_output=True, check=False)
+          assert before_head == after_head
+          assert published == checkpoint
+          assert partial_check.returncode != 0
+          print("partial publisher accepted completed checkpoint without a partial file")
+          print("isolated checkpoint unchanged; no partial-signals.json was fabricated")
+          PY
+      - name: Confirm production records are unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          checkpoint_sha_after=$(gh api "repos/${GITHUB_REPOSITORY}/contents/screening-checkpoint.json?ref=dividend-partial-signals" --jq .sha)
+          registry_sha_after=$(gh api "repos/${GITHUB_REPOSITORY}/contents/exclusion-registry.json?ref=dividend-screen-state" --jq .sha)
+          echo "checkpoint_sha_after=$checkpoint_sha_after"
+          echo "registry_sha_after=$registry_sha_after"
+          test "$checkpoint_sha_after" = "${{ steps.validate_production.outputs.checkpoint_sha_before }}"
+          test "$registry_sha_after" = "${{ steps.validate_production.outputs.registry_sha_before }}"
