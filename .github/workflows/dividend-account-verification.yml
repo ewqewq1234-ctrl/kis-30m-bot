@@ -1,0 +1,59 @@
+name: Dividend read-only account verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kis-bot-single-account
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+      KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+      KIS_CANO: ${{ secrets.KIS_CANO }}
+      KIS_ACNT_PRDT_CD: ${{ secrets.KIS_ACNT_PRDT_CD }}
+      KIS_ENV: real
+      DRY_RUN: 'Y'
+      ENABLE_LIVE_ORDERS: 'NO'
+      DIVIDEND_LIVE_ORDERS: 'NO'
+      GITHUB_STATE_MODE: off
+      BOT_STATE_DIR: ${{ github.workspace }}/persistent_state
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bot-state
+          path: persistent_state
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify the dedicated read-only account path
+        run: python -m dividend_value.execute --account-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dividend-read-only-account-report
+          path: |
+            reports/dividend-final-review/account_snapshot.md
+            reports/dividend-final-review/allocation_calculation.csv
+            reports/dividend-final-review/final_portfolio.csv
+            reports/dividend-final-review/actual_order_plan.csv
+            reports/dividend-final-review/actual_order_results.csv
+            reports/dividend-final-review/risk_audit.md
+            reports/dividend-final-review/final_investment_report.md
+            reports/dividend-final-review/execution_summary.md
+          if-no-files-found: ignore
+          retention-days: 1
