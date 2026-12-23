@@ -400,8 +400,7 @@ class GitPublisher:
                 if (strategy == 'complete-checkpoint'
                         or (strategy == 'partial' and 'partial-signals.json' not in values)):
                     (repo / 'partial-signals.json').unlink(missing_ok=True)
-                    self._run(['git', 'add', '-A', '--', *values.keys(),
-                               'partial-signals.json'], cwd=repo)
+                    self._run(['git', 'add', '-A'], cwd=repo)
                 else:
                     self._run(['git', 'add', '--', *values.keys()], cwd=repo)
                 diff = self._run(['git', 'diff', '--cached', '--quiet'], cwd=repo, check=False)
