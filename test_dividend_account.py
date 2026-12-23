@@ -65,6 +65,22 @@ class DividendAccountTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "미지원 전략"):
             account.verify_journal_ownership(bot, {"000001": {"qty": 2}})
 
+    def test_account_snapshot_flags_inconsistent_holding_valuation(self):
+        bot = fake_bot()
+        bot.get_account_balance = lambda token, include_details: (
+            {"000001": {"qty": 2}}, 1000, 5000, {"nass_amt": "6000"}
+        )
+        bot.get_current_price = lambda token, code: 2000
+        bot.get_order_records = lambda token: []
+        bot.now_kst = lambda: SimpleNamespace(isoformat=lambda: "2026-12-24T09:10:00+09:00")
+        bot.journal_orders = lambda: [{
+            "strategy": "DIVIDEND", "code": "000001", "side": "BUY",
+            "confirmed_fill_qty": 2,
+        }]
+        result = account.verify_account(bot, "token")
+        self.assertEqual(result["status"], "INVALID")
+        self.assertIn("does not reconcile", result["verification_issues"][0])
+
     def test_open_orders_are_separated_by_side(self):
         bot = fake_bot()
         rows = [

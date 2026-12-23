@@ -109,8 +109,15 @@ def verify_account(bot, token):
         price = bot.get_current_price(token, code)
         market_values[code] = price * holding["qty"]
     open_orders = classify_orders(bot, bot.get_order_records(token))
+    verification_issues = []
+    quoted_holdings_value = sum(market_values.values())
+    if quoted_holdings_value != stock_eval:
+        verification_issues.append(
+            "KIS stock evaluation does not reconcile to the sum of current holding quotes."
+        )
     return {
-        "status": "PARTIAL_ORDERABILITY_NOT_AGGREGATED",
+        "status": "INVALID" if verification_issues else "PARTIAL_ORDERABILITY_NOT_AGGREGATED",
+        "verification_issues": verification_issues,
         "verified_at": bot.now_kst().isoformat(),
         "nav": nav,
         "available_cash": cash,

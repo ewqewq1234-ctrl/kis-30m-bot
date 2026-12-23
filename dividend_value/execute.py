@@ -69,6 +69,11 @@ def _write_verified_reports(bot, snapshot, allocation=None, planned=None, reason
         "", "## Holdings", *(holdings_rows or ["- None."]),
         "", "## Outstanding orders", *(order_rows or ["- None at verification time."]),
     ]
+    if snapshot.get("verification_issues"):
+        account_lines.extend([
+            "", "## Verification issues",
+            *[f"- {issue}" for issue in snapshot["verification_issues"]],
+        ])
     (report_dir / "account_snapshot.md").write_text("\n".join(account_lines) + "\n", encoding="utf-8")
 
     if allocation is not None:
@@ -159,7 +164,7 @@ def _write_verified_reports(bot, snapshot, allocation=None, planned=None, reason
     )
     (report_dir / "final_investment_report.md").write_text(
         "# Final investment report\n\n"
-        f"Partially verified account NAV KRW {snapshot['nav']:,.0f}; available cash KRW "
+        f"{snapshot['status']} account snapshot: NAV KRW {snapshot['nav']:,.0f}; available cash KRW "
         f"{snapshot['available_cash']:,.0f}. Strategy-owned holdings and current open orders "
         "are listed in account_snapshot.md. Aggregate orderable cash is unavailable; each "
         "submitted order is checked per symbol by KIS. Candidate analysis/ranking is in the corresponding CSVs. "
@@ -173,7 +178,7 @@ def _write_verified_reports(bot, snapshot, allocation=None, planned=None, reason
     }
     (report_dir / "execution_summary.md").write_text(
         "# Execution summary\n\n"
-        "- Account: partially verified; aggregate orderable cash not available; sensitive identifiers omitted.\n"
+        f"- Account: {snapshot['status']}; aggregate orderable cash not available; sensitive identifiers omitted.\n"
         f"- Orders planned in this invocation: {len(planned)}.\n"
         f"- Orders with broker responses: {order_count} "
         f"(accepted {status_counts['ACCEPTED']}, partial {status_counts['PARTIAL']}, "
@@ -284,14 +289,31 @@ def run(*, account_only=False):
             _write_verified_reports(
                 bot, snapshot, reason="Read-only verification; orderability remains per-order."
             )
+            if snapshot["status"] == "INVALID":
+                print("ACCOUNT_INVALID: account balance values did not reconcile")
+                return 1
+            if snapshot["status"] != "VERIFIED":
+                print(
+                    f"ACCOUNT_PARTIALLY_VERIFIED: {snapshot['status']}; "
+                    "aggregate orderable cash is unavailable."
+                )
+                return 2
             print(
-                f"ACCOUNT_PARTIALLY_VERIFIED: {snapshot['status']}; "
+                f"ACCOUNT_VERIFIED: {snapshot['status']}; "
                 "NAV/cash/holdings/orders validated; "
                 f"holdings={len(snapshot['holdings'])}; "
                 f"open_orders={len(snapshot['open_orders'])}; "
                 "orderable cash is rechecked per candidate immediately before order."
             )
             return 0
+        if snapshot["status"] != "VERIFIED":
+            reason = (
+                "Account snapshot is " + snapshot["status"] + "; "
+                + " ".join(snapshot.get("verification_issues", []))
+            )
+            _write_verified_reports(bot, snapshot, reason=reason)
+            print("LIVE_BLOCKED: account snapshot is incomplete or inconsistent")
+            return 2
         if snapshot["open_orders"]:
             _write_verified_reports(
                 bot, snapshot, reason="Outstanding BUY/SELL orders require reconciliation."
