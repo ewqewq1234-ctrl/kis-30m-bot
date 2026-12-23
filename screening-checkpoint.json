@@ -8,10 +8,10 @@
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
   "created_at": "2026-12-23T00:09:50.630709+00:00",
-  "updated_at": "2026-12-23T01:15:05.344098+00:00",
+  "updated_at": "2026-12-23T01:15:36.734237+00:00",
   "continuation_count": 4,
-  "processed_symbols": 2252,
-  "remaining_symbols": 2173,
+  "processed_symbols": 2277,
+  "remaining_symbols": 2148,
   "completed_symbols": [
     "000020",
     "000040",
@@ -2264,7 +2264,32 @@
     "Q500102",
     "Q510027",
     "Q510044",
-    "Q510045"
+    "Q510045",
+    "Q520054",
+    "Q520056",
+    "Q520057",
+    "Q520064",
+    "Q520065",
+    "Q520066",
+    "Q520072",
+    "Q520073",
+    "Q520074",
+    "Q520075",
+    "Q520076",
+    "Q520077",
+    "Q520078",
+    "Q520079",
+    "Q520080",
+    "Q520081",
+    "Q520082",
+    "Q520083",
+    "Q520084",
+    "Q520085",
+    "Q520086",
+    "Q520087",
+    "Q520088",
+    "Q520089",
+    "Q520090"
   ],
   "failed_symbols": [],
   "completion_status": "INCOMPLETE",
@@ -2276,7 +2301,7 @@
     "scope_target_total": 2553,
     "continuation_count": 4,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 2252,
+    "newly_processed_symbols": 2277,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
@@ -346086,6 +346111,956 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:15:05.342012+00:00"
+    },
+    {
+      "code": "Q520054",
+      "isin": "KRG520000545",
+      "name": "미래에셋 레버리지 코스피200 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-10-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:11.321984+00:00"
+    },
+    {
+      "code": "Q520056",
+      "isin": "KRG520000560",
+      "name": "미래에셋 레버리지 코스닥150 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-10-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:12.357698+00:00"
+    },
+    {
+      "code": "Q520057",
+      "isin": "KRG520000578",
+      "name": "미래에셋 인버스 2X 코스닥150 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-10-17",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:13.402596+00:00"
+    },
+    {
+      "code": "Q520064",
+      "isin": "KRG520000644",
+      "name": "미래에셋 2X 미국채울트라30년 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-07-05",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:14.453376+00:00"
+    },
+    {
+      "code": "Q520065",
+      "isin": "KRG520000651",
+      "name": "미래에셋 -2X 미국채울트라30년 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-07-05",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:15.509667+00:00"
+    },
+    {
+      "code": "Q520066",
+      "isin": "KRG520000669",
+      "name": "미래에셋 KRX금현물 Auto-KO-C 2810-01 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2023-10-26",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "4",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:16.560800+00:00"
+    },
+    {
+      "code": "Q520072",
+      "isin": "KRG520000727",
+      "name": "미래에셋 미국 AI TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-04-23",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:17.607553+00:00"
+    },
+    {
+      "code": "Q520073",
+      "isin": "KRG520000735",
+      "name": "미래에셋 레버리지 미국 AI TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-04-23",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:18.668224+00:00"
+    },
+    {
+      "code": "Q520074",
+      "isin": "KRG520000743",
+      "name": "미래에셋 미국 방위산업 TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-04-23",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:19.729674+00:00"
+    },
+    {
+      "code": "Q520075",
+      "isin": "KRG520000750",
+      "name": "미래에셋 레버리지 미국 방위산업 TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-04-23",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:20.791953+00:00"
+    },
+    {
+      "code": "Q520076",
+      "isin": "KRG520000768",
+      "name": "미래에셋 1.5X 천연가스 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-05-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:21.858119+00:00"
+    },
+    {
+      "code": "Q520077",
+      "isin": "KRG520000776",
+      "name": "미래에셋 -1.5X 천연가스 선물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-05-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:22.927134+00:00"
+    },
+    {
+      "code": "Q520078",
+      "isin": "KRG520000784",
+      "name": "미래에셋 미국 제약 TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-20",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:24.011257+00:00"
+    },
+    {
+      "code": "Q520079",
+      "isin": "KRG520000792",
+      "name": "미래에셋 레버리지 미국 제약 TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-20",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:25.073531+00:00"
+    },
+    {
+      "code": "Q520080",
+      "isin": "KRG520000800",
+      "name": "미래에셋 미국 테크&반도체 TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-20",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:26.127830+00:00"
+    },
+    {
+      "code": "Q520081",
+      "isin": "KRG520000818",
+      "name": "미래에셋 2X 미국 테크&반도체 TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-09-20",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:27.183899+00:00"
+    },
+    {
+      "code": "Q520082",
+      "isin": "KRG520000826",
+      "name": "미래에셋 미국 자율주행대표기업 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-11",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:28.239881+00:00"
+    },
+    {
+      "code": "Q520083",
+      "isin": "KRG520000834",
+      "name": "미래에셋 2X 미국 자율주행대표기업 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-11",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:29.301665+00:00"
+    },
+    {
+      "code": "Q520084",
+      "isin": "KRG520000842",
+      "name": "미래에셋 -2X 미국 자율주행대표기업 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-11",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:30.357429+00:00"
+    },
+    {
+      "code": "Q520085",
+      "isin": "KRG520000859",
+      "name": "미래에셋 -2X 미국 AI TOP3 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2024-12-11",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:31.413527+00:00"
+    },
+    {
+      "code": "Q520086",
+      "isin": "KRG520000867",
+      "name": "미래에셋-0.5X S&P500 VIX S/T선물 ETN(H)B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-02-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:32.473541+00:00"
+    },
+    {
+      "code": "Q520087",
+      "isin": "KRG520000875",
+      "name": "미래에셋 레버리지 KRX 금현물 ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-05-22",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:33.536777+00:00"
+    },
+    {
+      "code": "Q520088",
+      "isin": "KRG520000883",
+      "name": "미래에셋 S&P500 VIX S/T 선물 ETN(H)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-05-22",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:34.600837+00:00"
+    },
+    {
+      "code": "Q520089",
+      "isin": "KRG520000891",
+      "name": "미래에셋 CAPE 실러 US Core Sector ETN",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-07-09",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:35.670585+00:00"
+    },
+    {
+      "code": "Q520090",
+      "isin": "KRG520000909",
+      "name": "미래에셋 천연가스 선물 ETN B",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-07-09",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EN",
+      "master_flags": {
+        "etp": "3",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:15:36.732174+00:00"
     }
   ]
 }
