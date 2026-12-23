@@ -2526,7 +2526,7 @@
     "scope_target_total": 2553,
     "continuation_count": 4,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 2502,
+    "newly_processed_symbols": 500,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
