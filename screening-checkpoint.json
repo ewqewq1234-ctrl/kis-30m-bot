@@ -8,10 +8,10 @@
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
   "created_at": "2026-12-23T00:09:50.630709+00:00",
-  "updated_at": "2026-12-23T00:24:38.471421+00:00",
+  "updated_at": "2026-12-23T00:24:40.951526+00:00",
   "continuation_count": 1,
-  "processed_symbols": 27,
-  "remaining_symbols": 4398,
+  "processed_symbols": 52,
+  "remaining_symbols": 4373,
   "completed_symbols": [
     "F70100038",
     "F70100039",
@@ -39,7 +39,32 @@
     "F70600003",
     "F70600004",
     "F71201B98",
-    "F71202B98"
+    "F71202B98",
+    "F71203B98",
+    "F71204B98",
+    "F71205B98",
+    "F71206B98",
+    "F71207B98",
+    "F71208B98",
+    "F71900001",
+    "F71900002",
+    "F71900003",
+    "F71900004",
+    "F73400011",
+    "F73400012",
+    "F74201773",
+    "F74201BAA",
+    "F74202BAA",
+    "F74400001",
+    "F74400002",
+    "F74400003",
+    "F74400004",
+    "F74401777",
+    "F74401BAA",
+    "F74701776",
+    "F74701B97",
+    "F74701B9A",
+    "F74702776"
   ],
   "failed_symbols": [],
   "completion_status": "INCOMPLETE",
@@ -51,7 +76,7 @@
     "scope_target_total": 2553,
     "continuation_count": 0,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 27,
+    "newly_processed_symbols": 52,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
@@ -1085,6 +1110,956 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T00:24:38.471372+00:00"
+    },
+    {
+      "code": "F71203B98",
+      "isin": "KR571203B981",
+      "name": "키움히어로즈유럽오피스부동산2호 A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-11-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.605013+00:00"
+    },
+    {
+      "code": "F71204B98",
+      "isin": "KR571204B989",
+      "name": "키움히어로즈유럽오피스부동산2호 C-I",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-11-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.619252+00:00"
+    },
+    {
+      "code": "F71205B98",
+      "isin": "KR571205B986",
+      "name": "키움히어로즈유럽오피스부동산3호 A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-11-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.632662+00:00"
+    },
+    {
+      "code": "F71206B98",
+      "isin": "KR571206B984",
+      "name": "키움히어로즈유럽오피스부동산3호 C-I",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-11-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.645994+00:00"
+    },
+    {
+      "code": "F71207B98",
+      "isin": "KR571207B982",
+      "name": "키움히어로즈유럽오피스부동산4호 A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-11-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.659714+00:00"
+    },
+    {
+      "code": "F71208B98",
+      "isin": "KR571208B980",
+      "name": "키움히어로즈유럽오피스부동산4호 C-I",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-11-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.673332+00:00"
+    },
+    {
+      "code": "F71900001",
+      "isin": "KR5719000014",
+      "name": "KB 국민참여형 국민성장 혼합자산 C",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.687266+00:00"
+    },
+    {
+      "code": "F71900002",
+      "isin": "KR5719000022",
+      "name": "KB 국민참여형 국민성장 혼합자산 C-E",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.701111+00:00"
+    },
+    {
+      "code": "F71900003",
+      "isin": "KR5719000030",
+      "name": "KB 국민참여형 국민성장 혼합자산 C-O",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.715136+00:00"
+    },
+    {
+      "code": "F71900004",
+      "isin": "KR5719000048",
+      "name": "KB 국민참여형 국민성장 혼합자산 C-Oe",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.729231+00:00"
+    },
+    {
+      "code": "F73400011",
+      "isin": "KR5734000114",
+      "name": "코레이트하이일드공모주만기형4호 A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-05-14",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.743394+00:00"
+    },
+    {
+      "code": "F73400012",
+      "isin": "KR5734000122",
+      "name": "코레이트하이일드공모주만기형4호 Ae",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-05-14",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.757604+00:00"
+    },
+    {
+      "code": "F74201773",
+      "isin": "KR5742017738",
+      "name": "하나대체나사부동산1호",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2017-06-27",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.771881+00:00"
+    },
+    {
+      "code": "F74201BAA",
+      "isin": "KR574201BAA6",
+      "name": "하나대체미국부동산1호 A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-01-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.786025+00:00"
+    },
+    {
+      "code": "F74202BAA",
+      "isin": "KR574202BAA4",
+      "name": "하나대체미국부동산1호 C-I",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-01-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.800731+00:00"
+    },
+    {
+      "code": "F74400001",
+      "isin": "KR5744000013",
+      "name": "미래에셋국민참여형국민성장C",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.815258+00:00"
+    },
+    {
+      "code": "F74400002",
+      "isin": "KR5744000021",
+      "name": "미래에셋국민참여형국민성장C-e",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.829847+00:00"
+    },
+    {
+      "code": "F74400003",
+      "isin": "KR5744000039",
+      "name": "미래에셋국민참여형국민성장C1",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.844439+00:00"
+    },
+    {
+      "code": "F74400004",
+      "isin": "KR5744000047",
+      "name": "미래에셋국민참여형국민성장C1-e",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-09-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.859337+00:00"
+    },
+    {
+      "code": "F74401777",
+      "isin": "KR5744017777",
+      "name": "맵스미국11호",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2017-09-01",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.874207+00:00"
+    },
+    {
+      "code": "F74401BAA",
+      "isin": "KR574401BAA2",
+      "name": "맵스미국16호 종류A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-12-22",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.889914+00:00"
+    },
+    {
+      "code": "F74701776",
+      "isin": "KR5747017766",
+      "name": "이지스코어부동산126호 A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2017-09-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.905636+00:00"
+    },
+    {
+      "code": "F74701B97",
+      "isin": "KR574701B973",
+      "name": "이지스글로벌281호 Class A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2019-10-10",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.920850+00:00"
+    },
+    {
+      "code": "F74701B9A",
+      "isin": "KR574701B9A8",
+      "name": "이지스299호A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": true,
+      "listing_date": "2020-01-09",
+      "listing_date_verified": true,
+      "exclusion": "suspended_liquidation_or_managed",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "Y",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "suspended_liquidation_or_managed"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.936100+00:00"
+    },
+    {
+      "code": "F74702776",
+      "isin": "KR5747027765",
+      "name": "이지스코어부동산126호 C-i",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2017-09-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T00:24:40.951471+00:00"
     }
   ]
 }
