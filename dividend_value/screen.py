@@ -15,7 +15,7 @@ from pathlib import Path
 import time
 from zoneinfo import ZoneInfo
 
-from .checkpoint import (make_checkpoint,
+from .checkpoint import (GitPublisher, make_checkpoint,
                          merge_checkpoints, validate_checkpoint)
 from .data import (PublicData, DataError, atomic_json, normalize_dividend,
                    normalize_financial, disclosed, PRICE)
@@ -23,6 +23,7 @@ from .rules import DEFAULT_CONFIG, evaluate, number
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_FAILURE_RETRIES = 3
+CHECKPOINT_PUBLISH_INTERVAL = 25
 
 
 def months_ago(day, months):
@@ -259,6 +260,71 @@ def export(output, rows, meta):
     (output / 'summary.html').write_text(body, encoding='utf-8')
 
 
+def persist_checkpoint_progress(meta, rows, checkpoint_path, registry_path, registry,
+                                output_dir, publish_dir, *, publisher=None,
+                                publish_remote=False):
+    output_dir = Path(output_dir)
+    publish_dir = Path(publish_dir)
+    counts = Counter(row.get('status') for row in rows)
+    completed = sorted({row['code'] for row in rows
+                        if row.get('code') and not row.get('query_failed')})
+    failed = sorted({row['code'] for row in rows if row.get('code') and row.get('query_failed')})
+    unprocessed = max(0, meta.get('universe_total', 0) - len(completed))
+    query_failed = sum(row.get('query_failed', False) for row in rows)
+    progress_meta = dict(meta)
+    progress_meta.update({
+        'counts': {status: counts[status] for status in ('PASS', 'FAIL', 'REVIEW', 'EXCLUDED')},
+        'processed_symbols': len(completed),
+        'failed_symbols': failed,
+        'completed_symbols': completed,
+        'unprocessed': unprocessed,
+        'query_failed': query_failed,
+        'partial': bool(meta.get('blocker') or unprocessed or query_failed
+                        or not meta.get('universe_verified')),
+        'validation_incomplete': bool(counts['REVIEW']),
+        'newly_processed_symbols': max(
+            0, len(completed) - meta.get('previously_processed_symbols', 0)),
+        'checkpoint_updated_at': datetime.now(ZoneInfo('UTC')).isoformat(),
+    })
+    checkpoint = make_checkpoint(
+        progress_meta, rows,
+        created_at=meta.get('session_created_at'))
+    atomic_json(checkpoint_path, checkpoint)
+    atomic_json(registry_path, registry)
+    atomic_json(output_dir / 'run_metadata.json', progress_meta)
+    atomic_json(output_dir / 'screening-checkpoint.json', checkpoint)
+
+    partial_snapshot = {
+        'partial': True,
+        'publication_status': 'PARTIAL_CHECKPOINT',
+        'screening_session_id': meta['screening_session_id'],
+        'as_of': meta['as_of'],
+        'universe_verified': meta['universe_verified'],
+        'universe_total': meta['universe_total'],
+        'processed_total': len(rows),
+        'unprocessed': unprocessed,
+        'query_failed': query_failed,
+        'counts': progress_meta['counts'],
+        'candidates': [row for row in rows if row.get('status') == 'PASS'],
+    }
+    partial_path = publish_dir / 'partial-signals.json'
+    published_checkpoint_path = publish_dir / 'screening-checkpoint.json'
+    atomic_json(partial_path, partial_snapshot)
+    atomic_json(published_checkpoint_path, checkpoint)
+
+    if publish_remote and publisher is not None:
+        status = publisher.publish('dividend-partial-signals', 'partial', {
+            'partial-signals.json': partial_path,
+            'screening-checkpoint.json': published_checkpoint_path,
+        })
+        registry_status = publisher.publish('dividend-screen-state', 'registry', {
+            'exclusion-registry.json': registry_path,
+        })
+        print(f'Incremental durable checkpoint: {status}; exclusion registry: {registry_status}',
+              flush=True)
+    return progress_meta
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', default='results/dividend-value')
@@ -269,13 +335,16 @@ def main(argv=None):
     parser.add_argument('--continuation-count', type=int, default=0)
     parser.add_argument('--max-failure-retries', type=int, default=MAX_FAILURE_RETRIES)
     parser.add_argument('--max-chain-runtime-minutes', type=int, default=360)
+    parser.add_argument('--max-chain-count', type=int, default=10)
+    parser.add_argument('--max-no-progress-batches', type=int, default=2)
     parser.add_argument('--account-nav', type=float, help='total NAV; dividend strategy receives 40%%')
     parser.add_argument('--holdings', type=Path, help='optional local JSON code: existing quantity (never uploaded)')
     args = parser.parse_args(argv)
     if (args.max_symbols < 0 or args.continuation_count < 0 or args.max_failure_retries < 1
-            or args.max_chain_runtime_minutes < 1
+            or args.max_chain_runtime_minutes < 1 or args.max_chain_count < 1
+            or args.max_no_progress_batches < 1
             or args.account_nav is not None and args.account_nav <= 0):
-        parser.error('symbol limit must be >=0; retry and chain runtime limits must be positive; account NAV must be positive')
+        parser.error('symbol limit must be >=0; retry, chain, no-progress and runtime limits must be positive; account NAV must be positive')
     now = datetime.now(ZoneInfo('Asia/Seoul'))
     checkpoint_now = now
     if checkpoint_now.tzinfo is None:
@@ -302,10 +371,14 @@ def main(argv=None):
             'continuation_count': args.continuation_count,
             'max_failure_retries': args.max_failure_retries,
             'max_chain_runtime_minutes': args.max_chain_runtime_minutes,
+            'max_chain_count': args.max_chain_count,
+            'max_no_progress_batches': args.max_no_progress_batches,
+            'max_symbols': args.max_symbols,
             'chain_started_at': datetime.now(ZoneInfo('UTC')).isoformat(),
             'freshness': 'KIS completed daily bars; OpenDART annual reports limited to cutoff; automated fields only',
             'config_sha256': cfg_hash}
     checkpoint_path = None
+    checkpoint_publisher = None
     session_created_at = None
     previously_processed = 0
     previous_codes = set()
@@ -413,6 +486,8 @@ def main(argv=None):
         previous_codes = {r['code'] for r in rows if r.get('code')}
         previous_retries = {r['code']: r.get('retry_attempts', 0) for r in rows
                             if r.get('code') and r.get('query_failed')}
+        if os.getenv('GITHUB_ACTIONS', '').lower() == 'true':
+            checkpoint_publisher = GitPublisher(ROOT)
         done = {r['code'] for r in rows if r.get('code') and not r.get('query_failed')}
         rows_by_code = {r['code']: i for i, r in enumerate(rows) if r.get('code')}
         attempted = 0
@@ -461,11 +536,10 @@ def main(argv=None):
             else:
                 rows[existing_index] = row
             meta['checkpoint_updated_at'] = row['checkpoint_processed_at']
-            interim = dict(meta, session_created_at=session_created_at or meta['session_created_at'])
-            atomic_json(checkpoint_path, make_checkpoint(interim, rows,
-                created_at=session_created_at or meta['session_created_at']))
-            if len(rows) % 500 == 0:
-                atomic_json(registry_path, registry)
+            meta = persist_checkpoint_progress(
+                meta, rows, checkpoint_path, registry_path, registry,
+                args.output, 'signal-publish', publisher=checkpoint_publisher,
+                publish_remote=(attempted % CHECKPOINT_PUBLISH_INTERVAL == 0))
             print(f"processed={len(rows)}/{len(universe)} status={row['status']}", flush=True)
     except (DataError, ValueError, KeyError) as exc:
         meta['blocker'] = str(exc) if isinstance(exc, DataError) else 'invalid official data or configuration'

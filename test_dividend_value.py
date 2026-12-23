@@ -14,8 +14,11 @@ from zoneinfo import ZoneInfo
 from dividend_value.data import (PublicData, DataError, normalize_dividend,
                                  normalize_financial, parse_master, WIDTHS)
 from dividend_value.rules import evaluate, tax_quantity
-from dividend_value.screen import export, main, screen_stock, months_ago, preflight_exclusion
-from dividend_value.checkpoint import make_checkpoint
+from dividend_value.screen import (
+    export, main, screen_stock, months_ago, preflight_exclusion,
+    persist_checkpoint_progress,
+)
+from dividend_value.checkpoint import make_checkpoint, validate_checkpoint
 from dividend_value.recover_oneoff import build_once
 
 
@@ -504,6 +507,95 @@ class PublicationTests(unittest.TestCase):
                 self.complete_meta(),
                 [{'code':'000001','status':'PASS'},{'code':'000002','status':'FAIL'}],
                 datetime(2026,11,18,6,0)))
+
+
+class IncrementalCheckpointTests(unittest.TestCase):
+    def test_progress_is_atomic_and_recoverable_before_final_export(self):
+        class Publisher:
+            def __init__(self):
+                self.calls = []
+
+            def publish(self, branch, strategy, files):
+                self.calls.append((branch, strategy, files))
+                return 'published'
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            cache = root / '.screen-cache'
+            results = root / 'results'
+            publication = root / 'signal-publish'
+            checkpoint_path = cache / 'checkpoint-session.json'
+            registry_path = cache / 'exclusion-registry.json'
+            rows = [
+                {'code': '000001', 'status': 'PASS', 'query_complete': True},
+                {'code': '000002', 'status': 'FAIL', 'query_complete': True},
+                {'code': '000003', 'status': 'EXCLUDED', 'query_complete': True},
+                {'code': '000004', 'status': 'REVIEW', 'query_failed': True,
+                 'retry_attempts': 1},
+            ]
+            meta = {
+                'screening_session_id': 'session',
+                'as_of': '2026-12-22',
+                'universe_fingerprint': 'fingerprint',
+                'universe_total': 5,
+                'total_eligible_symbols': 5,
+                'screening_scope_eligible_symbols': 5,
+                'universe_verified': True,
+                'session_created_at': '2026-12-22T00:00:00+00:00',
+                'checkpoint_updated_at': '2026-12-22T01:00:00+00:00',
+                'previously_processed_symbols': 0,
+                'continuation_count': 0,
+                'consecutive_no_progress_batches': 0,
+                'max_failure_retries': 1,
+                'max_chain_runtime_minutes': 60,
+                'max_chain_count': 1,
+                'max_no_progress_batches': 2,
+                'max_symbols': 1,
+                'chain_started_at': '2026-12-22T00:00:00+00:00',
+            }
+            registry = {'version': 1, 'items': {'000003': {
+                'reason': 'known exclusion', 'updated_as_of': '2026-12-22'}}}
+            publisher = Publisher()
+            progress = persist_checkpoint_progress(
+                meta, rows, checkpoint_path, registry_path, registry,
+                results, publication, publisher=publisher, publish_remote=True)
+
+            saved = json.loads(checkpoint_path.read_text(encoding='utf-8'))
+            valid, reason = validate_checkpoint(
+                saved, session_id='session', as_of='2026-12-22',
+                universe_fingerprint='fingerprint',
+                universe_codes={f'{i:06d}' for i in range(1, 6)},
+                now=datetime(2026, 12, 23, tzinfo=timezone.utc))
+            self.assertIsNone(reason)
+            self.assertIsNotNone(valid)
+            self.assertEqual(saved['processed_symbols'], 3)
+            self.assertEqual(saved['remaining_symbols'], 2)
+            self.assertEqual(saved['failed_symbols'], ['000004'])
+            self.assertEqual(saved['metadata']['max_symbols'], 1)
+            self.assertEqual(saved['metadata']['max_chain_count'], 1)
+            self.assertEqual(saved['metadata']['max_no_progress_batches'], 2)
+            self.assertEqual({row['status'] for row in saved['rows']},
+                             {'PASS', 'FAIL', 'EXCLUDED', 'REVIEW'})
+            self.assertEqual(progress['counts']['PASS'], 1)
+            self.assertTrue(progress['partial'])
+            self.assertTrue((results / 'run_metadata.json').is_file())
+            self.assertTrue((publication / 'partial-signals.json').is_file())
+            self.assertEqual(json.loads(registry_path.read_text())['items']['000003']['reason'],
+                             'known exclusion')
+            self.assertEqual([call[:2] for call in publisher.calls], [
+                ('dividend-partial-signals', 'partial'),
+                ('dividend-screen-state', 'registry'),
+            ])
+            self.assertFalse(checkpoint_path.with_suffix('.tmp').exists())
+
+    def test_atomic_json_replaces_checkpoint_without_leaving_temp_files(self):
+        from dividend_value.data import atomic_json
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, 'checkpoint.json')
+            atomic_json(path, {'processed_symbols': 1})
+            atomic_json(path, {'processed_symbols': 2})
+            self.assertEqual(json.loads(path.read_text())['processed_symbols'], 2)
+            self.assertFalse(path.with_suffix('.tmp').exists())
 
 
 if __name__=='__main__':
