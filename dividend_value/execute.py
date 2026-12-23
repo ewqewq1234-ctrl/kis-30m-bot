@@ -190,6 +190,68 @@ def _write_verified_reports(bot, snapshot, allocation=None, planned=None, reason
     )
 
 
+def _write_unavailable_reports(error_type):
+    report_dir = Path(__file__).resolve().parents[1] / "reports" / "dividend-final-review"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    reason = f"Read-only KIS verification did not complete ({error_type}); no account data was used."
+    (report_dir / "account_snapshot.md").write_text(
+        "# Account snapshot\n\n"
+        "**Status: UNAVAILABLE.** No verified account snapshot is available.\n\n"
+        f"{reason} Account identifiers and credential values are omitted.\n",
+        encoding="utf-8",
+    )
+    _write_csv(report_dir / "allocation_calculation.csv", [{
+        "status": "NOT_CALCULATED",
+        "reason": "Account NAV and cash were not verified.",
+    }], [
+        "status", "account_nav_krw", "dividend_allocation_ratio",
+        "dividend_strategy_target_nav_krw", "dividend_holdings_and_orders_krw",
+        "configured_cash_reserve_ratio", "minimum_cash_reserve_krw",
+        "other_strategy_cash_commitments_krw", "remaining_purchase_budget_krw", "reason",
+    ])
+    _write_csv(report_dir / "final_portfolio.csv", [], [
+        "code", "classification", "score", "target_weight_of_strategy_nav",
+        "target_amount_krw", "existing_position_value_krw", "new_order_value_krw", "reason",
+    ])
+    _write_csv(report_dir / "actual_order_plan.csv", [], [
+        "code", "side", "order_type", "limit_price_krw", "quantity",
+        "planned_amount_krw", "status", "reason",
+    ])
+    _write_csv(report_dir / "actual_order_results.csv", [{
+        "code": "", "status": "NOT_SUBMITTED", "order_number": "",
+        "requested_quantity": "", "filled_quantity": "",
+        "average_fill_price_krw": "", "broker_buyable_qty": "",
+        "broker_buyable_amount_krw": "", "reason": reason,
+    }], [
+        "code", "status", "order_number", "requested_quantity", "filled_quantity",
+        "average_fill_price_krw", "broker_buyable_qty",
+        "broker_buyable_amount_krw", "reason",
+    ])
+    (report_dir / "risk_audit.md").write_text(
+        "# Risk audit\n\n"
+        "- Account status: UNAVAILABLE; no investment sizing or order submission.\n"
+        "- Screening results and ranking files were not changed.\n"
+        f"- Verification issue: {reason}\n",
+        encoding="utf-8",
+    )
+    (report_dir / "final_investment_report.md").write_text(
+        "# Final investment report\n\n"
+        "Portfolio finalization is blocked because the current KIS account snapshot is unavailable. "
+        "The existing candidate analysis and ranking were left unchanged. No order was submitted.\n\n"
+        f"{reason}\n",
+        encoding="utf-8",
+    )
+    (report_dir / "execution_summary.md").write_text(
+        "# Execution summary\n\n"
+        "- Account: UNAVAILABLE.\n"
+        "- Strategy allocation and portfolio: not calculated.\n"
+        "- Orders planned: 0. Orders submitted: 0. Orders accepted: 0. Orders filled: 0.\n"
+        "- Status: NOT_SUBMITTED; account verification failed before sizing.\n"
+        f"- Reason: {reason}\n",
+        encoding="utf-8",
+    )
+
+
 def _journal_execution_records(bot, initial_order_ids):
     result = []
     for order in bot.journal_orders():
@@ -274,6 +336,10 @@ def run(*, account_only=False):
     else:
         lock_file = None
 
+    snapshot = None
+    allocation = None
+    planned = []
+    initial_order_ids = set()
     try:
         token = bot.get_access_token()
         if not account_only:
@@ -365,7 +431,11 @@ def run(*, account_only=False):
             by_code = {row.get("code"): row for row in planned}
             by_code.update({row.get("code"): row for row in journal_records})
             _write_verified_reports(bot, snapshot, allocation, list(by_code.values()), str(exc))
-        print(f"DIVIDEND_ONLY_STOPPED: {exc}")
+        elif account_only:
+            _write_unavailable_reports(type(exc).__name__)
+            print(f"ACCOUNT_UNAVAILABLE: read-only verification failed ({type(exc).__name__})")
+        else:
+            print(f"DIVIDEND_ONLY_STOPPED: {exc}")
         return 1
     finally:
         if lock_file is not None:

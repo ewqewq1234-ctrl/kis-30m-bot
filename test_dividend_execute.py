@@ -124,6 +124,36 @@ class DividendExecutionTests(unittest.TestCase):
         bot.main.assert_not_called()
         lock_file.close.assert_called_once_with()
 
+    def test_account_only_failure_writes_unavailable_report_without_unbound_error(self):
+        bot = SimpleNamespace(
+            KIS_APP_KEY="test-key",
+            KIS_APP_SECRET="test-secret",
+            KIS_CANO="12345678",
+            KIS_ENV="real",
+            KIS_URL="https://openapi.koreainvestment.com:9443",
+            TradeSafetyError=RuntimeError,
+            get_access_token=Mock(return_value="test-token"),
+            now_kst=Mock(return_value=datetime(
+                2026, 12, 24, 0, 35, tzinfo=ZoneInfo("Asia/Seoul")
+            )),
+        )
+        account_environment = {
+            "KIS_APP_KEY": "test-key",
+            "KIS_APP_SECRET": "test-secret",
+            "KIS_CANO": "12345678",
+            "KIS_ENV": "real",
+        }
+        with (
+            patch.dict(os.environ, account_environment, clear=True),
+            patch.dict(sys.modules, {"bot_once": bot}),
+            patch.object(account, "verify_account", side_effect=RuntimeError("timeout")),
+            patch.object(execute, "_write_unavailable_reports") as write_unavailable,
+        ):
+            result = execute.run(account_only=True)
+
+        self.assertEqual(result, 1)
+        write_unavailable.assert_called_once_with("RuntimeError")
+
 
 if __name__ == "__main__":
     unittest.main()
