@@ -8,10 +8,10 @@
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
   "created_at": "2026-12-23T00:09:50.630709+00:00",
-  "updated_at": "2026-12-23T01:04:35.058725+00:00",
+  "updated_at": "2026-12-23T01:04:57.780616+00:00",
   "continuation_count": 3,
-  "processed_symbols": 1752,
-  "remaining_symbols": 2673,
+  "processed_symbols": 1777,
+  "remaining_symbols": 2648,
   "completed_symbols": [
     "000020",
     "000040",
@@ -1690,6 +1690,31 @@
     "394670",
     "395150",
     "395160",
+    "395170",
+    "395270",
+    "395280",
+    "395290",
+    "395400",
+    "395750",
+    "395760",
+    "396500",
+    "396510",
+    "396520",
+    "396690",
+    "399110",
+    "399580",
+    "400570",
+    "400580",
+    "400590",
+    "400760",
+    "400970",
+    "401170",
+    "401470",
+    "401590",
+    "402340",
+    "402460",
+    "402970",
+    "403550",
     "F70100038",
     "F70100039",
     "F70100040",
@@ -1776,7 +1801,7 @@
     "scope_target_total": 2553,
     "continuation_count": 3,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 1752,
+    "newly_processed_symbols": 1777,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
@@ -318600,6 +318625,1019 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:04:35.056918+00:00"
+    },
+    {
+      "code": "395170",
+      "isin": "KR7395170004",
+      "name": "KODEX Top10동일가중",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-07-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:40.248905+00:00"
+    },
+    {
+      "code": "395270",
+      "isin": "KR7395270002",
+      "name": "HANARO Fn K-반도체",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-07-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:40.991751+00:00"
+    },
+    {
+      "code": "395280",
+      "isin": "KR7395280001",
+      "name": "HANARO Fn K-게임",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-07-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:41.670953+00:00"
+    },
+    {
+      "code": "395290",
+      "isin": "KR7395290000",
+      "name": "HANARO Fn K-POP&미디어",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-07-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:42.359832+00:00"
+    },
+    {
+      "code": "395400",
+      "isin": "KR7395400005",
+      "name": "SK리츠",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-09-14",
+      "listing_date_verified": true,
+      "exclusion": "REIT",
+      "master_group": "RT",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "REIT"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:43.034217+00:00"
+    },
+    {
+      "code": "395750",
+      "isin": "KR7395750003",
+      "name": "PLUS ESG가치주액티브",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-07-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:43.713010+00:00"
+    },
+    {
+      "code": "395760",
+      "isin": "KR7395760002",
+      "name": "PLUS ESG성장주액티브",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-07-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:44.394933+00:00"
+    },
+    {
+      "code": "396500",
+      "isin": "KR7396500001",
+      "name": "TIGER 반도체TOP10",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-08-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:45.082146+00:00"
+    },
+    {
+      "code": "396510",
+      "isin": "KR7396510000",
+      "name": "TIGER 차이나클린에너지SOLACTIVE",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-08-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:45.785876+00:00"
+    },
+    {
+      "code": "396520",
+      "isin": "KR7396520009",
+      "name": "TIGER 차이나반도체FACTSET",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-08-10",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:46.498969+00:00"
+    },
+    {
+      "code": "396690",
+      "isin": "KR7396690000",
+      "name": "미래에셋글로벌리츠",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-12-03",
+      "listing_date_verified": true,
+      "exclusion": "REIT",
+      "master_group": "RT",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "REIT"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:47.194105+00:00"
+    },
+    {
+      "code": "399110",
+      "isin": "KR7399110006",
+      "name": "SOL 미국S&P500ESG",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-09-14",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:47.890409+00:00"
+    },
+    {
+      "code": "399580",
+      "isin": "KR7399580000",
+      "name": "RISE 글로벌클린에너지",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-10-21",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:48.593365+00:00"
+    },
+    {
+      "code": "400570",
+      "isin": "KR7400570008",
+      "name": "KODEX 유럽탄소배출권선물ICE(H)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-09-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:49.307902+00:00"
+    },
+    {
+      "code": "400580",
+      "isin": "KR7400580007",
+      "name": "SOL 유럽탄소배출권선물S&P(H)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-09-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:50.013647+00:00"
+    },
+    {
+      "code": "400590",
+      "isin": "KR7400590006",
+      "name": "SOL 글로벌탄소배출권선물ICE(합성)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-09-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:50.705011+00:00"
+    },
+    {
+      "code": "400760",
+      "isin": "KR7400760005",
+      "name": "NH올원리츠",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-11-18",
+      "listing_date_verified": true,
+      "exclusion": "REIT",
+      "master_group": "RT",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "REIT"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:51.407615+00:00"
+    },
+    {
+      "code": "400970",
+      "isin": "KR7400970000",
+      "name": "TIGER Fn메타버스",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-10-13",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:52.108416+00:00"
+    },
+    {
+      "code": "401170",
+      "isin": "KR7401170006",
+      "name": "RISE 메타버스",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-10-13",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:52.808829+00:00"
+    },
+    {
+      "code": "401470",
+      "isin": "KR7401470000",
+      "name": "KODEX 메타버스액티브",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-10-13",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:53.508867+00:00"
+    },
+    {
+      "code": "401590",
+      "isin": "KR7401590005",
+      "name": "HANARO 글로벌탄소배출권선물ICE(합성)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-09-30",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:54.213820+00:00"
+    },
+    {
+      "code": "402340",
+      "isin": "KR7402340004",
+      "name": "SK스퀘어",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-11-29",
+      "listing_date_verified": true,
+      "exclusion": "financial_company",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "financial_company"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:54.915383+00:00"
+    },
+    {
+      "code": "402460",
+      "isin": "KR7402460000",
+      "name": "HANARO Fn K-메타버스MZ",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-10-13",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:55.615594+00:00"
+    },
+    {
+      "code": "402970",
+      "isin": "KR7402970008",
+      "name": "ACE 미국배당다우존스",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-10-21",
+      "listing_date_verified": true,
+      "exclusion": "ETF/ETN",
+      "master_group": "EF",
+      "master_flags": {
+        "etp": "2",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "ETF/ETN"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:56.328752+00:00"
+    },
+    {
+      "code": "403550",
+      "isin": "KR7403550007",
+      "name": "쏘카",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-08-22",
+      "listing_date_verified": true,
+      "exclusion": null,
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip",
+        "KIS inquire-daily-itemchartprice: 2026-12-22"
+      ],
+      "as_of": "2026-12-22",
+      "corp_code": "01026157",
+      "industry": "76110",
+      "close": 9520.0,
+      "avg_turnover_20d": 143982174.0,
+      "kis_indicative_valuation": {
+        "per": "-17.09",
+        "pbr": "1.91",
+        "eps": "-560.00",
+        "bps": "5020.00",
+        "stac_month": "12"
+      },
+      "valuation": {
+        "per": -17.09,
+        "pbr": 1.91,
+        "eps": -560.0,
+        "bps": 5020.0
+      },
+      "status": "FAIL",
+      "reasons": [
+        "FAIL:per",
+        "FAIL:pbr",
+        "UNVERIFIED:annual_periods",
+        "UNVERIFIED:annual_krw_units",
+        "UNVERIFIED:positive_income",
+        "UNVERIFIED:positive_ocf",
+        "UNVERIFIED:roe",
+        "UNVERIFIED:positive_equity",
+        "UNVERIFIED:debt",
+        "UNVERIFIED:capital_not_impaired",
+        "UNVERIFIED:dividend_history_or_high_yield",
+        "UNVERIFIED:dividend_yield",
+        "UNVERIFIED:no_30pct_cut",
+        "UNVERIFIED:payout"
+      ],
+      "checks": {
+        "valid_close": true,
+        "market_status_verified": true,
+        "market_status_safe": true,
+        "annual_periods": null,
+        "annual_krw_units": null,
+        "positive_income": null,
+        "positive_ocf": null,
+        "roe": null,
+        "positive_equity": null,
+        "debt": null,
+        "capital_not_impaired": null,
+        "dividend_history_or_high_yield": null,
+        "dividend_yield": null,
+        "no_30pct_cut": null,
+        "payout": null,
+        "per": false,
+        "pbr": false,
+        "turnover": true
+      },
+      "metrics": {
+        "roe_3y_average": null,
+        "debt_ratio": null,
+        "base_dividend": null,
+        "base_yield": null,
+        "history_method": null,
+        "payout_ratio": null,
+        "per": -17.09,
+        "pbr": 1.91,
+        "buy_ceiling": null,
+        "tax_quantity": null,
+        "tax_assumption": "estimated annual lump sum",
+        "tax_limited_investment": null
+      },
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T01:04:57.778980+00:00"
     },
     {
       "code": "F70100038",
