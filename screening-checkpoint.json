@@ -8,10 +8,10 @@
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
   "created_at": "2026-12-23T00:09:50.630709+00:00",
-  "updated_at": "2026-12-23T03:15:25.837618+00:00",
+  "updated_at": "2026-12-23T03:16:48.594906+00:00",
   "continuation_count": 8,
-  "processed_symbols": 4402,
-  "remaining_symbols": 23,
+  "processed_symbols": 4425,
+  "remaining_symbols": 0,
   "completed_symbols": [
     "000020",
     "000040",
@@ -3921,8 +3921,14 @@
     "491830",
     "492220",
     "492500",
+    "493260",
+    "493280",
+    "493330",
+    "493410",
     "493420",
+    "493790",
     "493810",
+    "494120",
     "494180",
     "494210",
     "494220",
@@ -3943,8 +3949,10 @@
     "495550",
     "495750",
     "495850",
+    "495910",
     "495940",
     "496020",
+    "496070",
     "496080",
     "496090",
     "496120",
@@ -3956,8 +3964,10 @@
     "497780",
     "497880",
     "498050",
+    "498150",
     "498180",
     "498270",
+    "498390",
     "498400",
     "498410",
     "498610",
@@ -3965,15 +3975,28 @@
     "499150",
     "499660",
     "499790",
+    "900070",
+    "900100",
     "900110",
+    "900120",
     "900140",
+    "900250",
     "900260",
     "900270",
     "900290",
     "900300",
     "900310",
     "900340",
+    "950130",
+    "950140",
+    "950160",
+    "950170",
+    "950190",
+    "950200",
     "950210",
+    "950220",
+    "950250",
+    "950260",
     "F70100038",
     "F70100039",
     "F70100040",
@@ -4417,7 +4440,7 @@
     "Q760033"
   ],
   "failed_symbols": [],
-  "completion_status": "INCOMPLETE",
+  "completion_status": "COMPLETE",
   "metadata": {
     "screening_session_id": "4d528de062b1710a3ccca1b2d0a03d4179ef02e06721b65a384a558c2431b7ca",
     "as_of": "2026-12-22",
@@ -4426,7 +4449,7 @@
     "scope_target_total": 2553,
     "continuation_count": 8,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 4402,
+    "newly_processed_symbols": 423,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
@@ -840500,6 +840523,520 @@
       "checkpoint_processed_at": "2026-12-23T01:13:23.443712+00:00"
     },
     {
+      "code": "493260",
+      "isin": "KR7493260004",
+      "name": "옵토닉스",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-17",
+      "listing_date_verified": true,
+      "exclusion": "listed_less_than_7_calendar_months",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "listed_less_than_7_calendar_months"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:15:37.807915+00:00"
+    },
+    {
+      "code": "493280",
+      "isin": "KR7493280002",
+      "name": "아이엠바이오로직스",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-03-20",
+      "listing_date_verified": true,
+      "exclusion": null,
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
+        "KIS inquire-daily-itemchartprice: 2026-12-22",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260325001160"
+      ],
+      "as_of": "2026-12-22",
+      "corp_code": "01859500",
+      "industry": "701",
+      "close": 18370.0,
+      "avg_turnover_20d": 4058205393.5,
+      "kis_indicative_valuation": {
+        "per": "0.00",
+        "pbr": "0.00",
+        "eps": "0.00",
+        "bps": "0.00",
+        "stac_month": "12"
+      },
+      "valuation": {
+        "per": 0.0,
+        "pbr": 0.0,
+        "eps": 0.0,
+        "bps": 0.0
+      },
+      "expected_fiscal_year": 2025,
+      "disclosure_fingerprint": "38e79fdde9ff20ae2c750a394b4061fccb8818cc192ed4ff9d34c6f93cba819f",
+      "annual": [
+        {
+          "year": 2025,
+          "scope": "OFS",
+          "unit": "KRW",
+          "report_code": "11011",
+          "rcept_nos": [
+            "20260325001160"
+          ],
+          "equity": 73491238947.0,
+          "equity_open": -77201924519.0,
+          "equity_total": 73491238947.0,
+          "liabilities": 1808482043.0,
+          "capital": 6368824500.0,
+          "income": 876888728.0,
+          "ocf": 392514672.0
+        }
+      ],
+      "raw_dividend_reports": [
+        {
+          "year": 2021,
+          "data": []
+        },
+        {
+          "year": 2022,
+          "data": []
+        },
+        {
+          "year": 2023,
+          "data": []
+        },
+        {
+          "year": 2024,
+          "data": []
+        },
+        {
+          "year": 2025,
+          "data": [
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주당액면가액(원)",
+              "stock_knd": "-",
+              "thstrm": "500",
+              "frmtrm": "500",
+              "lwfr": "500",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "(연결)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "(별도)당기순이익(백만원)",
+              "stock_knd": "-",
+              "thstrm": "877",
+              "frmtrm": "-11,884",
+              "lwfr": "-48,537",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "(연결)주당순이익(원)",
+              "stock_knd": "-",
+              "thstrm": "128",
+              "frmtrm": "-3,348",
+              "lwfr": "-14,009",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "현금배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주식배당금총액(백만원)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "(연결)현금배당성향(%)",
+              "stock_knd": "-",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "현금배당수익률(%)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주식배당수익률(%)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주당 현금배당금(원)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "보통주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            },
+            {
+              "rcept_no": "20260325001160",
+              "corp_cls": "K",
+              "corp_code": "01859500",
+              "corp_name": "아이엠바이오로직스",
+              "se": "주당 주식배당(주)",
+              "stock_knd": "우선주",
+              "thstrm": "-",
+              "frmtrm": "-",
+              "lwfr": "-",
+              "stlm_dt": "2025-12-31"
+            }
+          ]
+        }
+      ],
+      "latest_balance": {
+        "year": 2026,
+        "scope": "OFS",
+        "unit": "KRW",
+        "report_code": "11014",
+        "rcept_nos": [
+          "20261112000594"
+        ],
+        "equity": 123110704633.0,
+        "equity_open": 73491238947.0,
+        "equity_total": 123110704633.0,
+        "liabilities": 2187622553.0,
+        "capital": 7422980500.0,
+        "latest_disclosure_verified": true
+      },
+      "status": "FAIL",
+      "reasons": [
+        "FAIL:per",
+        "FAIL:pbr",
+        "UNVERIFIED:annual_periods",
+        "UNVERIFIED:annual_krw_units",
+        "UNVERIFIED:positive_income",
+        "UNVERIFIED:positive_ocf",
+        "UNVERIFIED:roe",
+        "UNVERIFIED:dividend_history_or_high_yield",
+        "UNVERIFIED:dividend_yield",
+        "UNVERIFIED:no_30pct_cut",
+        "UNVERIFIED:payout"
+      ],
+      "checks": {
+        "valid_close": true,
+        "market_status_verified": true,
+        "market_status_safe": true,
+        "annual_periods": null,
+        "annual_krw_units": null,
+        "positive_income": null,
+        "positive_ocf": null,
+        "roe": null,
+        "positive_equity": true,
+        "debt": true,
+        "capital_not_impaired": true,
+        "dividend_history_or_high_yield": null,
+        "dividend_yield": null,
+        "no_30pct_cut": null,
+        "payout": null,
+        "per": false,
+        "pbr": false,
+        "turnover": true
+      },
+      "metrics": {
+        "roe_3y_average": null,
+        "debt_ratio": 0.01776955594171463,
+        "base_dividend": null,
+        "base_yield": null,
+        "history_method": null,
+        "payout_ratio": null,
+        "per": 0.0,
+        "pbr": 0.0,
+        "buy_ceiling": null,
+        "tax_quantity": null,
+        "tax_assumption": "estimated annual lump sum",
+        "tax_limited_investment": null
+      },
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:15:51.901456+00:00"
+    },
+    {
+      "code": "493330",
+      "isin": "KR7493330005",
+      "name": "지에프아이",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-01-14",
+      "listing_date_verified": true,
+      "exclusion": null,
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
+        "KIS inquire-daily-itemchartprice: 2026-12-22"
+      ],
+      "as_of": "2026-12-22",
+      "corp_code": "01450938",
+      "industry": "29192",
+      "close": 9680.0,
+      "avg_turnover_20d": 1419203731.0,
+      "kis_indicative_valuation": {
+        "per": "-21.35",
+        "pbr": "1.38",
+        "eps": "-445.00",
+        "bps": "6902.00",
+        "stac_month": "12"
+      },
+      "valuation": {
+        "per": -21.35,
+        "pbr": 1.38,
+        "eps": -445.0,
+        "bps": 6902.0
+      },
+      "status": "FAIL",
+      "reasons": [
+        "FAIL:per",
+        "FAIL:pbr",
+        "UNVERIFIED:annual_periods",
+        "UNVERIFIED:annual_krw_units",
+        "UNVERIFIED:positive_income",
+        "UNVERIFIED:positive_ocf",
+        "UNVERIFIED:roe",
+        "UNVERIFIED:positive_equity",
+        "UNVERIFIED:debt",
+        "UNVERIFIED:capital_not_impaired",
+        "UNVERIFIED:dividend_history_or_high_yield",
+        "UNVERIFIED:dividend_yield",
+        "UNVERIFIED:no_30pct_cut",
+        "UNVERIFIED:payout"
+      ],
+      "checks": {
+        "valid_close": true,
+        "market_status_verified": true,
+        "market_status_safe": true,
+        "annual_periods": null,
+        "annual_krw_units": null,
+        "positive_income": null,
+        "positive_ocf": null,
+        "roe": null,
+        "positive_equity": null,
+        "debt": null,
+        "capital_not_impaired": null,
+        "dividend_history_or_high_yield": null,
+        "dividend_yield": null,
+        "no_30pct_cut": null,
+        "payout": null,
+        "per": false,
+        "pbr": false,
+        "turnover": true
+      },
+      "metrics": {
+        "roe_3y_average": null,
+        "debt_ratio": null,
+        "base_dividend": null,
+        "base_yield": null,
+        "history_method": null,
+        "payout_ratio": null,
+        "per": -21.35,
+        "pbr": 1.38,
+        "buy_ceiling": null,
+        "tax_quantity": null,
+        "tax_assumption": "estimated annual lump sum",
+        "tax_limited_investment": null
+      },
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:15:55.746242+00:00"
+    },
+    {
+      "code": "493410",
+      "isin": "KR7493410005",
+      "name": "넥스아이",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-12",
+      "listing_date_verified": true,
+      "exclusion": "listed_less_than_7_calendar_months",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "listed_less_than_7_calendar_months"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:15:58.245956+00:00"
+    },
+    {
       "code": "493420",
       "isin": "KR7493420004",
       "name": "SOL 미국배당다우존스2호",
@@ -840538,6 +841075,44 @@
       "checkpoint_processed_at": "2026-12-23T01:13:24.561523+00:00"
     },
     {
+      "code": "493790",
+      "isin": "KR7493790000",
+      "name": "유안타제17호스팩",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-01-23",
+      "listing_date_verified": true,
+      "exclusion": "SPAC",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "Y",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "SPAC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:00.743805+00:00"
+    },
+    {
       "code": "493810",
       "isin": "KR7493810006",
       "name": "TIGER 미국AI빅테크10타겟데일리커버드콜",
@@ -840574,6 +841149,107 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:13:25.679823+00:00"
+    },
+    {
+      "code": "494120",
+      "isin": "KR7494120009",
+      "name": "큐리오시스",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-11-13",
+      "listing_date_verified": true,
+      "exclusion": null,
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip",
+        "KIS inquire-daily-itemchartprice: 2026-12-22"
+      ],
+      "as_of": "2026-12-22",
+      "corp_code": "01786958",
+      "industry": "273",
+      "close": 26450.0,
+      "avg_turnover_20d": 4579342206.5,
+      "kis_indicative_valuation": {
+        "per": "-41.85",
+        "pbr": "13.59",
+        "eps": "-601.00",
+        "bps": "1851.00",
+        "stac_month": "12"
+      },
+      "valuation": {
+        "per": -41.85,
+        "pbr": 13.59,
+        "eps": -601.0,
+        "bps": 1851.0
+      },
+      "status": "FAIL",
+      "reasons": [
+        "FAIL:per",
+        "FAIL:pbr",
+        "UNVERIFIED:annual_periods",
+        "UNVERIFIED:annual_krw_units",
+        "UNVERIFIED:positive_income",
+        "UNVERIFIED:positive_ocf",
+        "UNVERIFIED:roe",
+        "UNVERIFIED:positive_equity",
+        "UNVERIFIED:debt",
+        "UNVERIFIED:capital_not_impaired",
+        "UNVERIFIED:dividend_history_or_high_yield",
+        "UNVERIFIED:dividend_yield",
+        "UNVERIFIED:no_30pct_cut",
+        "UNVERIFIED:payout"
+      ],
+      "checks": {
+        "valid_close": true,
+        "market_status_verified": true,
+        "market_status_safe": true,
+        "annual_periods": null,
+        "annual_krw_units": null,
+        "positive_income": null,
+        "positive_ocf": null,
+        "roe": null,
+        "positive_equity": null,
+        "debt": null,
+        "capital_not_impaired": null,
+        "dividend_history_or_high_yield": null,
+        "dividend_yield": null,
+        "no_30pct_cut": null,
+        "payout": null,
+        "per": false,
+        "pbr": false,
+        "turnover": true
+      },
+      "metrics": {
+        "roe_3y_average": null,
+        "debt_ratio": null,
+        "base_dividend": null,
+        "base_yield": null,
+        "history_method": null,
+        "payout_ratio": null,
+        "per": -41.85,
+        "pbr": 13.59,
+        "buy_ceiling": null,
+        "tax_quantity": null,
+        "tax_assumption": "estimated annual lump sum",
+        "tax_limited_investment": null
+      },
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:04.679412+00:00"
     },
     {
       "code": "494180",
@@ -841336,6 +842012,44 @@
       "checkpoint_processed_at": "2026-12-23T01:13:52.746371+00:00"
     },
     {
+      "code": "495910",
+      "isin": "KR7495910002",
+      "name": "이에스티",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-04",
+      "listing_date_verified": true,
+      "exclusion": "listed_less_than_7_calendar_months",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "listed_less_than_7_calendar_months"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:07.207101+00:00"
+    },
+    {
       "code": "495940",
       "isin": "KR7495940009",
       "name": "RISE 미국AI테크액티브",
@@ -841410,6 +842124,44 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:13:55.005159+00:00"
+    },
+    {
+      "code": "496070",
+      "isin": "KR7496070004",
+      "name": "신한제16호스팩",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-05-29",
+      "listing_date_verified": true,
+      "exclusion": "SPAC",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "Y",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "SPAC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:09.738767+00:00"
     },
     {
       "code": "496080",
@@ -841830,6 +842582,44 @@
       "checkpoint_processed_at": "2026-12-23T01:14:12.247845+00:00"
     },
     {
+      "code": "498150",
+      "isin": "KR7498150002",
+      "name": "엠비디",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-24",
+      "listing_date_verified": true,
+      "exclusion": "listed_less_than_7_calendar_months",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "listed_less_than_7_calendar_months"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:12.293074+00:00"
+    },
+    {
       "code": "498180",
       "isin": "KR7498180009",
       "name": "파워 종합채권(AA-이상)액티브",
@@ -841904,6 +842694,44 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:14:14.457531+00:00"
+    },
+    {
+      "code": "498390",
+      "isin": "KR7498390004",
+      "name": "한화플러스제5호스팩",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-03-20",
+      "listing_date_verified": true,
+      "exclusion": "SPAC",
+      "master_group": "ST",
+      "master_flags": {
+        "etp": "",
+        "spac": "Y",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "SPAC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:14.842582+00:00"
     },
     {
       "code": "498400",
@@ -842172,6 +843000,82 @@
       "checkpoint_processed_at": "2026-12-23T01:14:21.871454+00:00"
     },
     {
+      "code": "900070",
+      "isin": "KYG3931T1076",
+      "name": "글로벌에스엠",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2009-12-23",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:FS",
+      "master_group": "FS",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "N",
+        "securities": "N",
+        "insurance": "N"
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:FS"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:45.975340+00:00"
+    },
+    {
+      "code": "900100",
+      "isin": "USU652221081",
+      "name": "파이온엑스",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": true,
+      "listing_date": "2010-04-21",
+      "listing_date_verified": true,
+      "exclusion": "suspended_liquidation_or_managed",
+      "master_group": "FS",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "Y",
+        "preferred": "0",
+        "month": "12",
+        "bank": "N",
+        "securities": "N",
+        "insurance": "N"
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "suspended_liquidation_or_managed"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:48.590764+00:00"
+    },
+    {
       "code": "900110",
       "isin": "HK0000057197",
       "name": "딥커머스",
@@ -842210,6 +843114,44 @@
       "checkpoint_processed_at": "2026-12-23T01:22:53.392274+00:00"
     },
     {
+      "code": "900120",
+      "isin": "KYG2114A1094",
+      "name": "씨엑스아이",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2010-03-31",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:FS",
+      "master_group": "FS",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "06",
+        "bank": "N",
+        "securities": "N",
+        "insurance": "N"
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:FS"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:40.741731+00:00"
+    },
+    {
       "code": "900140",
       "isin": "KYG5307W1015",
       "name": "엘브이엠씨홀딩스",
@@ -842246,6 +843188,44 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:22:52.457734+00:00"
+    },
+    {
+      "code": "900250",
+      "isin": "KYG2115T1076",
+      "name": "크리스탈신소재",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2016-01-28",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:FS",
+      "master_group": "FS",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "N",
+        "securities": "N",
+        "insurance": "N"
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:FS"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:43.357978+00:00"
     },
     {
       "code": "900260",
@@ -842476,6 +843456,234 @@
       "checkpoint_processed_at": "2026-12-23T01:22:59.051695+00:00"
     },
     {
+      "code": "950130",
+      "isin": "KR8840090003",
+      "name": "엑세스바이오",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2013-05-30",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "N",
+        "securities": "N",
+        "insurance": "N"
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:25.142733+00:00"
+    },
+    {
+      "code": "950140",
+      "isin": "KR8840110108",
+      "name": "잉글우드랩",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2016-10-14",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:27.715977+00:00"
+    },
+    {
+      "code": "950160",
+      "isin": "KR8840120008",
+      "name": "코오롱티슈진",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2017-11-06",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:30.319658+00:00"
+    },
+    {
+      "code": "950170",
+      "isin": "KR8392080006",
+      "name": "JTC",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2018-04-06",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "02",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:19.970974+00:00"
+    },
+    {
+      "code": "950190",
+      "isin": "KR8344390008",
+      "name": "고스트스튜디오",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-08-18",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:17.401250+00:00"
+    },
+    {
+      "code": "950200",
+      "isin": "KR8840150005",
+      "name": "소마젠",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-07-13",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:35.519651+00:00"
+    },
+    {
       "code": "950210",
       "isin": "KR8702070002",
       "name": "프레스티지바이오파마",
@@ -842512,6 +843720,120 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T01:14:22.929365+00:00"
+    },
+    {
+      "code": "950220",
+      "isin": "KR8840140006",
+      "name": "네오이뮨텍",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2021-03-16",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:32.912646+00:00"
+    },
+    {
+      "code": "950250",
+      "isin": "KR8826050005",
+      "name": "테라뷰",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2025-12-09",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "04",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:22.555429+00:00"
+    },
+    {
+      "code": "950260",
+      "isin": "KR8840280000",
+      "name": "인제니아테라퓨틱스(Reg.S)",
+      "market": "KOSDAQ",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-08-18",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:DR",
+      "master_group": "DR",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "12",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip"
+      ],
+      "as_of": "2026-12-22",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:DR"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T03:16:38.129687+00:00"
     },
     {
       "code": "F70100038",
