@@ -36,7 +36,8 @@ def make_checkpoint(meta, rows, *, created_at=None):
         key: meta[key] for key in (
             'screening_session_id', 'as_of', 'universe_fingerprint', 'universe_total',
             'scope_target_total', 'continuation_count', 'consecutive_no_progress_batches',
-            'newly_processed_symbols', 'max_failure_retries', 'chain_started_at',
+            'newly_processed_symbols', 'max_failure_retries', 'max_chain_count',
+            'max_no_progress_batches', 'max_symbols', 'chain_started_at',
             'max_chain_runtime_minutes',
         ) if key in meta
     }
@@ -237,7 +238,7 @@ def continuation_decision(meta, *, chain_count, max_chain_count,
             return False, 'maximum chain runtime reached; checkpoint preserved for a later run', True
     if no_progress >= max_no_progress_batches:
         return False, 'maximum consecutive no-progress batches reached', False
-    if chain_count + 1 >= max_chain_count:
+    if chain_count >= max_chain_count:
         return False, 'continuation limit reached; checkpoint preserved for a later run', True
     return True, 'continuation is safe to dispatch', False
 

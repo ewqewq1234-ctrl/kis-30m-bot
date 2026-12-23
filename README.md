@@ -107,9 +107,16 @@ The scheduled run scans the full verified universe and publishes signals only wh
 all securities are processed, official requests have no failures, and REVIEW is
 zero. An otherwise complete scan containing REVIEW results finishes without
 publishing a new signal snapshot; this is an intentional safe skip, not a
-workflow failure. Manual dispatch defaults to an 800-symbol resumable batch
-(set `max_symbols=0` for a full scan). Editing or pushing code does not start a
-screening run; scans start only by manual dispatch or the weekly schedule. The
+workflow failure. Manual dispatch defaults to a 500-symbol resumable batch
+(set `max_symbols=0` for a full scan). Screening progress is atomically saved
+after each completed symbol and published to the partial checkpoint branch every
+25 attempts; successful partial batches may continue automatically within the
+configured batch, no-progress, and runtime limits. `max_chain_count` limits
+automatic continuation batches after the initial batch (so `1` permits one
+continuation). Cancelled or interrupted
+runs preserve their latest checkpoint but do not automatically restart. Editing
+or pushing code does not start a screening run; scans start only by manual
+dispatch or the weekly schedule. The
 Telegram report may be delivered whenever a delayed workflow run starts; it
 uses the latest successful scheduled screen artifact from the previous 72
 hours and rejects scan metadata older than 14 days. Its independent ledger

@@ -28,7 +28,7 @@ on:
         default: '0'
         required: false
       max_chain_count:
-        description: 'Maximum screening batches in one execution chain'
+        description: 'Maximum automatic continuation batches after the initial batch'
         default: '10'
         required: false
       max_no_progress_batches:
@@ -124,6 +124,7 @@ jobs:
           atomic_json(local_path, merge_registries(read(local_path), read(remote_path)))
           PY
       - name: Read official market data and disclosures (no account or order API)
+        id: run_screening
         if: inputs.promote_existing != true
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
@@ -132,18 +133,39 @@ jobs:
           # Manual and scheduled scans both resume in bounded batches.
           MAX_SYMBOLS: ${{ inputs.max_symbols || '500' }}
           CONTINUATION_COUNT: ${{ inputs.chain_count || '0' }}
+          MAX_CHAIN_COUNT: ${{ inputs.max_chain_count || '10' }}
+          MAX_NO_PROGRESS_BATCHES: ${{ inputs.max_no_progress_batches || '2' }}
           MAX_FAILURE_RETRIES: ${{ inputs.max_failure_retries || '3' }}
           MAX_CHAIN_RUNTIME_MINUTES: ${{ inputs.max_chain_runtime_minutes || '360' }}
           PYTHONUNBUFFERED: '1'
         shell: bash
         run: |
-          set -uo pipefail
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import re
+
+          values = {
+              "MAX_SYMBOLS": 0,
+              "CONTINUATION_COUNT": 0,
+              "MAX_CHAIN_COUNT": 1,
+              "MAX_NO_PROGRESS_BATCHES": 1,
+              "MAX_FAILURE_RETRIES": 1,
+              "MAX_CHAIN_RUNTIME_MINUTES": 1,
+          }
+          for name, minimum in values.items():
+              value = os.environ.get(name, "")
+              if not re.fullmatch(r"[0-9]+", value) or int(value) < minimum:
+                  raise SystemExit(f"{name} must be an integer >= {minimum}")
+          PY
           attempt=1
           while [ "$attempt" -le 3 ]; do
             if python -m dividend_value.screen --max-symbols "$MAX_SYMBOLS" \
                 --continuation-count "$CONTINUATION_COUNT" \
                 --max-failure-retries "$MAX_FAILURE_RETRIES" \
-                --max-chain-runtime-minutes "$MAX_CHAIN_RUNTIME_MINUTES"; then
+                --max-chain-runtime-minutes "$MAX_CHAIN_RUNTIME_MINUTES" \
+                --max-chain-count "$MAX_CHAIN_COUNT" \
+                --max-no-progress-batches "$MAX_NO_PROGRESS_BATCHES"; then
               exit 0
             fi
             echo "Screen attempt $attempt failed; retrying the persisted checkpoint"
@@ -208,17 +230,40 @@ jobs:
           echo "checkpoint_status=$status" >> "$GITHUB_OUTPUT"
       - name: Dispatch continuation batch
         id: dispatch_continuation
-        if: always() && inputs.promote_existing != true
+        if: success() && inputs.promote_existing != true
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          MAX_SYMBOLS: ${{ inputs.max_symbols || '500' }}
+          CONTINUATION_COUNT: ${{ inputs.chain_count || '0' }}
+          MAX_CHAIN_COUNT: ${{ inputs.max_chain_count || '10' }}
+          MAX_NO_PROGRESS_BATCHES: ${{ inputs.max_no_progress_batches || '2' }}
+          MAX_FAILURE_RETRIES: ${{ inputs.max_failure_retries || '3' }}
+          MAX_CHAIN_RUNTIME_MINUTES: ${{ inputs.max_chain_runtime_minutes || '360' }}
         run: |
           set -euo pipefail
-          chain=${{ inputs.chain_count || '0' }}
-          max_chain=${{ inputs.max_chain_count || '10' }}
-          max_no_progress=${{ inputs.max_no_progress_batches || '2' }}
-          max_failure_retries=${{ inputs.max_failure_retries || '3' }}
-          max_chain_runtime=${{ inputs.max_chain_runtime_minutes || '360' }}
+          python - <<'PY'
+          import os
+          import re
+
+          values = {
+              "MAX_SYMBOLS": 0,
+              "CONTINUATION_COUNT": 0,
+              "MAX_CHAIN_COUNT": 1,
+              "MAX_NO_PROGRESS_BATCHES": 1,
+              "MAX_FAILURE_RETRIES": 1,
+              "MAX_CHAIN_RUNTIME_MINUTES": 1,
+          }
+          for name, minimum in values.items():
+              value = os.environ.get(name, "")
+              if not re.fullmatch(r"[0-9]+", value) or int(value) < minimum:
+                  raise SystemExit(f"{name} must be an integer >= {minimum}")
+          PY
+          chain=$((10#$CONTINUATION_COUNT))
+          max_chain=$((10#$MAX_CHAIN_COUNT))
+          max_no_progress=$((10#$MAX_NO_PROGRESS_BATCHES))
+          max_failure_retries=$((10#$MAX_FAILURE_RETRIES))
+          max_chain_runtime=$((10#$MAX_CHAIN_RUNTIME_MINUTES))
           meta=results/dividend-value/run_metadata.json
           requested=false
           reason="screening metadata unavailable"
@@ -241,7 +286,7 @@ jobs:
               next=$((chain + 1))
               started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
               if gh workflow run dividend-value-screen.yml --ref "${GITHUB_REF_NAME}" \
-                  -f max_symbols=500 -f chain_count="$next" \
+                  -f max_symbols="$MAX_SYMBOLS" -f chain_count="$next" \
                   -f max_chain_count="$max_chain" \
                   -f max_no_progress_batches="$max_no_progress" \
                   -f max_failure_retries="$max_failure_retries" \
@@ -297,6 +342,8 @@ jobs:
       - name: Write screening job summary
         if: always()
         env:
+          JOB_STATUS: ${{ job.status }}
+          SCREENING_OUTCOME: ${{ steps.run_screening.outcome }}
           COMPLETE_PUBLISH_OUTCOME: ${{ steps.publish_complete_snapshot.outcome }}
           COMPLETE_PUBLISH_STATUS: ${{ steps.publish_complete_snapshot.outputs.snapshot_status }}
           COMPLETE_CHECKPOINT_STATUS: ${{ steps.persist_complete_checkpoint.outputs.checkpoint_status }}
@@ -313,6 +360,23 @@ jobs:
 
           path = Path("results/dividend-value/run_metadata.json")
           meta = json.loads(path.read_text()) if path.exists() else {}
+          checkpoint_path = Path("results/dividend-value/screening-checkpoint.json")
+          if os.getenv("JOB_STATUS") == "cancelled":
+              screening_status = (
+                  "cancelled; checkpoint preserved locally; automatic continuation suppressed"
+                  if checkpoint_path.exists()
+                  else "cancelled; no local checkpoint produced; automatic continuation suppressed"
+              )
+          elif meta.get("blocker"):
+              screening_status = "blocked"
+          elif meta and not meta.get("partial"):
+              screening_status = "complete"
+          elif meta and meta.get("consecutive_no_progress_batches", 0):
+              screening_status = "partial; no-progress state recorded"
+          elif meta:
+              screening_status = "successful partial screening"
+          else:
+              screening_status = "interrupted or unavailable; automatic continuation suppressed"
           rows = [
               ("Screening session ID", meta.get("screening_session_id", "unavailable")),
               ("Data reference date", meta.get("as_of", "unavailable")),
@@ -324,7 +388,8 @@ jobs:
               ("Remaining symbols", meta.get("unprocessed", "unknown")),
               ("Checkpoint source", meta.get("checkpoint_source", "unavailable")),
               ("Checkpoint publication status", os.getenv("PARTIAL_PUBLISH_STATUS") or os.getenv("COMPLETE_CHECKPOINT_STATUS") or os.getenv("PARTIAL_PUBLISH_OUTCOME") or "not-run"),
-              ("Screening status", "blocked" if meta.get("blocker") else "complete" if meta and not meta.get("partial") else "partial or unavailable"),
+              ("Screening status", screening_status),
+              ("Screening step outcome", os.getenv("SCREENING_OUTCOME") or "not-run"),
               ("Continuation requested", os.getenv("CONTINUATION_REQUESTED") or "false"),
               ("Continuation limit reached", os.getenv("CONTINUATION_LIMIT_REACHED") or "false"),
               ("Complete snapshot published", os.getenv("COMPLETE_PUBLISH_STATUS") or os.getenv("COMPLETE_PUBLISH_OUTCOME") or "not-run"),

@@ -310,11 +310,11 @@ class GitPublisherTests(unittest.TestCase):
                    'screening_session_id': 'session-a',
                    'consecutive_no_progress_batches': 0}
         self.assertEqual(continuation_decision(
-            partial, chain_count=0, max_chain_count=2,
+            partial, chain_count=0, max_chain_count=1,
             max_no_progress_batches=2, checkpoint_published=True),
             (True, 'continuation is safe to dispatch', False))
         dispatch, reason, limit = continuation_decision(
-            partial, chain_count=1, max_chain_count=2,
+            partial, chain_count=1, max_chain_count=1,
             max_no_progress_batches=2, checkpoint_published=True)
         self.assertFalse(dispatch)
         self.assertTrue(limit)
@@ -347,6 +347,17 @@ class GitPublisherTests(unittest.TestCase):
         self.assertFalse(dispatch)
         self.assertTrue(limit)
         self.assertIn('runtime reached', reason)
+
+    def test_workflow_forwards_bounded_inputs_and_never_chains_after_cancel(self):
+        workflow = Path('.github/workflows/dividend-value-screen.yml').read_text(
+            encoding='utf-8')
+        self.assertIn('if: success() && inputs.promote_existing != true', workflow)
+        self.assertIn('-f max_symbols="$MAX_SYMBOLS"', workflow)
+        self.assertNotIn('-f max_symbols=500', workflow)
+        for name in ('max_chain_count', 'max_no_progress_batches',
+                     'max_failure_retries', 'max_chain_runtime_minutes'):
+            self.assertIn(f'-f {name}="$', workflow)
+        self.assertIn('MAX_SYMBOLS: ${{ inputs.max_symbols || \'500\' }}', workflow)
 
 
 if __name__ == '__main__':
