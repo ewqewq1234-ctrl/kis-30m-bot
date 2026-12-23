@@ -8,10 +8,10 @@
   "eligible_total": 4425,
   "screening_scope_eligible_total": 2553,
   "created_at": "2026-12-23T16:05:05.094705+00:00",
-  "updated_at": "2026-12-23T16:05:11.647306+00:00",
+  "updated_at": "2026-12-23T16:05:17.491969+00:00",
   "continuation_count": 0,
-  "processed_symbols": 50,
-  "remaining_symbols": 4375,
+  "processed_symbols": 75,
+  "remaining_symbols": 4350,
   "completed_symbols": [
     "F70100038",
     "F70100039",
@@ -62,7 +62,32 @@
     "F74401777",
     "F74401BAA",
     "F74701776",
-    "F74701B97"
+    "F74701B97",
+    "F74701B9A",
+    "F74702776",
+    "F75601BA2",
+    "F75602BA2",
+    "F75701BA7",
+    "F75702BA7",
+    "F76201BC5",
+    "F77200029",
+    "F77200030",
+    "F77200031",
+    "F77200032",
+    "F77200033",
+    "F77200034",
+    "F77200035",
+    "F77200036",
+    "F77200037",
+    "F77200038",
+    "F77200039",
+    "F77200040",
+    "F77300011",
+    "F77300012",
+    "F77300013",
+    "F77300014",
+    "F77300015",
+    "F77300016"
   ],
   "failed_symbols": [],
   "completion_status": "INCOMPLETE",
@@ -74,7 +99,7 @@
     "scope_target_total": 2553,
     "continuation_count": 0,
     "consecutive_no_progress_batches": 0,
-    "newly_processed_symbols": 50,
+    "newly_processed_symbols": 75,
     "max_failure_retries": 3,
     "max_chain_count": 10,
     "max_no_progress_batches": 2,
@@ -1982,6 +2007,956 @@
       "metrics": {},
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-23T16:05:11.647264+00:00"
+    },
+    {
+      "code": "F74701B9A",
+      "isin": "KR574701B9A8",
+      "name": "이지스299호A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": true,
+      "listing_date": "2020-01-09",
+      "listing_date_verified": true,
+      "exclusion": "suspended_liquidation_or_managed",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "Y",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "suspended_liquidation_or_managed"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.227197+00:00"
+    },
+    {
+      "code": "F74702776",
+      "isin": "KR5747027765",
+      "name": "이지스코어부동산126호 C-i",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2017-09-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.237730+00:00"
+    },
+    {
+      "code": "F75601BA2",
+      "isin": "KR575601BA20",
+      "name": "유경공모부동산3호ClassA",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-05-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.247287+00:00"
+    },
+    {
+      "code": "F75602BA2",
+      "isin": "KR575602BA29",
+      "name": "유경공모부동산3호ClassC-I",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-05-12",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.256720+00:00"
+    },
+    {
+      "code": "F75701BA7",
+      "isin": "KR575701BA78",
+      "name": "현대유퍼스트부동산30호[파생형] A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-09-28",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.266289+00:00"
+    },
+    {
+      "code": "F75702BA7",
+      "isin": "KR575702BA77",
+      "name": "현대유퍼스트부동산30호[파생형] C-i",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2020-09-28",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.276465+00:00"
+    },
+    {
+      "code": "F76201BC5",
+      "isin": "KR576201BC53",
+      "name": "이탈리아물류1호 종류A",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2022-08-23",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.286320+00:00"
+    },
+    {
+      "code": "F77200029",
+      "isin": "KR5772000299",
+      "name": "한국밸류 K-파워2 1호(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-04-24",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.296390+00:00"
+    },
+    {
+      "code": "F77200030",
+      "isin": "KR5772000307",
+      "name": "한국밸류 K-파워2 1호(A-e)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-04-24",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.306213+00:00"
+    },
+    {
+      "code": "F77200031",
+      "isin": "KR5772000315",
+      "name": "한국밸류 K-파워2 2호(C-F)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-04-24",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.323497+00:00"
+    },
+    {
+      "code": "F77200032",
+      "isin": "KR5772000323",
+      "name": "한국밸류 K-파워2 2호(A-e)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-04-24",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.335513+00:00"
+    },
+    {
+      "code": "F77200033",
+      "isin": "KR5772000331",
+      "name": "한국밸류 K-파워2 2호(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-04-24",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.354844+00:00"
+    },
+    {
+      "code": "F77200034",
+      "isin": "KR5772000349",
+      "name": "한국밸류 K-파워2 1호(C-F)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-04-24",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.364903+00:00"
+    },
+    {
+      "code": "F77200035",
+      "isin": "KR5772000356",
+      "name": "한국밸류 기업가치포커스3 1호(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-07-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.379237+00:00"
+    },
+    {
+      "code": "F77200036",
+      "isin": "KR5772000364",
+      "name": "한국밸류 기업가치포커스3 1호(A-e)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-07-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.389183+00:00"
+    },
+    {
+      "code": "F77200037",
+      "isin": "KR5772000372",
+      "name": "한국밸류 기업가치포커스3 1호(C-F)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-07-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.399208+00:00"
+    },
+    {
+      "code": "F77200038",
+      "isin": "KR5772000380",
+      "name": "한국밸류 기업가치포커스3 2호(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-07-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.409432+00:00"
+    },
+    {
+      "code": "F77200039",
+      "isin": "KR5772000398",
+      "name": "한국밸류 기업가치포커스3 2호(A-e)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-07-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.419595+00:00"
+    },
+    {
+      "code": "F77200040",
+      "isin": "KR5772000406",
+      "name": "한국밸류 기업가치포커스3 2호(C-F)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-07-08",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.429789+00:00"
+    },
+    {
+      "code": "F77300011",
+      "isin": "KR5773000116",
+      "name": "밸류시스템SAFE증권5호(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-26",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.439908+00:00"
+    },
+    {
+      "code": "F77300012",
+      "isin": "KR5773000124",
+      "name": "밸류시스템SAFE증권5호(Ae)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-26",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.450030+00:00"
+    },
+    {
+      "code": "F77300013",
+      "isin": "KR5773000132",
+      "name": "밸류시스템SAFE증권5호(CF)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-26",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.460412+00:00"
+    },
+    {
+      "code": "F77300014",
+      "isin": "KR5773000140",
+      "name": "밸류시스템SAFE증권6호(CF)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-26",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.471009+00:00"
+    },
+    {
+      "code": "F77300015",
+      "isin": "KR5773000157",
+      "name": "밸류시스템SAFE증권6호(A)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-26",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.481476+00:00"
+    },
+    {
+      "code": "F77300016",
+      "isin": "KR5773000165",
+      "name": "밸류시스템SAFE증권6호(Ae)",
+      "market": "KOSPI",
+      "share_class": "common",
+      "risk_verified": true,
+      "risk_flagged": false,
+      "listing_date": "2026-11-26",
+      "listing_date_verified": true,
+      "exclusion": "not_common_or_preferred_domestic_stock:BC",
+      "master_group": "BC",
+      "master_flags": {
+        "etp": "",
+        "spac": "N",
+        "halt": "N",
+        "liquidation": "N",
+        "managed": "N",
+        "preferred": "0",
+        "month": "",
+        "bank": "",
+        "securities": "",
+        "insurance": ""
+      },
+      "review_reasons": [],
+      "sources": [
+        "https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip"
+      ],
+      "as_of": "2026-12-23",
+      "status": "EXCLUDED",
+      "reasons": [
+        "not_common_or_preferred_domestic_stock:BC"
+      ],
+      "checks": {},
+      "metrics": {},
+      "query_complete": true,
+      "checkpoint_processed_at": "2026-12-23T16:05:17.491921+00:00"
     }
   ]
 }
