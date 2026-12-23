@@ -13932,6 +13932,13 @@
       "reason": "suspended_liquidation_or_managed",
       "kind": "risk",
       "updated_as_of": "2026-12-22"
+    },
+    "273940": {
+      "fingerprint": "dd090d2e9fa64c8c60317fad74740ca6591a4bec1671dd32da78968d9848ab8e",
+      "reason": "listed_less_than_7_calendar_months",
+      "kind": "temporary",
+      "recheck_after": "2027-07-22",
+      "updated_as_of": "2026-12-22"
     }
   }
 }
