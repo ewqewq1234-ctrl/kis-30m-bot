@@ -409,3 +409,47 @@ class TradingTests(unittest.TestCase):
         with patch.dict('os.environ',GITHUB_SHA='sha'):
             t.entries(self.bot,'token',{'000001':{'qty':80}},100000,100000)
         self.bot.execute_order.assert_not_called()
+
+    def test_delayed_monday_snapshot_uses_completed_scan_day_as_of(self):
+        self.bot.now_kst=lambda:datetime(2026,12,15,10,12)
+        previous=Mock(return_value=date(2026,12,11))
+        self.bot.previous_exchange_session=previous
+        self.snapshot(as_of='2026-12-14',scan_date='2026-12-14')
+        with patch.dict('os.environ',GITHUB_SHA='sha'):
+            t.entries(self.bot,'token',{},100000,100000)
+        self.bot.execute_order.assert_called_once()
+        metadata=self.bot.execute_order.call_args.kwargs['strategy_metadata']
+        self.assertEqual(metadata['signal_as_of'],'2026-12-14')
+        previous.assert_called_once_with('token',date(2026,12,14))
+
+    def test_same_day_snapshot_as_of_today_is_still_rejected(self):
+        self.bot.now_kst=lambda:datetime(2026,12,15,10,12)
+        previous=Mock(return_value=date(2026,12,14))
+        self.bot.previous_exchange_session=previous
+        self.snapshot(as_of='2026-12-15',scan_date='2026-12-15')
+        with patch.dict('os.environ',GITHUB_SHA='sha'):
+            t.entries(self.bot,'token',{},100000,100000)
+        self.bot.execute_order.assert_not_called()
+        previous.assert_called_once_with('token',date(2026,12,15))
+
+    def test_unexpected_past_and_future_as_of_dates_are_rejected(self):
+        self.bot.now_kst=lambda:datetime(2026,12,15,10,12)
+        for invalid_as_of in ('2026-12-07','2026-12-15'):
+            with self.subTest(as_of=invalid_as_of):
+                self.files={}
+                self.bot.execute_order.reset_mock()
+                previous=Mock(return_value=date(2026,12,11))
+                self.bot.previous_exchange_session=previous
+                self.snapshot(as_of=invalid_as_of,scan_date='2026-12-14')
+                with patch.dict('os.environ',GITHUB_SHA='sha'):
+                    t.entries(self.bot,'token',{},100000,100000)
+                self.bot.execute_order.assert_not_called()
+                previous.assert_called_once_with('token',date(2026,12,14))
+
+    def test_listing_age_cutoff_uses_effective_as_of_boundary(self):
+        effective_as_of='2026-12-14'
+        cutoff=t._months_ago(effective_as_of,7)
+        self.assertEqual(cutoff,date(2026,5,14))
+        self.assertFalse(date(2026,5,14)>cutoff)
+        self.assertTrue(date(2026,5,15)>cutoff)
+

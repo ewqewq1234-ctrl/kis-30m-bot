@@ -364,12 +364,14 @@ def entries(bot, token, holdings, deposit, nav):
     if regular and same_cycle and state.get('buy_batch_status') == 'COMPLETE':
         return
     prev = bot.previous_exchange_session(token, scan_day).isoformat()
+    allowed_as_of = (prev, scan_date) if scan_day < today else (prev,)
+    effective_as_of = snapshot.get('as_of')
     source_matches = (
         snapshot.get('source_sha') == state.get('buy_batch_source_sha')
         if continuation or recovery_continuation or partial_continuation
         else bool(snapshot.get('source_sha'))
     )
-    if (not snapshot or snapshot.get('as_of') != prev
+    if (not snapshot or effective_as_of not in allowed_as_of
             or (snapshot.get('partial') and not permitted_partial)
             or not snapshot.get('source_sha') or not source_matches):
         print('>> DIVIDEND: waiting for a fresh Monday/Tuesday snapshot or an approved recovery snapshot')
@@ -426,7 +428,7 @@ def entries(bot, token, holdings, deposit, nav):
                 listed = date.fromisoformat(candidate['listing_date'])
                 if (not candidate.get('query_complete')
                         or not candidate.get('listing_date_verified')
-                        or listed > _months_ago(prev, 7)
+                        or listed > _months_ago(effective_as_of, 7)
                         or candidate.get('risk_verified') is not True
                         or candidate.get('risk_flagged') is True
                         or candidate.get('query_failed')
@@ -493,7 +495,7 @@ def entries(bot, token, holdings, deposit, nav):
         if qty <= 0:
             print(f'>> DIVIDEND {code}: 주문 가능 수량 0주 (현금·업종·전략 한도 또는 배당세 제한), 화~금 재평가')
             continue
-        metadata = {'corp_code':corp,'industry':sector,'signal_as_of':prev,
+        metadata = {'corp_code':corp,'industry':sector,'signal_as_of':effective_as_of,
                     'source_sha':snapshot['source_sha'],'signal_scan_date':scan_date,
                     'snapshot_id':snapshot_identity(snapshot)}
         if permitted_partial and recovery:
