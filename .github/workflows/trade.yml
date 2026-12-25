@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   schedule:
     # Twelve staggered daily UTC slots; the Python runtime enforces market/order hours.
-    - cron: '7 0 * * *'   # KST 09:07
+    - cron: '17 0 * * *'  # KST 09:17
     - cron: '19 2 * * *'  # KST 11:19
     - cron: '43 4 * * *'  # KST 13:43
-    - cron: '11 6 * * *'  # KST 15:11
+    - cron: '53 5 * * *'  # KST 14:53
     - cron: '37 8 * * *'  # KST 17:37
     - cron: '53 10 * * *' # KST 19:53
     - cron: '23 12 * * *' # KST 21:23
