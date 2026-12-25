@@ -90,6 +90,14 @@ def entry_day(now):
     return now.weekday() == 1 or now.date() == ONE_DAY_ENTRY_DATE
 
 
+def is_regular_cycle_scan_day(scan_day, today):
+    return (
+        1 <= today.weekday() <= 4
+        and scan_day.weekday() in (0, 1)
+        and 0 <= (today - scan_day).days <= MAX_SNAPSHOT_AGE_DAYS
+    )
+
+
 def valid_snapshot(snapshot, today, max_age_days=MAX_SNAPSHOT_AGE_DAYS):
     if not isinstance(snapshot, dict):
         return False, 'No valid snapshot'
@@ -222,9 +230,7 @@ def guard_order(bot, code, qty, side, metadata):
             and scan_day == ONE_OFF_PARTIAL_DATE
         )
         cycle_day = (
-            1 <= now.weekday() <= 4
-            and scan_day.weekday() == 0
-            and 0 <= (now.date() - scan_day).days <= MAX_SNAPSHOT_AGE_DAYS
+            is_regular_cycle_scan_day(scan_day, now.date())
         ) or recovery or partial_continuation
         exact_batch = (
             state.get('buy_batch_status') == 'IN_PROGRESS'
@@ -313,11 +319,7 @@ def entries(bot, token, holdings, deposit, nav):
     recovery = is_promoted_recovery_snapshot(snapshot, today)
     regular = (
         (today == ONE_DAY_ENTRY_DATE and scan_day == today)
-        or (
-            1 <= now.weekday() <= 4
-            and scan_day.weekday() == 0
-            and 0 <= (today - scan_day).days <= MAX_SNAPSHOT_AGE_DAYS
-        )
+        or is_regular_cycle_scan_day(scan_day, today)
     )
     same_snapshot = state_matches_snapshot(state, snapshot)
     continuation = (
@@ -370,7 +372,7 @@ def entries(bot, token, holdings, deposit, nav):
     if (not snapshot or snapshot.get('as_of') != prev
             or (snapshot.get('partial') and not permitted_partial)
             or not snapshot.get('source_sha') or not source_matches):
-        print('>> DIVIDEND: waiting for a fresh Monday snapshot or an approved recovery snapshot')
+        print('>> DIVIDEND: waiting for a fresh Monday/Tuesday snapshot or an approved recovery snapshot')
         return
     rows = snapshot.get('candidates', [])
     if not isinstance(rows, list):
