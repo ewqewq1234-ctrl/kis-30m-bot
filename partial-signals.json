@@ -1,0 +1,18 @@
+{
+  "partial": true,
+  "publication_status": "PARTIAL_CHECKPOINT",
+  "screening_session_id": "124613f85e1b3a4ac57be914d042c6bfabae24fddc5366f4e8eaf898e4f88569",
+  "as_of": "2026-12-24",
+  "universe_verified": true,
+  "universe_total": 4426,
+  "processed_total": 25,
+  "unprocessed": 4401,
+  "query_failed": 0,
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "REVIEW": 0,
+    "EXCLUDED": 25
+  },
+  "candidates": []
+}
