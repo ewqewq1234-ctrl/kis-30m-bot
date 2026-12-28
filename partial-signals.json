@@ -1,13 +1,22 @@
 {
-  "partial": true,
-  "publication_status": "PARTIAL_CHECKPOINT",
-  "screening_session_id": "124613f85e1b3a4ac57be914d042c6bfabae24fddc5366f4e8eaf898e4f88569",
+  "scan_date": "2026-12-28",
   "as_of": "2026-12-24",
+  "source_sha": "52673ff21bba3adf0948635564be2624d7312268",
+  "source_run_id": "52195679410",
+  "screening_session_id": "124613f85e1b3a4ac57be914d042c6bfabae24fddc5366f4e8eaf898e4f88569",
+  "universe_fingerprint": "e8b569a252c65d73ddd045f7f0e6d3dec1fcb442c83d0d3b423e337fb914d0b1",
+  "partial": true,
   "universe_verified": true,
   "universe_total": 4426,
   "processed_total": 500,
   "unprocessed": 3926,
+  "eligible_total": 4426,
+  "screening_scope_eligible_total": 2554,
+  "processed_symbols": 500,
+  "failed_symbols": [],
+  "remaining_symbols": 3926,
   "query_failed": 0,
+  "validation_incomplete": true,
   "counts": {
     "PASS": 1,
     "FAIL": 209,
@@ -1151,5 +1160,15 @@
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-28T00:37:36.221633+00:00"
     }
-  ]
+  ],
+  "review_alerts": {
+    "005880": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ]
+  },
+  "publication_status": "PARTIAL_CHECKPOINT",
+  "published_at": "2026-12-28T09:45:10.658931+09:00"
 }
