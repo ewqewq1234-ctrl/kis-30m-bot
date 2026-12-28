@@ -13326,10 +13326,10 @@
       "updated_as_of": "2026-11-17"
     },
     "498390": {
-      "fingerprint": "a0152969b967c38064828859a6e7f5c8e45480ea1c0ea5b1f753b02ad06905be",
-      "reason": "SPAC",
-      "kind": "static",
-      "updated_as_of": "2026-11-17"
+      "fingerprint": "8f7bd46fdf174def0d43e2ae5b9c0af18ba47446ec9b4144b94f2b8efae1c95d",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-24"
     },
     "950190": {
       "fingerprint": "37447d6578bd5e5d81f9dc2aa000c1fd53420013aebc32adcabcf063b2ada014",
