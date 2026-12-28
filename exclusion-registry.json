@@ -13959,6 +13959,12 @@
       "kind": "temporary",
       "recheck_after": "2027-07-24",
       "updated_as_of": "2026-12-24"
+    },
+    "054300": {
+      "fingerprint": "5bf4be223288c669b4d13b40de2e9369dd30a22342b77fae21b9b73ea520cb47",
+      "reason": "suspended_liquidation_or_managed",
+      "kind": "risk",
+      "updated_as_of": "2026-12-24"
     }
   }
 }
