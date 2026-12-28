@@ -1,13 +1,22 @@
 {
-  "partial": true,
-  "publication_status": "PARTIAL_CHECKPOINT",
-  "screening_session_id": "124613f85e1b3a4ac57be914d042c6bfabae24fddc5366f4e8eaf898e4f88569",
+  "scan_date": "2026-12-28",
   "as_of": "2026-12-24",
+  "source_sha": "52673ff21bba3adf0948635564be2624d7312268",
+  "source_run_id": "52227837202",
+  "screening_session_id": "124613f85e1b3a4ac57be914d042c6bfabae24fddc5366f4e8eaf898e4f88569",
+  "universe_fingerprint": "e8b569a252c65d73ddd045f7f0e6d3dec1fcb442c83d0d3b423e337fb914d0b1",
+  "partial": true,
   "universe_verified": true,
   "universe_total": 4426,
   "processed_total": 4000,
   "unprocessed": 426,
+  "eligible_total": 4426,
+  "screening_scope_eligible_total": 2554,
+  "processed_symbols": 4000,
+  "failed_symbols": [],
+  "remaining_symbols": 426,
   "query_failed": 0,
+  "validation_incomplete": true,
   "counts": {
     "PASS": 17,
     "FAIL": 1773,
@@ -19327,5 +19336,171 @@
       "query_complete": true,
       "checkpoint_processed_at": "2026-12-28T01:13:40.219625+00:00"
     }
-  ]
+  ],
+  "review_alerts": {
+    "0010V0": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "005880": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "016380": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut"
+    ],
+    "017390": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
+    ],
+    "033920": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:payout"
+    ],
+    "036640": [
+      "UNVERIFIED:positive_income"
+    ],
+    "038460": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "058630": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut"
+    ],
+    "061090": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "067160": [
+      "UNVERIFIED:roe"
+    ],
+    "067900": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut"
+    ],
+    "085670": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "089470": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
+    ],
+    "095660": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "099410": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "100030": [
+      "UNVERIFIED:positive_equity",
+      "UNVERIFIED:debt",
+      "UNVERIFIED:capital_not_impaired",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "114630": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "210540": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
+    ],
+    "234080": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
+    ],
+    "272550": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:payout"
+    ],
+    "317450": [
+      "UNVERIFIED:annual_periods",
+      "UNVERIFIED:annual_krw_units",
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:positive_ocf",
+      "UNVERIFIED:roe",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "122450": [
+      "UNVERIFIED:capital_not_impaired",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "131030": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "213420": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "237820": [
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ],
+    "264660": [
+      "UNVERIFIED:positive_income",
+      "UNVERIFIED:dividend_history_or_high_yield",
+      "UNVERIFIED:dividend_yield",
+      "UNVERIFIED:no_30pct_cut",
+      "UNVERIFIED:payout"
+    ]
+  },
+  "publication_status": "PARTIAL_CHECKPOINT",
+  "published_at": "2026-12-28T14:32:34.065779+09:00"
 }
