@@ -173,7 +173,7 @@
       "entry_id": "20261110-DIVIDEND-025540-BUY-DIV entry",
       "high": 62200.0,
       "armed": true,
-      "exit_intent": null
+      "exit_intent": "TRAILING_5_PERCENT"
     },
     "064960": {
       "corp_code": "00398792",
