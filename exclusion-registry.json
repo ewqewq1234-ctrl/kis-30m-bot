@@ -13952,6 +13952,13 @@
       "kind": "temporary",
       "recheck_after": "2027-07-21",
       "updated_as_of": "2026-12-22"
+    },
+    "0158J0": {
+      "fingerprint": "4ea43e2ece2b54050492f7f0cd7b00e7029d1732f85824f05f26b1adbd4f76c7",
+      "reason": "listed_less_than_7_calendar_months",
+      "kind": "temporary",
+      "recheck_after": "2027-07-24",
+      "updated_as_of": "2026-12-24"
     }
   }
 }
