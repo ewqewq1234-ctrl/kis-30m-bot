@@ -159,7 +159,6 @@ jobs:
               "MAX_SYMBOLS": 0,
               "CONTINUATION_COUNT": 0,
               "CHAIN_NO_PROGRESS": 0,
-              "CHAIN_NO_PROGRESS": 0,
               "MAX_CHAIN_COUNT": 1,
               "MAX_NO_PROGRESS_BATCHES": 1,
               "MAX_FAILURE_RETRIES": 1,
@@ -269,6 +268,7 @@ jobs:
           values = {
               "MAX_SYMBOLS": 0,
               "CONTINUATION_COUNT": 0,
+              "CHAIN_NO_PROGRESS": 0,
               "MAX_CHAIN_COUNT": 1,
               "MAX_NO_PROGRESS_BATCHES": 1,
               "MAX_FAILURE_RETRIES": 1,
@@ -419,9 +419,9 @@ jobs:
               ("Continuation limit reached", os.getenv("CONTINUATION_LIMIT_REACHED") or "false"),
               ("Complete snapshot published", os.getenv("COMPLETE_PUBLISH_STATUS") or os.getenv("COMPLETE_PUBLISH_OUTCOME") or "not-run"),
               ("Failed or temporarily unavailable symbols", len(meta.get("failed_symbols", []))),
-              ("Blocker kind", meta.get("blocker_kind", "none")),
-          ("Automatic retry reason", os.getenv("CONTINUATION_REASON") or "unavailable"),
-          ("Continuation reason", os.getenv("CONTINUATION_REASON") or "unavailable"),
+                  ("Blocker kind", meta.get("blocker_kind", "none")),
+              ("Automatic retry reason", os.getenv("CONTINUATION_REASON") or "unavailable"),
+              ("Continuation reason", os.getenv("CONTINUATION_REASON") or "unavailable"),
           ]
           summary = ["## Dividend value screening", "", "| Field | Value |", "|---|---|"]
           summary.extend(f"| {key} | {value} |" for key, value in rows)

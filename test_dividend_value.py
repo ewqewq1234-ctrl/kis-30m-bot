@@ -164,6 +164,32 @@ class DataTests(unittest.TestCase):
                 self.assertEqual(session.request.call_count, 1)
                 self.assertEqual(caught.exception.kind, 'fatal')
 
+    def test_token_post_retries_explicit_new_connection_error(self):
+        import requests
+        from urllib3.exceptions import NewConnectionError
+        with tempfile.TemporaryDirectory() as d, patch('dividend_value.data.time.sleep'):
+            session = Mock()
+            success = Mock(status_code=200, content=b'ok')
+            failure = requests.exceptions.ConnectionError(
+                NewConnectionError(None, 'connection was not established'))
+            session.request.side_effect = [failure, success]
+            api = PublicData(d, session=session, interval=0)
+            self.assertIs(api.request('POST', KIS + '/oauth2/tokenP', json={}), success)
+            self.assertEqual(session.request.call_count, 2)
+
+    def test_token_post_invalid_json_is_fatal_and_not_retried(self):
+        with tempfile.TemporaryDirectory() as d, patch('dividend_value.data.time.sleep'):
+            session = Mock()
+            response = Mock(status_code=200, content=b'not-json')
+            response.json.side_effect = ValueError('response body omitted')
+            session.request.return_value = response
+            api = PublicData(d, session=session, interval=0)
+            with self.assertRaises(DataError) as caught:
+                api._json(api.request('POST', KIS + '/oauth2/tokenP', json={}), 'KIS_TOKEN')
+            self.assertEqual(caught.exception.kind, 'fatal')
+            self.assertIn('[KIS_TOKEN InvalidJSON]', str(caught.exception))
+            self.assertEqual(session.request.call_count, 1)
+
     def test_get_kis_and_dart_retry_connect_timeout_429_and_502(self):
         import requests
         for url in (KIS + PRICE, DART + '/company.json'):
