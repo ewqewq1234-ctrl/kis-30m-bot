@@ -276,8 +276,23 @@
   "buy_batch_status": "IN_PROGRESS",
   "buy_batch_scan_date": "2026-12-28",
   "buy_batch_source_sha": "52673ff21bba3adf0948635564be2624d7312268",
-  "buy_permits": {},
-  "buy_attempts": {},
+  "buy_permits": {
+    "014440": {
+      "date": "2026-12-29",
+      "qty": 5,
+      "metadata": {
+        "corp_code": "00140779",
+        "industry": "22",
+        "signal_as_of": "2026-12-24",
+        "source_sha": "52673ff21bba3adf0948635564be2624d7312268",
+        "signal_scan_date": "2026-12-28",
+        "snapshot_id": "2026-12-28|52673ff21bba3adf0948635564be2624d7312268|52232402925|2026-12-28T15:04:48.356355+09:00"
+      }
+    }
+  },
+  "buy_attempts": {
+    "014440": "2026-12-29"
+  },
   "one_off_partial_consumed": "2026-11-10",
   "buy_batch_snapshot_id": "2026-12-28|52673ff21bba3adf0948635564be2624d7312268|52232402925|2026-12-28T15:04:48.356355+09:00",
   "buy_batch_completed_at": "2026-12-11T14:58:25.461883+09:00"
