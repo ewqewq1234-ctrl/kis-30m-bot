@@ -217,29 +217,53 @@ def continuation_decision(meta, *, chain_count, max_chain_count,
         return False, 'screening metadata is missing or invalid', False
     if not meta['partial']:
         return False, 'screening complete', False
-    if meta.get('blocker'):
+    blocker = meta.get('blocker')
+    transient = bool(blocker) and meta.get('blocker_kind') == 'transient_transport'
+    if blocker and not transient:
         return False, 'screening blocked; continuation not dispatched', False
+    try:
+        no_progress = int(meta.get('consecutive_no_progress_batches', 0))
+        chain_limit = int(max_chain_count)
+        no_progress_limit = int(max_no_progress_batches)
+        max_runtime = int(max_chain_runtime_minutes)
+    except (TypeError, ValueError):
+        return False, 'continuation limits are invalid', False
+    if no_progress >= no_progress_limit:
+        return False, 'maximum consecutive no-progress batches reached', False
+    if chain_count >= chain_limit:
+        return False, 'continuation limit reached; checkpoint preserved for a later run', True
+    chain_started = parse_timestamp(meta.get('chain_started_at'))
+    if transient and chain_started is None:
+        return False, 'chain start time is missing or invalid', False
+    current = now or datetime.now(timezone.utc)
+    if max_runtime <= 0:
+        return False, 'maximum chain runtime is invalid', False
+    if chain_started and (current - chain_started).total_seconds() >= max_runtime * 60:
+        return False, 'maximum chain runtime reached; checkpoint preserved for a later run', True
+    if transient:
+        initial_retry = (
+            meta.get('retry_transient_initial') is True
+            and meta.get('universe_verified') is False
+            and int(meta.get('api_calls', 0) or 0) > 0
+            and not meta.get('screening_session_id'))
+        verified_retry = (
+            meta.get('universe_verified') is True
+            and bool(meta.get('screening_session_id'))
+            and int(meta.get('unprocessed', 0) or 0) > 0
+            and checkpoint_published)
+        if initial_retry or verified_retry:
+            return True, 'transient transport failure; safe to retry continuation', False
+        return False, 'transient failure lacks a verified resumable state', False
     if meta.get('universe_verified') is not True or not meta.get('screening_session_id'):
         return False, 'verified screening session is unavailable', False
     try:
         remaining = int(meta['unprocessed'])
-        no_progress = int(meta.get('consecutive_no_progress_batches', 0))
     except (KeyError, TypeError, ValueError):
         return False, 'remaining or progress count is invalid', False
     if remaining <= 0:
         return False, 'no unprocessed symbols remain', False
     if not checkpoint_published:
         return False, 'durable checkpoint publication did not succeed', False
-    chain_started = parse_timestamp(meta.get('chain_started_at'))
-    max_runtime = int(max_chain_runtime_minutes)
-    if chain_started and max_runtime > 0:
-        current = now or datetime.now(timezone.utc)
-        if (current - chain_started).total_seconds() >= max_runtime * 60:
-            return False, 'maximum chain runtime reached; checkpoint preserved for a later run', True
-    if no_progress >= max_no_progress_batches:
-        return False, 'maximum consecutive no-progress batches reached', False
-    if chain_count >= max_chain_count:
-        return False, 'continuation limit reached; checkpoint preserved for a later run', True
     return True, 'continuation is safe to dispatch', False
 
 

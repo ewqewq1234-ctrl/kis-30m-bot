@@ -333,6 +333,8 @@ def main(argv=None):
     parser.add_argument('--as-of', help='latest completed exchange session only; historical scans unsupported')
     parser.add_argument('--max-symbols', type=int, default=500, help='500=batch; 0=all')
     parser.add_argument('--continuation-count', type=int, default=0)
+    parser.add_argument('--chain-started-at', default='')
+    parser.add_argument('--chain-no-progress', type=int, default=0)
     parser.add_argument('--max-failure-retries', type=int, default=MAX_FAILURE_RETRIES)
     parser.add_argument('--max-chain-runtime-minutes', type=int, default=360)
     parser.add_argument('--max-chain-count', type=int, default=10)
@@ -342,7 +344,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if (args.max_symbols < 0 or args.continuation_count < 0 or args.max_failure_retries < 1
             or args.max_chain_runtime_minutes < 1 or args.max_chain_count < 1
-            or args.max_no_progress_batches < 1
+            or args.max_no_progress_batches < 1 or args.chain_no_progress < 0
             or args.account_nav is not None and args.account_nav <= 0):
         parser.error('symbol limit must be >=0; retry, chain, no-progress and runtime limits must be positive; account NAV must be positive')
     now = datetime.now(ZoneInfo('Asia/Seoul'))
@@ -375,8 +377,17 @@ def main(argv=None):
             'max_no_progress_batches': args.max_no_progress_batches,
             'max_symbols': args.max_symbols,
             'chain_started_at': datetime.now(ZoneInfo('UTC')).isoformat(),
+            'consecutive_no_progress_batches': args.chain_no_progress,
             'freshness': 'KIS completed daily bars; OpenDART annual reports limited to cutoff; automated fields only',
             'config_sha256': cfg_hash}
+    if args.chain_started_at:
+        try:
+            chain_started = datetime.fromisoformat(args.chain_started_at.replace('Z', '+00:00'))
+            if chain_started.tzinfo is None:
+                raise ValueError
+            meta['chain_started_at'] = chain_started.astimezone(ZoneInfo('UTC')).isoformat()
+        except ValueError:
+            parser.error('--chain-started-at must be an ISO-8601 timestamp with timezone')
     checkpoint_path = None
     checkpoint_publisher = None
     session_created_at = None
@@ -543,6 +554,14 @@ def main(argv=None):
             print(f"processed={len(rows)}/{len(universe)} status={row['status']}", flush=True)
     except (DataError, ValueError, KeyError) as exc:
         meta['blocker'] = str(exc) if isinstance(exc, DataError) else 'invalid official data or configuration'
+        meta['blocker_kind'] = (
+            'transient_transport'
+            if isinstance(exc, DataError) and getattr(exc, 'kind', None) == 'transient_transport'
+            else 'fatal')
+        meta['retry_transient_initial'] = bool(
+            meta['blocker_kind'] == 'transient_transport'
+            and meta.get('universe_verified') is not True
+            and api.calls > 0 and checkpoint_path is None)
     finally:
         meta.update({'batch_attempted': locals().get('attempted', 0),
             'preflight_excluded_skipped': locals().get('preflight_skipped', 0),
