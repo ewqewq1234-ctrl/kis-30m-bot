@@ -419,7 +419,7 @@ jobs:
               ("Continuation limit reached", os.getenv("CONTINUATION_LIMIT_REACHED") or "false"),
               ("Complete snapshot published", os.getenv("COMPLETE_PUBLISH_STATUS") or os.getenv("COMPLETE_PUBLISH_OUTCOME") or "not-run"),
               ("Failed or temporarily unavailable symbols", len(meta.get("failed_symbols", []))),
-                  ("Blocker kind", meta.get("blocker_kind", "none")),
+              ("Blocker kind", meta.get("blocker_kind", "none")),
               ("Automatic retry reason", os.getenv("CONTINUATION_REASON") or "unavailable"),
               ("Continuation reason", os.getenv("CONTINUATION_REASON") or "unavailable"),
           ]

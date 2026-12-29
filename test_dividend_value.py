@@ -157,7 +157,10 @@ class DataTests(unittest.TestCase):
                  tempfile.TemporaryDirectory() as d, \
                  patch('dividend_value.data.time.sleep'):
                 session = Mock()
-                session.request.side_effect = failure
+                if isinstance(failure, Mock):
+                    session.request.return_value = failure
+                else:
+                    session.request.side_effect = failure
                 api = PublicData(d, session=session, interval=0)
                 with self.assertRaises(DataError) as caught:
                     api.request('POST', KIS + '/oauth2/tokenP', json={})
