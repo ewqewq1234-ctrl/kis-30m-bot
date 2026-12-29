@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 from zoneinfo import ZoneInfo
 
-from dividend_value.data import (PublicData, DataError, normalize_dividend,
+from dividend_value.data import (PublicData, DataError, KIS, DART, PRICE, normalize_dividend,
                                  normalize_financial, parse_master, WIDTHS)
 from dividend_value.rules import evaluate, tax_quantity
 from dividend_value.screen import (
@@ -125,6 +125,125 @@ class DataTests(unittest.TestCase):
                 with self.assertRaises(DataError):
                     api.request(method,'https://openapi.koreainvestment.com:9443'+path)
             session.request.assert_not_called()
+
+    def test_token_post_retries_connect_timeout_once_then_returns_token(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict('os.environ', {
+                'KIS_APP_KEY':'fake-key', 'KIS_APP_SECRET':'fake-secret'}), \
+             patch('dividend_value.data.time.sleep'):
+            import requests
+            session = Mock()
+            token = Mock(status_code=200, content=b'{}')
+            token.json.return_value = {'access_token': 'fake-access-token'}
+            quote = Mock(status_code=200, content=b'{}')
+            quote.json.return_value = {'rt_cd': '0'}
+            session.request.side_effect = [
+                requests.exceptions.ConnectTimeout('connect'), token, quote]
+            api = PublicData(d, session=session, interval=0)
+            self.assertEqual(api.kis(PRICE, {}), {'rt_cd': '0'})
+            self.assertEqual(session.request.call_count, 3)
+            self.assertEqual(session.request.call_args_list[0].kwargs['timeout'], (20, 60))
+            self.assertEqual(session.request.call_args_list[1].kwargs['timeout'], (20, 60))
+
+    def test_token_post_read_timeout_http_errors_and_ambiguous_connection_are_not_retried(self):
+        import requests
+        failures = [
+            requests.exceptions.ReadTimeout('read'),
+            Mock(status_code=403, content=b''),
+            Mock(status_code=500, content=b''),
+            requests.exceptions.ConnectionError('ambiguous connection failure'),
+        ]
+        for failure in failures:
+            with self.subTest(error=type(failure).__name__), \
+                 tempfile.TemporaryDirectory() as d, \
+                 patch('dividend_value.data.time.sleep'):
+                session = Mock()
+                session.request.side_effect = failure
+                api = PublicData(d, session=session, interval=0)
+                with self.assertRaises(DataError) as caught:
+                    api.request('POST', KIS + '/oauth2/tokenP', json={})
+                self.assertEqual(session.request.call_count, 1)
+                self.assertEqual(caught.exception.kind, 'fatal')
+
+    def test_get_kis_and_dart_retry_connect_timeout_429_and_502(self):
+        import requests
+        for url in (KIS + PRICE, DART + '/company.json'):
+            with self.subTest(target='KIS_GET' if url.startswith(KIS) else 'DART_GET'), \
+                 tempfile.TemporaryDirectory() as d, \
+                 patch('dividend_value.data.time.sleep'):
+                session = Mock()
+                rate_limited = Mock(status_code=429, content=b'')
+                server_error = Mock(status_code=502, content=b'')
+                success = Mock(status_code=200, content=b'ok')
+                session.request.side_effect = [
+                    requests.exceptions.ConnectTimeout('connect'),
+                    rate_limited, server_error, success]
+                api = PublicData(d, session=session, interval=0)
+                self.assertIs(api.request('GET', url), success)
+                self.assertEqual(session.request.call_count, 4)
+                self.assertEqual(session.request.call_args_list[0].kwargs['timeout'], (20, 60))
+
+    def test_safe_transport_errors_never_include_url_query_or_dart_key(self):
+        import requests
+        secret = 'DART-VERY-SECRET-KEY'
+        with tempfile.TemporaryDirectory() as d, \
+             patch.dict('os.environ', {'DART_API_KEY':secret}), \
+             patch('dividend_value.data.time.sleep'):
+            session = Mock()
+            session.request.side_effect = requests.exceptions.ConnectTimeout(
+                'https://opendart.fss.or.kr/api/company.json?crtfc_key=' + secret)
+            api = PublicData(d, session=session, interval=0)
+            with self.assertRaises(DataError) as caught:
+                api.request('GET', DART + '/company.json',
+                            params={'corp_code':'0001', 'crtfc_key':secret})
+            message = str(caught.exception)
+            self.assertIn('[DART_GET ConnectTimeout]', message)
+            self.assertNotIn(secret, message)
+            self.assertNotIn('opendart', message.lower())
+            self.assertNotIn('crtfc_key', message)
+            self.assertEqual(session.request.call_count, 4)
+            self.assertEqual(caught.exception.kind, 'transient_transport')
+
+    def test_final_kis_token_transport_error_has_only_safe_label(self):
+        import requests
+        with tempfile.TemporaryDirectory() as d, \
+             patch('dividend_value.data.time.sleep'), \
+             patch.dict('os.environ', {'KIS_APP_KEY':'APP-SECRET','KIS_APP_SECRET':'APP-PRIVATE'}):
+            session = Mock()
+            session.request.side_effect = requests.exceptions.ConnectTimeout(
+                'https://openapi.koreainvestment.com:9443/oauth2/tokenP')
+            api = PublicData(d, session=session, interval=0)
+            with self.assertRaises(DataError) as caught:
+                api.request('POST', KIS + '/oauth2/tokenP',
+                            json={'appkey':'APP-SECRET','appsecret':'APP-PRIVATE'})
+            self.assertIn('[KIS_TOKEN ConnectTimeout]', str(caught.exception))
+            self.assertNotIn('APP-SECRET', str(caught.exception))
+            self.assertNotIn('APP-PRIVATE', str(caught.exception))
+            self.assertEqual(session.request.call_count, 3)
+            self.assertEqual(caught.exception.kind, 'transient_transport')
+
+    def test_initial_transient_failure_marks_retry_without_replacing_restored_checkpoint(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict('os.environ', {
+                'KIS_APP_KEY':'fake','KIS_APP_SECRET':'fake','DART_API_KEY':'fake'}):
+            cache = Path(d, 'cache')
+            cache.mkdir()
+            remote_checkpoint = cache / 'remote-screening-checkpoint.json'
+            original = b'{"session_id":"existing-session","completion_status":"INCOMPLETE"}'
+            remote_checkpoint.write_bytes(original)
+            client = Mock()
+            client.calls, client.cache_hits, client.bytes = 1, 0, 0
+            client.daily.side_effect = DataError(
+                'official API transport failure [KIS_TOKEN ConnectTimeout]',
+                kind='transient_transport')
+            with patch('dividend_value.screen.PublicData', return_value=client):
+                self.assertEqual(main(['--output', str(Path(d,'out')),
+                                       '--cache', str(cache)]), 2)
+            meta = json.loads(Path(d, 'out', 'run_metadata.json').read_text())
+            self.assertEqual(meta['blocker_kind'], 'transient_transport')
+            self.assertTrue(meta['retry_transient_initial'])
+            self.assertFalse(meta['universe_verified'])
+            self.assertEqual(meta['api_calls'], 1)
+            self.assertEqual(remote_checkpoint.read_bytes(), original)
+            self.assertFalse(Path(d, 'out', 'screening-checkpoint.json').exists())
 
     def test_financial_cutoff_and_interim_not_annualized(self):
         row={'rcept_no':'20260901000001','account_id':'ifrs-full_ProfitLossAttributableToOwnersOfParent',

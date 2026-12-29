@@ -348,10 +348,75 @@ class GitPublisherTests(unittest.TestCase):
         self.assertTrue(limit)
         self.assertIn('runtime reached', reason)
 
+    def test_transient_blocker_dispatches_only_with_verified_checkpoint_and_limits(self):
+        base = {'partial': True, 'blocker': 'safe transport error',
+                'blocker_kind': 'transient_transport', 'universe_verified': True,
+                'screening_session_id': 'session-a', 'unprocessed': 4,
+                'consecutive_no_progress_batches': 0,
+                'chain_started_at': '2026-12-28T00:00:00+00:00'}
+        args = dict(chain_count=0, max_chain_count=3,
+                    max_no_progress_batches=2, checkpoint_published=True,
+                    max_chain_runtime_minutes=60,
+                    now=datetime(2026,12,28,0,30,tzinfo=timezone.utc))
+        self.assertEqual(continuation_decision(base, **args),
+            (True, 'transient transport failure; safe to retry continuation', False))
+        for changes in (
+            {'blocker_kind':'fatal'}, {'blocker_kind':None},
+            {'consecutive_no_progress_batches':2},
+            {'universe_verified':False}, {'screening_session_id':None},
+            {'unprocessed':0},
+        ):
+            self.assertFalse(continuation_decision(dict(base, **changes), **args)[0], changes)
+        self.assertFalse(continuation_decision(
+            base, **dict(args, checkpoint_published=False))[0])
+        self.assertFalse(continuation_decision(
+            base, **dict(args, chain_count=3))[0])
+        self.assertFalse(continuation_decision(
+            base, **dict(args, now=datetime(2026,12,28,1,0,tzinfo=timezone.utc)))[0])
+
+    def test_initial_transient_failure_can_retry_without_universe_or_checkpoint(self):
+        initial = {'partial':True, 'blocker':'safe token transport error',
+            'blocker_kind':'transient_transport','retry_transient_initial':True,
+            'universe_verified':False,'api_calls':1,'unprocessed':0,
+            'consecutive_no_progress_batches':1,
+            'chain_started_at':'2026-12-28T00:00:00+00:00'}
+        args = dict(chain_count=0,max_chain_count=3,max_no_progress_batches=2,
+            checkpoint_published=False,max_chain_runtime_minutes=60,
+            now=datetime(2026,12,28,0,30,tzinfo=timezone.utc))
+        self.assertEqual(continuation_decision(initial, **args),
+            (True,'transient transport failure; safe to retry continuation',False))
+        for changes in (
+            {'retry_transient_initial':False}, {'api_calls':0},
+            {'blocker_kind':'fatal'}, {'consecutive_no_progress_batches':2},
+        ):
+            self.assertFalse(continuation_decision(dict(initial,**changes),**args)[0])
+        self.assertFalse(continuation_decision(
+            initial, **dict(args, chain_count=3))[0])
+        self.assertFalse(continuation_decision(
+            initial, **dict(args, now=datetime(2026,12,28,1,0,tzinfo=timezone.utc)))[0])
+
+    def test_fatal_or_unclassified_blockers_never_dispatch(self):
+        base={'partial':True,'blocker':'failure','universe_verified':True,
+              'screening_session_id':'session','unprocessed':2,
+              'consecutive_no_progress_batches':0,
+              'chain_started_at':'2026-12-28T00:00:00+00:00'}
+        args=dict(chain_count=0,max_chain_count=3,max_no_progress_batches=2,
+            checkpoint_published=True,max_chain_runtime_minutes=60,
+            now=datetime(2026,12,28,0,10,tzinfo=timezone.utc))
+        for kind in ('fatal',None,''):
+            self.assertFalse(continuation_decision(
+                dict(base,blocker_kind=kind),**args)[0])
+
     def test_workflow_forwards_bounded_inputs_and_never_chains_after_cancel(self):
         workflow = Path('.github/workflows/dividend-value-screen.yml').read_text(
             encoding='utf-8')
-        self.assertIn('if: success() && inputs.promote_existing != true', workflow)
+        self.assertIn("if: always() && !cancelled() && inputs.promote_existing != true", workflow)
+        self.assertIn('sleep $((attempt * 120))', workflow)
+        self.assertIn('sleep 180', workflow)
+        self.assertIn('blocker_kind', workflow)
+        self.assertIn('--chain-started-at', workflow)
+        self.assertIn('--chain-no-progress', workflow)
+        self.assertIn("steps.persist_exclusion_registry.outcome != 'failure'", workflow)
         self.assertIn('-f max_symbols="$MAX_SYMBOLS"', workflow)
         self.assertNotIn('-f max_symbols=500', workflow)
         for name in ('max_chain_count', 'max_no_progress_batches',

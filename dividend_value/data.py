@@ -25,7 +25,40 @@ ALLOWED_GET = {KIS + PRICE, KIS + DAILY} | {
 
 
 class DataError(RuntimeError):
-    pass
+    def __init__(self, message, *, kind='fatal'):
+        super().__init__(message)
+        self.kind = kind
+
+
+def _safe_target_label(method, url):
+    if method == 'POST' and url == KIS + '/oauth2/tokenP':
+        return 'KIS_TOKEN'
+    if url.startswith(KIS + '/'):
+        return 'KIS_GET'
+    if url.startswith(DART + '/'):
+        return 'DART_GET'
+    if url.startswith(MASTER):
+        return 'MASTER_GET'
+    return 'API'
+
+
+def _new_connection_failure(exc):
+    """Recognize only urllib3's explicit pre-connect failure for token POSTs."""
+    pending = [exc, getattr(exc, '__cause__', None),
+               getattr(exc, '__context__', None), getattr(exc, 'reason', None),
+               *getattr(exc, 'args', ())]
+    seen = set()
+    while pending:
+        item = pending.pop()
+        if item is None or id(item) in seen:
+            continue
+        seen.add(id(item))
+        if type(item).__name__ == 'NewConnectionError':
+            return True
+        pending.extend([getattr(item, '__cause__', None),
+                        getattr(item, '__context__', None),
+                        getattr(item, 'reason', None), *getattr(item, 'args', ())])
+    return False
 
 
 def atomic_json(path, value):
@@ -55,44 +88,71 @@ class PublicData:
         if not ((method == 'GET' and url in ALLOWED_GET)
                 or (method == 'POST' and url == KIS + '/oauth2/tokenP')):
             raise DataError('read-only allowlist blocked request')
-        # Authentication may be issued once, never automatically replayed.
-        attempts = 1 if method == 'POST' else 3
+        label = _safe_target_label(method, url)
+        is_token = method == 'POST'
+        attempts = 3 if is_token else 4
+        backoffs = (5, 15) if is_token else (2, 5, 10)
         for attempt in range(attempts):
             time.sleep(max(0, self.interval - (time.monotonic() - self.last_request)))
             self.last_request = time.monotonic()
             self.calls += 1
             try:
-                response = self.session.request(method, url, timeout=(10, 40), **kwargs)
+                response = self.session.request(method, url, timeout=(20, 60), **kwargs)
                 self.bytes += len(response.content)
-                if response.status_code == 429 or response.status_code >= 500:
-                    if attempt + 1 < attempts:
-                        time.sleep(2 ** attempt)
+                status = response.status_code
+                if status == 429 or status >= 500:
+                    if not is_token and attempt + 1 < attempts:
+                        time.sleep(backoffs[attempt])
                         continue
-                response.raise_for_status()
+                    if not is_token:
+                        raise DataError(
+                            f'official API transport failure [{label} HTTP {status}]',
+                            kind='transient_transport')
+                    raise DataError(f'official API request failed [{label} HTTP {status}]')
+                if status >= 400:
+                    raise DataError(f'official API request failed [{label} HTTP {status}]')
                 return response
-            except requests.RequestException:
-                if attempt + 1 == attempts:
-                    # Never interpolate request exceptions: DART key is in query string.
-                    raise DataError('official API transport failure after bounded retries') from None
-                time.sleep(2 ** attempt)
-        raise DataError('official API unavailable')
+            except DataError:
+                raise
+            except requests.RequestException as exc:
+                retryable = (not is_token or
+                    isinstance(exc, requests.exceptions.ConnectTimeout) or
+                    (isinstance(exc, requests.exceptions.ConnectionError)
+                     and _new_connection_failure(exc)))
+                if retryable and attempt + 1 < attempts:
+                    time.sleep(backoffs[attempt])
+                    continue
+                if retryable:
+                    raise DataError(
+                        f'official API transport failure [{label} {type(exc).__name__}]',
+                        kind='transient_transport') from None
+                raise DataError(
+                    f'official API request failed [{label} {type(exc).__name__}]') from None
+        raise DataError(f'official API request failed [{label} Unavailable]')
+
+    @staticmethod
+    def _json(response, label):
+        try:
+            return response.json()
+        except ValueError:
+            raise DataError(f'official API response invalid [{label} InvalidJSON]') from None
 
     def kis(self, path, params):
         if not self.key or not self.secret:
             raise DataError('missing KIS_APP_KEY / KIS_APP_SECRET')
         if self.token is None:
-            payload = self.request('POST', KIS + '/oauth2/tokenP', json={
+            payload = self._json(self.request('POST', KIS + '/oauth2/tokenP', json={
                 'grant_type': 'client_credentials', 'appkey': self.key,
-                'appsecret': self.secret}).json()
+                'appsecret': self.secret}), 'KIS_TOKEN')
             self.token = payload.get('access_token')
             if not self.token:
                 raise DataError('KIS authentication unsuccessful')
         tr_id = {PRICE: 'FHKST01010100', DAILY: 'FHKST03010100'}.get(path)
         if tr_id is None:
             raise DataError('unknown KIS read endpoint')
-        data = self.request('GET', KIS + path, params=params, headers={
+        data = self._json(self.request('GET', KIS + path, params=params, headers={
             'authorization': 'Bearer ' + self.token, 'appkey': self.key,
-            'appsecret': self.secret, 'tr_id': tr_id, 'custtype': 'P'}).json()
+            'appsecret': self.secret, 'tr_id': tr_id, 'custtype': 'P'}), 'KIS_GET')
         if data.get('rt_cd') != '0':
             raise DataError('KIS read rejected (details suppressed to protect credentials)')
         return data
@@ -107,8 +167,8 @@ class PublicData:
         if version is not None and path.exists():
             self.cache_hits += 1
             return json.loads(path.read_text(encoding='utf-8'))
-        data = self.request('GET', DART + '/' + name,
-                            params={**params, 'crtfc_key': self.dart_key}).json()
+        data = self._json(self.request('GET', DART + '/' + name,
+                            params={**params, 'crtfc_key': self.dart_key}), 'DART_GET')
         if data.get('status') not in {'000', '013'}:
             raise DataError('OpenDART read rejected; inspect key permissions/quota')
         if version is not None:
