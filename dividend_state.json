@@ -265,6 +265,20 @@
       "high": 16950.0,
       "armed": false,
       "exit_intent": null
+    },
+    "014440": {
+      "corp_code": "00140779",
+      "industry": "22",
+      "signal_as_of": "2026-12-24",
+      "source_sha": "52673ff21bba3adf0948635564be2624d7312268",
+      "signal_scan_date": "2026-12-28",
+      "snapshot_id": "2026-12-28|52673ff21bba3adf0948635564be2624d7312268|52232402925|2026-12-28T15:04:48.356355+09:00",
+      "qty": 5,
+      "avg_price": 4620.0,
+      "entry_id": "20261229-DIVIDEND-014440-BUY-DIV entry",
+      "high": 4620.0,
+      "armed": false,
+      "exit_intent": null
     }
   },
   "last_exits": {
